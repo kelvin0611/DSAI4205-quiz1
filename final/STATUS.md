@@ -6,9 +6,9 @@
 > 單一自包含 HTML、手機／iPad 唔溢出、深色模式）。
 
 ## 考試資料
-- 形式（參考 2025/26 Sem 1、Sem 2 真卷，Dr Ken FONG）：2 小時，closed book，100 分
-  - Section A：MCQ（老師講 10–15 題；舊卷約 20–22 分）
-  - Section B：4–5 題長題（約 78–80 分），有 formula sheet（TF-IDF、cosine、PageRank、Google matrix）
+- 形式：2 小時，closed book，100 分（Exam Review 錄音 2026-11-29 更新）
+  - Section A：10 題 MCQ
+  - Section B：4 條長題，全部 problem solving，唔考解釋題；公式印喺卷尾；DataFrame 約 20%
 - 範圍：L1–L8（Exam Review.pdf）；Kelvin 確認跟 Exam Review，Week 11–12 嘅 Recommendation／NoSQL 唔考
 - 最重要參考：lecture/pdf/DSAI4205_Exam_Revision_Questions_202627.pdf（同 2026s2 真卷幾乎一樣）
 - 2023s2、2024s1/s2、2025s2 係舊科 COMP4434，只有 PageRank 同 MapReduce pseudocode 有參考價值
@@ -33,6 +33,18 @@
 - 圖表答案用 Python（numpy、networkx）核對；pyspark 裝唔到，用 Python 模擬 RDD 邏輯
 
 ## 下一步
+- **2026-11-29 新資料**：老師 Exam Review 錄音分析喺 ../revision/_audit/TRANSCRIPT_ANALYSIS.md（原文 exam_review_transcript.txt）。
+  考試 = 10 MCQ + 4 長題；DataFrame 佔 20%；PageRank 可能係 Assignment 2 變化題；MapReduce 考一階段 join 變化題；BPE、4V case study、PageRank code、Dask code 唔考長題。
+  要按 TRANSCRIPT_ANALYSIS.md 最尾「溫習包要改」更新溫習包（**✅ 完成 2026-11-29**）。
+  - ✅ P4 #a2（Asm2 Q1 全答 + V1 dead end + V2 spider trap β=0.85 + Q2 簡短答案「今次唔考 code」）、#code #t7 加「今次唔考長題」、+3 MCQ
+  - ✅ P1 #join（一階段 reduce-side join：ER Phase 1 流程圖、J1 Orders⨝Customers、J2 Visits⨝UrlInfo，emit pseudocode + mapper／shuffle／reducer 表 + RDD 兩種寫法 + emit 易錯框）；#case、Dask 5 張卡加降級標籤
+  - ✅ P2：點考表加 DataFrame 20%、link 去 P1 #join；PageRank code 行加標籤
+  - ✅ P3 #sgcbow（skip-gram／CBOW 用邊個 embedding 概念卡 + SVG，唔考公式）；BPE 兩張卡 + 點考表加「今次唔考長題」；+2 MCQ
+  - ✅ P5 #a2（Asm2 Q3、Q4、Q5 全答 + V3、V4 變化題）、#fill（填表題 F1、F2）
+  - ✅ index：考試格式改「Section A 10 MCQ + Section B 4 長題」、DataFrame 20%、公式印卷尾；新增「Exam Review 錄音：老師親口講嘅重點」表；預測表重寫（加「今次唔考長題」級別）+ Section B 四條預測 + 溫習次序；BPE／Big Data Vs 行加標籤
+  - build.py 加 .t-skip 標籤樣式（灰色「今次唔考長題」／「只考 MCQ」）
+  - 檢查：Playwright 390px + 本機 KaTeX，6 頁冇橫向溢出、冇 .katex-display 溢出、冇 KaTeX error、冇 JS error；所有新數字 numpy／networkx／Fractions 核對
+  - 下一步：等 Kelvin 溫習時嘅問題補 FAQ／drill；Revision Qs 答案下星期出，出咗對返 index #rq
 - **第二批完成（2026-11-23）**：中優先其餘項目 + slide 筆誤統一入易錯框（每頁易錯框 + index #typos 一覽）；低優先唔做。之後：等 Kelvin 溫習時嘅問題補 FAQ／drill。
   - ✅ index：#typos 筆誤一覽；7 頁全部 rebuild（build.py KaTeX √ 修正生效），mock2 拆咗一條太闊嘅公式
   - ✅ P5 第二批 2026-11-23（degree distribution、MSN／PPI + 真實網絡共通點、harmonic 例子、edge betweenness、diameter 特殊圖、Ax = λx + strongly connected、centrality 對比、Krackhardt kite + limitations）

@@ -3,11 +3,13 @@
 <ul class="toc">
 <li><a href="#exam">一、點考</a></li><li><a href="#notes">二、筆記：Graph 基本量度</a></li>
 <li><a href="#cent">三、Centrality：邊個 node 最重要</a></li><li><a href="#past">四、Past paper 全答</a></li>
+<li><a href="#a2">四B、Assignment 2 Q3–Q5 全答 + 變化題 ⭐</a></li><li><a href="#fill">四C、Centrality 填表題 ⭐</a></li>
 <li><a href="#drill">五、計數 drill</a></li><li><a href="#mcq">六、MCQ</a></li>
 <li><a href="#short">七、短答題</a></li><li><a href="#faq">八、常見疑問</a></li></ul>
 
 <h2 id="exam">一、點考</h2>
 <table class="stack"><tr><th>卷</th><th>題目</th><th>分數</th></tr>
+<tr><td><b>Exam Review 錄音（2026-11-29）</b></td><td>基礎（edge 數、degree、density、degree distribution、path、distance）出 MCQ；長題考 diameter、平均路徑長度、CC、connectivity，同埋<b>計 centrality 填表</b>（closeness、harmonic、betweenness）。答案喺 <a href="#a2">四B</a>、<a href="#fill">四C</a></td><td>~15–20</td></tr>
 <tr><td>2025s1 Q2c</td><td>7 個 node 嘅圖：邊個 node degree／betweenness／closeness 最高（打和要全部寫）</td><td>6</td></tr>
 <tr><td>2026s2 Q5</td><td>(a) density (b) 4 個 node 嘅 CC (c) low-degree 點解可以重要 + 畫圖 (d) 認三幅 centrality 圖</td><td>10</td></tr>
 <tr><td>Revision Qs</td><td>同 2026s2 一樣嘅圖：diameter、平均 degree、density、CC + 平均 CC、認 centrality 圖</td><td>—</td></tr></table>
@@ -466,6 +468,189 @@ $$A\,x = \lambda\,x$$
 <li>(iii) Closeness 最高：<b>2</b>（Σd = 9 最細）。</li></ul>
 <p>已用 networkx 核對。</p>
 </div></details>
+
+<h2 id="a2">四B、Assignment 2 Q3–Q5 全答 + 變化題 <span class="tag t-must">老師提示</span></h2>
+<div class="key"><b>一分鐘重點</b><ul>
+<li>老師話 graph 長題考：diameter、平均路徑長度、clustering coefficient、connectivity，同埋<b>計 centrality 填表</b>（closeness、harmonic、betweenness）。Assignment 2 Q3–Q5 就係呢類題。</li>
+<li>所有題目第一步都係：<b>鄰居表</b>（每個 node 連住邊個）→ <b>distance 表</b>（每對 node 最短行幾步）。後面全部由呢兩個表計出嚟。</li>
+<li>N 個 node 有 \(N(N-1)/2\) 對（無向）；6 個 node = 15 對，7 個 node = 21 對。</li></ul></div>
+
+<div class="practice" id="a2q3"><span class="src">Assignment 2 Q3（10 分）</span>
+<h4>6 個人：1 連 2、3、4；2 連 1、3、5；3 連 1、2；4 連 1、5、6；5 連 2、4；6 連 4。(a) 每對 node 最短距離 + 平均最短路徑長度（寫 path sum）(b) 每個 node degree、平均 degree、幾多個 node degree 嚴格大過平均。</h4>
+<figure class="fig"><svg viewBox="0 0 320 290" role="img" aria-label="Assignment 2 Q3 graph" style="max-width:300px"><g class="ln"><line x1="70" y1="40" x2="230" y2="40"/><line x1="70" y1="40" x2="150" y2="115"/><line x1="70" y1="40" x2="70" y2="185"/><line x1="230" y1="40" x2="150" y2="115"/><line x1="230" y1="40" x2="290" y2="165"/><line x1="70" y1="185" x2="290" y2="165"/><line x1="70" y1="185" x2="70" y2="265"/></g><circle class="bx" cx="70" cy="40" r="17"/><text x="70" y="45" text-anchor="middle" font-weight="700">1</text><circle class="bx" cx="230" cy="40" r="17"/><text x="230" y="45" text-anchor="middle" font-weight="700">2</text><circle class="bx" cx="150" cy="115" r="17"/><text x="150" y="120" text-anchor="middle" font-weight="700">3</text><circle class="bx" cx="70" cy="185" r="17"/><text x="70" y="190" text-anchor="middle" font-weight="700">4</text><circle class="bx" cx="290" cy="165" r="17"/><text x="290" y="170" text-anchor="middle" font-weight="700">5</text><circle class="bx" cx="70" cy="265" r="17"/><text x="70" y="270" text-anchor="middle" font-weight="700">6</text></svg><figcaption>由題目文字畫出嚟：7 條 edge（1–2、1–3、1–4、2–3、2–5、4–5、4–6）</figcaption></figure>
+<details class="ans"><summary>睇答案</summary><div>
+<span class="lab">Step 1：數 edge</span>
+<p>每條 edge 喺題目出現兩次（1 連 2，2 又連 1），所以 edge 數 = 鄰居總數 ÷ 2 = (3+3+2+3+2+1)/2 = <b>7</b>。</p>
+<span class="lab">Step 2：逐對 node 搵最短路徑（BFS：先睇直接連住，再睇隔一個，再隔兩個）</span>
+<div class="tw"><table class="nostack"><tr><th>Pair</th><th>最短路徑</th><th class="c">d</th><th>Pair</th><th>最短路徑</th><th class="c">d</th></tr>
+<tr><td>1–2</td><td>1–2</td><td class="c">1</td><td>2–6</td><td>2–1–4–6</td><td class="c">3</td></tr>
+<tr><td>1–3</td><td>1–3</td><td class="c">1</td><td>3–4</td><td>3–1–4</td><td class="c">2</td></tr>
+<tr><td>1–4</td><td>1–4</td><td class="c">1</td><td>3–5</td><td>3–2–5</td><td class="c">2</td></tr>
+<tr><td>1–5</td><td>1–2–5（或 1–4–5）</td><td class="c">2</td><td>3–6</td><td>3–1–4–6</td><td class="c">3</td></tr>
+<tr><td>1–6</td><td>1–4–6</td><td class="c">2</td><td>4–5</td><td>4–5</td><td class="c">1</td></tr>
+<tr><td>2–3</td><td>2–3</td><td class="c">1</td><td>4–6</td><td>4–6</td><td class="c">1</td></tr>
+<tr><td>2–4</td><td>2–1–4（或 2–5–4）</td><td class="c">2</td><td>5–6</td><td>5–4–6</td><td class="c">2</td></tr>
+<tr><td>2–5</td><td>2–5</td><td class="c">1</td><td colspan="3"></td></tr></table></div>
+<span class="lab">Step 3：Path sum</span>
+<ul><li>d = 1：7 對（就係 7 條 edge）→ 7 × 1 = 7</li>
+<li>d = 2：1–5、1–6、2–4、3–4、3–5、5–6，6 對 → 6 × 2 = 12</li>
+<li>d = 3：2–6、3–6，2 對 → 2 × 3 = 6</li>
+<li>總和 = 7 + 12 + 6 = <b>25</b>；對數 = 7 + 6 + 2 = 15 = \(6 \times 5 / 2\) ✓</li></ul>
+$$\bar{\ell} = \frac{\sum_{i<j} d(i,j)}{N(N-1)/2} = \frac{25}{15} = 1.667$$
+<p>（用 \(\frac{1}{N(N-1)}\sum_{i\ne j}\) 嘅寫法：每對計兩次 = 50/30，一樣係 1.667。Diameter = 3。networkx 核對。）</p>
+<span class="lab">(b) Degree</span>
+<div class="tw"><table class="nostack"><tr><th>Node</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th></tr>
+<tr><td>Degree</td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">3</td><td class="c">2</td><td class="c">1</td></tr></table></div>
+<p>Degree 加埋 = 3 + 3 + 2 + 3 + 2 + 1 = 14（= 2E = 2 × 7 ✓）。</p>
+$$\langle k \rangle = \frac{14}{6} = \frac{2E}{N} = 2.33$$
+<p>Degree 嚴格大過 2.33（即係 ≥ 3）：node 1、2、4，共 <b>3 個</b>。</p>
+</div></details></div>
+
+<div class="practice" id="a2q4"><span class="src">Assignment 2 Q4（10 分）</span>
+<h4>6 個 node（A–F），計每個 node 嘅 local clustering coefficient \(C_i = \dfrac{2L_i}{k_i(k_i-1)}\)，再計平均 CC。</h4>
+<figure class="fig"><svg viewBox="0 0 320 190" role="img" aria-label="Assignment 2 Q4 graph" style="max-width:300px"><g class="ln"><line x1="40" y1="40" x2="160" y2="40"/><line x1="40" y1="40" x2="40" y2="150"/><line x1="160" y1="40" x2="280" y2="40"/><line x1="160" y1="40" x2="40" y2="150"/><line x1="160" y1="40" x2="160" y2="150"/><line x1="280" y1="40" x2="160" y2="150"/><line x1="280" y1="40" x2="280" y2="150"/><line x1="40" y1="150" x2="160" y2="150"/><line x1="160" y1="150" x2="280" y2="150"/></g><circle class="bx" cx="40" cy="40" r="17"/><text x="40" y="45" text-anchor="middle" font-weight="700">A</text><circle class="bx" cx="160" cy="40" r="17"/><text x="160" y="45" text-anchor="middle" font-weight="700">B</text><circle class="bx" cx="280" cy="40" r="17"/><text x="280" y="45" text-anchor="middle" font-weight="700">C</text><circle class="bx" cx="40" cy="150" r="17"/><text x="40" y="155" text-anchor="middle" font-weight="700">D</text><circle class="bx" cx="160" cy="150" r="17"/><text x="160" y="155" text-anchor="middle" font-weight="700">E</text><circle class="bx" cx="280" cy="150" r="17"/><text x="280" y="155" text-anchor="middle" font-weight="700">F</text></svg><figcaption>由 PDF 圖讀出 9 條 edge：A–B、A–D、B–C、B–D、B–E、C–E、C–F、D–E、E–F</figcaption></figure>
+<details class="ans"><summary>睇答案</summary><div>
+<span class="lab">點計（每個 node 三步）</span>
+<ol class="steps"><li>列出佢嘅鄰居，數 \(k_i\)。</li><li>喺鄰居之間逐對睇有冇 edge，數 \(L_i\)。</li><li>代 \(C_i = 2L_i / [k_i(k_i-1)]\)，即係「鄰居之間實際有幾多條 ÷ 最多可以有幾多條」。</li></ol>
+<div class="tw"><table class="nostack"><tr><th>Node</th><th>鄰居</th><th class="c">k</th><th>鄰居之間</th><th class="c">L</th><th class="c">C</th></tr>
+<tr><td>A</td><td>B、D</td><td class="c">2</td><td>B–D</td><td class="c">1</td><td class="c"><b>1</b></td></tr>
+<tr><td>B</td><td>A、C、D、E</td><td class="c">4</td><td>A–D、C–E、D–E</td><td class="c">3</td><td class="c"><b>0.5</b></td></tr>
+<tr><td>C</td><td>B、E、F</td><td class="c">3</td><td>B–E、E–F</td><td class="c">2</td><td class="c"><b>0.667</b></td></tr>
+<tr><td>D</td><td>A、B、E</td><td class="c">3</td><td>A–B、B–E</td><td class="c">2</td><td class="c"><b>0.667</b></td></tr>
+<tr><td>E</td><td>B、C、D、F</td><td class="c">4</td><td>B–C、B–D、C–F</td><td class="c">3</td><td class="c"><b>0.5</b></td></tr>
+<tr><td>F</td><td>C、E</td><td class="c">2</td><td>C–E</td><td class="c">1</td><td class="c"><b>1</b></td></tr></table></div>
+<p>CC 加埋 = 1 + 0.5 + 0.667 + 0.667 + 0.5 + 1 = 4.333（= 13/3）。</p>
+$$\bar{C} = \frac{13/3}{6} = \frac{13}{18} = 0.722$$
+<div class="warn"><b>易錯</b>B 嘅鄰居 A、C、D、E 之間有 6 對要逐對 check：A–C ✗、A–D ✓、A–E ✗、C–D ✗、C–E ✓、D–E ✓ → 3 條。最常漏數 D–E 呢條橫線。（networkx 核對）</div>
+</div></details></div>
+
+<div class="practice" id="a2q5"><span class="src">Assignment 2 Q5（30 分）</span>
+<h4>7 個 node：A、B、C、D 四個互相連晒（K4），B、D 連 E，E–F–G 一條線。(a) E、G 嘅 normalized closeness (b) F、A 嘅 harmonic centrality (c) B、E 嘅 betweenness（寫出經過佢嘅最短路徑比例）。</h4>
+<figure class="fig"><svg viewBox="0 0 410 180" role="img" aria-label="Assignment 2 Q5 graph" style="max-width:380px"><g class="ln"><line x1="35" y1="35" x2="135" y2="35"/><line x1="35" y1="35" x2="35" y2="145"/><line x1="35" y1="35" x2="135" y2="145"/><line x1="135" y1="35" x2="35" y2="145"/><line x1="135" y1="35" x2="135" y2="145"/><line x1="35" y1="145" x2="135" y2="145"/><line x1="135" y1="35" x2="225" y2="90"/><line x1="135" y1="145" x2="225" y2="90"/><line x1="225" y1="90" x2="300" y2="90"/><line x1="300" y1="90" x2="375" y2="90"/></g><circle class="bx" cx="35" cy="35" r="17"/><text x="35" y="40" text-anchor="middle" font-weight="700">A</text><circle class="bx" cx="135" cy="35" r="17"/><text x="135" y="40" text-anchor="middle" font-weight="700">B</text><circle class="bx" cx="35" cy="145" r="17"/><text x="35" y="150" text-anchor="middle" font-weight="700">C</text><circle class="bx" cx="135" cy="145" r="17"/><text x="135" y="150" text-anchor="middle" font-weight="700">D</text><circle class="ac" cx="225" cy="90" r="17"/><text x="225" y="95" text-anchor="middle" font-weight="700">E</text><circle class="bx" cx="300" cy="90" r="17"/><text x="300" y="95" text-anchor="middle" font-weight="700">F</text><circle class="bx" cx="375" cy="90" r="17"/><text x="375" y="95" text-anchor="middle" font-weight="700">G</text></svg><figcaption>紅色 E = structural bridge（左邊個 K4 同右邊條尾嘅唯一通道）</figcaption></figure>
+<details class="ans"><summary>睇答案</summary><div>
+<span class="lab">Step 1：Distance 表（只列要用嘅 node）</span>
+<div class="tw"><table class="nostack"><tr><th>由</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">E</th><th class="c">F</th><th class="c">G</th><th class="c">Σd</th></tr>
+<tr><td>A</td><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td><td class="c">12</td></tr>
+<tr><td>E</td><td class="c">2</td><td class="c">1</td><td class="c">2</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">2</td><td class="c">9</td></tr>
+<tr><td>F</td><td class="c">3</td><td class="c">2</td><td class="c">3</td><td class="c">2</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">12</td></tr>
+<tr><td>G</td><td class="c">4</td><td class="c">3</td><td class="c">4</td><td class="c">3</td><td class="c">2</td><td class="c">1</td><td class="c">0</td><td class="c">17</td></tr></table></div>
+<span class="lab">(a) Normalized closeness</span>
+$$C_{clos}(x) = \frac{N-1}{\sum_y d(x,y)}$$
+<p>呢度 N = 7，所以 N − 1 = 6。</p>
+<ul><li>E：Σd = 2+1+2+1+1+2 = 9 → \(6/9 = \mathbf{0.667}\)（未 normalize：1/9 = 0.111）</li>
+<li>G：Σd = 4+3+4+3+2+1 = 17 → \(6/17 = \mathbf{0.353}\)（未 normalize：1/17 = 0.059）</li></ul>
+<p>E 喺中間去邊都近，G 喺盡頭，所以 E 高好多。</p>
+<span class="lab">(b) Harmonic centrality</span>
+$$C_{harm}(x) = \sum_{y\ne x}\frac{1}{d(x,y)}$$
+<ul><li>F：距離 1 嘅有 E、G；距離 2 嘅有 B、D；距離 3 嘅有 A、C →<br>\(1+1+\tfrac12+\tfrac12+\tfrac13+\tfrac13\)<br>\(= \tfrac{11}{3} = \mathbf{3.667}\)</li>
+<li>A：距離 1 嘅有 B、C、D；距離 2 嘅有 E；距離 3 嘅有 F；距離 4 嘅有 G →<br>\(3 + \tfrac12 + \tfrac13 + \tfrac14 = \tfrac{49}{12} = \mathbf{4.083}\)</li></ul>
+<p class="sub">（如果題目要 normalize 就再除 N − 1 = 6：F = 0.611、A = 0.681。冇講就唔使。）</p>
+<span class="lab">(c) Betweenness</span>
+$$C_{bet}(v) = \sum_{s<t,\ s,t\ne v}\frac{\sigma_{st}(v)}{\sigma_{st}}$$
+<p>做法：逐對 (s, t) 搵晒所有最短路徑，數有幾多條經 v。K4 入面嘅 pair（A–C 等）係直接連住，唔經任何人，所以只需要睇「要過橋」嘅 pair。</p>
+<div class="tw"><table class="nostack"><tr><th>Pair</th><th>所有最短路徑</th><th class="c">經 B</th><th class="c">經 E</th></tr>
+<tr><td>A–E</td><td>A–B–E、A–D–E</td><td class="c">1/2</td><td class="c">—</td></tr>
+<tr><td>A–F</td><td>A–B–E–F、A–D–E–F</td><td class="c">1/2</td><td class="c">2/2</td></tr>
+<tr><td>A–G</td><td>A–B–E–F–G、A–D–E–F–G</td><td class="c">1/2</td><td class="c">2/2</td></tr>
+<tr><td>C–E</td><td>C–B–E、C–D–E</td><td class="c">1/2</td><td class="c">—</td></tr>
+<tr><td>C–F</td><td>C–B–E–F、C–D–E–F</td><td class="c">1/2</td><td class="c">2/2</td></tr>
+<tr><td>C–G</td><td>C–B–E–F–G、C–D–E–F–G</td><td class="c">1/2</td><td class="c">2/2</td></tr>
+<tr><td>B–F</td><td>B–E–F</td><td class="c">—</td><td class="c">1/1</td></tr>
+<tr><td>B–G</td><td>B–E–F–G</td><td class="c">—</td><td class="c">1/1</td></tr>
+<tr><td>D–F</td><td>D–E–F</td><td class="c">0/1</td><td class="c">1/1</td></tr>
+<tr><td>D–G</td><td>D–E–F–G</td><td class="c">0/1</td><td class="c">1/1</td></tr>
+<tr><td><b>總和</b></td><td></td><td class="c"><b>3</b></td><td class="c"><b>8</b></td></tr></table></div>
+<ul><li><b>B = 6 × 1/2 = 3</b>（normalize：÷ \((N-1)(N-2)/2 = 15\) → 0.2）。A 或 C 要去 E 有兩條路（經 B 或經 D），B 只分到一半。</li>
+<li><b>E = 8 × 1 = 8</b>（normalize：8/15 = 0.533）。任何人要去 F、G 都一定經 E，所以 E 係 bridge，betweenness 最高。</li>
+<li>networkx 核對：B = 3、D = 3、E = 8、F = 5，其他 0。</li></ul>
+<div class="tip"><b>檢查方法（好用）</b>所有 node 嘅 betweenness 加埋 = Σ<sub>每對</sub>(d − 1)。呢個圖 21 對嘅距離總和係 40，所以 Σbetweenness = 40 − 21 = 19 = 3 + 3 + 8 + 5 ✓。因為一條長度 d 嘅路徑中間有 d − 1 個 node，每對最短路徑嘅「中間人份數」加埋一定係 d − 1。</div>
+</div></details></div>
+
+<div class="practice" id="a2v3"><span class="src">變化題 V3 · Q3 + Q4 合併（兩個三角形 + 一條橋）</span>
+<h4>A–B、A–C、B–C、C–D、D–E、D–F、E–F。計 (a) 平均最短路徑長度（寫 path sum）、diameter (b) 平均 degree 同幾多個 node 大過平均 (c) 每個 node 嘅 CC 同平均 CC。</h4>
+<figure class="fig"><svg viewBox="0 0 340 190" role="img" aria-label="two triangles joined by a bridge" style="max-width:320px"><g class="ln"><line x1="40" y1="40" x2="40" y2="150"/><line x1="40" y1="40" x2="120" y2="95"/><line x1="40" y1="150" x2="120" y2="95"/><line x1="120" y1="95" x2="220" y2="95"/><line x1="220" y1="95" x2="300" y2="40"/><line x1="220" y1="95" x2="300" y2="150"/><line x1="300" y1="40" x2="300" y2="150"/></g><circle class="bx" cx="40" cy="40" r="17"/><text x="40" y="45" text-anchor="middle" font-weight="700">A</text><circle class="bx" cx="40" cy="150" r="17"/><text x="40" y="155" text-anchor="middle" font-weight="700">B</text><circle class="ac" cx="120" cy="95" r="17"/><text x="120" y="100" text-anchor="middle" font-weight="700">C</text><circle class="ac" cx="220" cy="95" r="17"/><text x="220" y="100" text-anchor="middle" font-weight="700">D</text><circle class="bx" cx="300" cy="40" r="17"/><text x="300" y="45" text-anchor="middle" font-weight="700">E</text><circle class="bx" cx="300" cy="150" r="17"/><text x="300" y="155" text-anchor="middle" font-weight="700">F</text></svg><figcaption>C–D 係唯一連接兩邊嘅 edge</figcaption></figure>
+<details class="ans"><summary>睇答案</summary><div>
+<ul><li><b>d = 1</b>：7 對（7 條 edge）→ 7</li>
+<li><b>d = 2</b>：A–D、B–D、C–E、C–F，4 對 → 8</li>
+<li><b>d = 3</b>：A–E、A–F、B–E、B–F，4 對 → 12</li>
+<li>總和 = 27，對數 = 15 → \(\bar\ell = 27/15 = \mathbf{1.8}\)；diameter = <b>3</b></li></ul>
+<p>(b) Degree：A 2、B 2、C 3、D 3、E 2、F 2 → \(\langle k\rangle = 14/6 = 2.33\)；大過平均：C、D，共 <b>2 個</b>。</p>
+<div class="tw"><table class="nostack"><tr><th>Node</th><th>鄰居</th><th>鄰居之間</th><th class="c">C</th></tr>
+<tr><td>A</td><td>B、C</td><td>B–C ✓</td><td class="c">1</td></tr>
+<tr><td>B</td><td>A、C</td><td>A–C ✓</td><td class="c">1</td></tr>
+<tr><td>C</td><td>A、B、D</td><td>A–B ✓，A–D ✗，B–D ✗</td><td class="c">2/6 = 0.333</td></tr>
+<tr><td>D</td><td>C、E、F</td><td>E–F ✓，其餘 ✗</td><td class="c">0.333</td></tr>
+<tr><td>E</td><td>D、F</td><td>D–F ✓</td><td class="c">1</td></tr>
+<tr><td>F</td><td>D、E</td><td>D–E ✓</td><td class="c">1</td></tr></table></div>
+$$\bar C = \frac{1+1+\tfrac13+\tfrac13+1+1}{6}$$
+$$= \frac{14/3}{6} = \frac{7}{9} = 0.778$$
+<p>（networkx 核對。橋兩頭 C、D 嘅 CC 最低但 betweenness 最高，各 6。）</p>
+</div></details></div>
+
+<div class="practice" id="a2v4"><span class="src">變化題 V4 · 同 Q5 個圖，換 node</span>
+<h4>用返 Q5 個圖：(a) B 嘅 normalized closeness (b) G 嘅 harmonic centrality (c) F 嘅 betweenness。</h4>
+<details class="ans"><summary>睇答案</summary><div>
+<ul><li>(a) B 去 A、C、D、E 各 1，F 2，G 3 → Σd = 9 → \(6/9 = \mathbf{0.667}\)（同 E 打和）。</li>
+<li>(b) G：F 1、E 2、B 3、D 3、A 4、C 4 → \(1 + \tfrac12 + \tfrac13 + \tfrac13 + \tfrac14 + \tfrac14 = \tfrac{8}{3} = \mathbf{2.667}\)。</li>
+<li>(c) F：只有「去 G」嘅 pair 要經 F：A–G、B–G、C–G、D–G、E–G，每對所有最短路徑都經 F（比例 1）→ <b>5</b>（normalize 5/15 = 0.333）。</li></ul>
+</div></details></div>
+
+<h2 id="fill">四C、Centrality 填表題（老師：給圖，填缺咗嘅值）<span class="tag t-must">好可能考</span></h2>
+<div class="key"><b>一分鐘重點</b><ul>
+<li>題目會俾一個圖同一個表（degree、closeness、harmonic、betweenness），有幾格係空，叫你計返。</li>
+<li>次序：<b>degree</b>（數鄰居）→ <b>Σd</b>（distance 表）→ <b>closeness</b> = (N − 1)/Σd → <b>harmonic</b> = Σ 1/d → <b>betweenness</b>（逐對數最短路徑）。</li>
+<li>表入面已填好嘅格可以幫你<b>對答案</b>：對稱嘅 node 數值一定一樣；betweenness 總和 = Σ(d − 1)。</li></ul></div>
+<p>表頭：Deg = degree、Clos = closeness、Harm = harmonic、Betw = betweenness。以下兩題嘅 closeness 用 normalized 版 \((N-1)/\sum d\)；harmonic、betweenness 用未 normalize 版（同 lecture 一樣）。</p>
+
+<div class="practice" id="fill1"><span class="src">填表題 F1（6 個 node）</span>
+<h4>Edge：1–2、1–3、2–3、2–4、3–4、4–5、4–6、5–6。填 (a)–(h)。</h4>
+<figure class="fig"><svg viewBox="0 0 310 190" role="img" aria-label="fill-in table graph 1" style="max-width:300px"><g class="ln"><line x1="40" y1="95" x2="110" y2="40"/><line x1="40" y1="95" x2="110" y2="150"/><line x1="110" y1="40" x2="110" y2="150"/><line x1="110" y1="40" x2="190" y2="95"/><line x1="110" y1="150" x2="190" y2="95"/><line x1="190" y1="95" x2="270" y2="40"/><line x1="270" y1="40" x2="270" y2="150"/><line x1="190" y1="95" x2="270" y2="150"/></g><circle class="bx" cx="40" cy="95" r="17"/><text x="40" y="100" text-anchor="middle" font-weight="700">1</text><circle class="bx" cx="110" cy="40" r="17"/><text x="110" y="45" text-anchor="middle" font-weight="700">2</text><circle class="bx" cx="110" cy="150" r="17"/><text x="110" y="155" text-anchor="middle" font-weight="700">3</text><circle class="bx" cx="190" cy="95" r="17"/><text x="190" y="100" text-anchor="middle" font-weight="700">4</text><circle class="bx" cx="270" cy="40" r="17"/><text x="270" y="45" text-anchor="middle" font-weight="700">5</text><circle class="bx" cx="270" cy="150" r="17"/><text x="270" y="155" text-anchor="middle" font-weight="700">6</text></svg><figcaption>左邊三角形 1-2-3、右邊三角形 4-5-6，中間 2、3 都連 4</figcaption></figure>
+<div class="tw"><table class="nostack" style="font-size:13px"><tr><th>Node</th><th class="c">Deg</th><th class="c">Σd</th><th class="c">Clos</th><th class="c">Harm</th><th class="c">Betw</th></tr>
+<tr><td>1</td><td class="c">2</td><td class="c">10</td><td class="c">0.500</td><td class="c"><b>(a)</b></td><td class="c">0</td></tr>
+<tr><td>2</td><td class="c">3</td><td class="c">7</td><td class="c">0.714</td><td class="c">4.000</td><td class="c"><b>(b)</b></td></tr>
+<tr><td>3</td><td class="c">3</td><td class="c">7</td><td class="c">0.714</td><td class="c">4.000</td><td class="c">1.5</td></tr>
+<tr><td>4</td><td class="c"><b>(c)</b></td><td class="c">6</td><td class="c"><b>(d)</b></td><td class="c">4.500</td><td class="c"><b>(e)</b></td></tr>
+<tr><td>5</td><td class="c">2</td><td class="c"><b>(f)</b></td><td class="c"><b>(g)</b></td><td class="c">3.333</td><td class="c">0</td></tr>
+<tr><td>6</td><td class="c">2</td><td class="c">9</td><td class="c">0.556</td><td class="c"><b>(h)</b></td><td class="c">0</td></tr></table></div>
+<details class="ans"><summary>睇答案（逐格）</summary><div>
+<ol class="steps">
+<li><b>(a) Harmonic(1)</b>：1 去 2、3 = 1；去 4 = 2；去 5、6 = 3 → \(1 + 1 + \tfrac12 + \tfrac13 + \tfrac13 = \tfrac{19}{6} = \mathbf{3.167}\)。</li>
+<li><b>(b) Betweenness(2)</b>：唔包 2 嘅 pair 逐對睇。1–4 有兩條最短路（1–2–4、1–3–4），經 2 嘅佔 1/2；1–5（1–2–4–5、1–3–4–5）1/2；1–6 同樣 1/2。其他 pair（1–3、3–4、3–5…）唔經 2。→ \(3 \times \tfrac12 = \mathbf{1.5}\)（同 3 對稱，表入面 3 都係 1.5 ✓）。</li>
+<li><b>(c) Degree(4)</b>：鄰居 2、3、5、6 → <b>4</b>。</li>
+<li><b>(d) Closeness(4)</b>：Σd = 6（已俾），\((6-1)/6 = 5/6 = \mathbf{0.833}\)。</li>
+<li><b>(e) Betweenness(4)</b>：1–5、1–6：兩條最短路都經 4 → 各 1；2–5、2–6、3–5、3–6：只得一條，經 4 → 各 1。→ <b>6</b>。</li>
+<li><b>(f) Σd(5)</b>：去 4、6 = 1；去 2、3 = 2；去 1 = 3 → 1 + 1 + 2 + 2 + 3 = <b>9</b>。</li>
+<li><b>(g) Closeness(5)</b>：5/9 = <b>0.556</b>（同 6 一樣 ✓）。</li>
+<li><b>(h) Harmonic(6)</b>：去 4、5 = 1；去 2、3 = 2；去 1 = 3 → \(1 + 1 + \tfrac12 + \tfrac12 + \tfrac13 = \tfrac{10}{3} = \mathbf{3.333}\)（同 5 一樣 ✓）。</li></ol>
+<div class="tip"><b>對答案</b>15 對距離總和 = 24，所以 Σbetweenness = 24 − 15 = 9 = 0 + 1.5 + 1.5 + 6 + 0 + 0 ✓（networkx 核對）。</div>
+</div></details></div>
+
+<div class="practice" id="fill2"><span class="src">填表題 F2（7 個 node，有「兩條路打和」）</span>
+<h4>Edge：P–Q、Q–R、R–S、S–P（正方形），R–T、T–U、T–V。填 (a)–(f)。</h4>
+<figure class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="fill-in table graph 2" style="max-width:330px"><g class="ln"><line x1="40" y1="95" x2="105" y2="35"/><line x1="105" y1="35" x2="170" y2="95"/><line x1="170" y1="95" x2="105" y2="155"/><line x1="105" y1="155" x2="40" y2="95"/><line x1="170" y1="95" x2="250" y2="95"/><line x1="250" y1="95" x2="320" y2="40"/><line x1="250" y1="95" x2="320" y2="150"/></g><circle class="bx" cx="40" cy="95" r="17"/><text x="40" y="100" text-anchor="middle" font-weight="700">P</text><circle class="bx" cx="105" cy="35" r="17"/><text x="105" y="40" text-anchor="middle" font-weight="700">Q</text><circle class="bx" cx="105" cy="155" r="17"/><text x="105" y="160" text-anchor="middle" font-weight="700">S</text><circle class="bx" cx="170" cy="95" r="17"/><text x="170" y="100" text-anchor="middle" font-weight="700">R</text><circle class="bx" cx="250" cy="95" r="17"/><text x="250" y="100" text-anchor="middle" font-weight="700">T</text><circle class="bx" cx="320" cy="40" r="17"/><text x="320" y="45" text-anchor="middle" font-weight="700">U</text><circle class="bx" cx="320" cy="150" r="17"/><text x="320" y="155" text-anchor="middle" font-weight="700">V</text></svg><figcaption>左邊正方形 P-Q-R-S，R 經 T 連去 U、V</figcaption></figure>
+<div class="tw"><table class="nostack" style="font-size:13px"><tr><th>Node</th><th class="c">Deg</th><th class="c">Σd</th><th class="c">Clos</th><th class="c">Harm</th><th class="c">Betw</th></tr>
+<tr><td>P</td><td class="c">2</td><td class="c">15</td><td class="c">0.400</td><td class="c">3.333</td><td class="c"><b>(a)</b></td></tr>
+<tr><td>Q</td><td class="c">2</td><td class="c"><b>(b)</b></td><td class="c">0.500</td><td class="c">3.667</td><td class="c">2</td></tr>
+<tr><td>R</td><td class="c">3</td><td class="c">9</td><td class="c">0.667</td><td class="c">4.500</td><td class="c"><b>(c)</b></td></tr>
+<tr><td>S</td><td class="c">2</td><td class="c">12</td><td class="c">0.500</td><td class="c">3.667</td><td class="c">2</td></tr>
+<tr><td>T</td><td class="c">3</td><td class="c">10</td><td class="c"><b>(d)</b></td><td class="c">4.333</td><td class="c"><b>(e)</b></td></tr>
+<tr><td>U</td><td class="c">1</td><td class="c">15</td><td class="c">0.400</td><td class="c"><b>(f)</b></td><td class="c">0</td></tr>
+<tr><td>V</td><td class="c">1</td><td class="c">15</td><td class="c">0.400</td><td class="c">2.917</td><td class="c">0</td></tr></table></div>
+<details class="ans"><summary>睇答案（逐格）</summary><div>
+<ol class="steps">
+<li><b>(a) Betweenness(P)</b>：P 只會喺 Q–S 之間出現。Q 去 S 有兩條最短路：Q–P–S、Q–R–S，經 P 嘅佔 <b>1/2 = 0.5</b>。其他 pair（例如 Q–T = Q–R–T）都唔經 P。</li>
+<li><b>(b) Σd(Q)</b>：去 P、R = 1；去 S、T = 2；去 U、V = 3 → 1 + 1 + 2 + 2 + 3 + 3 = <b>12</b>（closeness 6/12 = 0.5 同表一致 ✓）。</li>
+<li><b>(c) Betweenness(R)</b>：
+<ul><li>P–T、P–U、P–V：P 有兩條路去 R（經 Q 或 S），但兩條<b>都</b>經 R → 各 2/2 = 1，共 3</li>
+<li>Q–T、Q–U、Q–V、S–T、S–U、S–V：各 1，共 6</li>
+<li>Q–S：Q–P–S、Q–R–S，經 R 佔 1/2</li>
+<li>總和 = 3 + 6 + 0.5 = <b>9.5</b></li></ul></li>
+<li><b>(d) Closeness(T)</b>：Σd = 10，6/10 = <b>0.6</b>。</li>
+<li><b>(e) Betweenness(T)</b>：凡係去 U 或 V 嘅 pair 都經 T：P、Q、R、S 各去 U、V = 8 對；再加 U–V（U–T–V）1 對 → <b>9</b>。</li>
+<li><b>(f) Harmonic(U)</b>：T = 1；R、V = 2；Q、S = 3；P = 4 → \(1 + \tfrac12 + \tfrac12 + \tfrac13 + \tfrac13 + \tfrac14 = \tfrac{35}{12} = \mathbf{2.917}\)（同 V 一樣 ✓）。</li></ol>
+<div class="tip"><b>對答案</b>21 對距離總和 = 44，Σbetweenness = 44 − 21 = 23 = 0.5 + 2 + 9.5 + 2 + 9 + 0 + 0 ✓（networkx 核對）。</div>
+<div class="warn"><b>易錯</b>P–T 有兩條最短路（經 Q 或經 S），好多人會以為 R 只分到 1/2；但兩條路最後都要經 R，所以 R 分到成個 1。判斷方法：數「經 v 嘅最短路徑條數」÷「最短路徑總條數」，唔係睇有幾多條路。</div>
+</div></details></div>
 
 <h2 id="drill">五、計數 drill</h2>
 <p class="q">Drill 1 · Diamond（lecture slide 49）</p>

@@ -29,6 +29,7 @@ td.c,th.c{text-align:center}
 .t-must{background:var(--badbg);color:var(--bad);border-color:transparent}
 .t-likely{background:var(--warnbg);color:var(--warn);border-color:transparent}
 .t-know{background:var(--okbg);color:var(--ok);border-color:transparent}
+.t-skip{background:#E6E8EC;color:#566273;border-color:#C4CBD4}
 .tip,.warn,.memo{border-radius:0;padding:10px 14px;margin:12px 0;border-left:4px solid}
 .tip{background:var(--soft);border-color:var(--acc2)}.warn{background:var(--warnbg);border-color:var(--warn)}.memo{background:var(--okbg);border-color:var(--ok)}
 .tip b:first-child,.warn b:first-child,.memo b:first-child{display:block;margin-bottom:2px}

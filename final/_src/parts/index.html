@@ -22,17 +22,19 @@
 
 <h2 id="analysis">一、出題分析</h2>
 <div class="key"><b>一分鐘重點</b><ul>
-<li>2 小時、closed book、100 分：MCQ 10–15 題 + 4–5 條長題（約 80 分），長題全部係計數、畫圖、寫 code。</li>
+<li>2 小時、closed book、100 分：<b>Section A 10 題 MCQ + Section B 4 條長題</b>（老師喺 Exam Review 親口講）。長題全部係 problem solving（code + 計數），<b>唔考解釋題</b>。</li>
 <li>老師會<b>重用題目</b>：Revision Qs 同 2026s2 真卷差唔多一樣，係最強預測。</li>
-<li>必考：PageRank、MapReduce + PySpark、Levenshtein、Graph analytics。</li></ul></div>
+<li>Section B 最可能四條：<b>MapReduce 一階段 join + RDD</b>、<b>Spark DataFrame（約 20%）</b>、<b>PageRank（Assignment 2 變化）</b>、<b>Graph centrality 填表</b>（或者 Levenshtein + skip-gram／CBOW）。</li></ul></div>
 <h3>考試格式</h3>
 <div class="tw"><table>
 <tr><th>項目</th><th>內容</th><th>根據</th></tr>
 <tr><td>時間</td><td>2 小時</td><td>2025/26 Sem 1、Sem 2 真卷</td></tr>
 <tr><td>形式</td><td><b>Closed book</b>，卷尾附 formula sheet（TF-IDF、cosine、user profile、PageRank、Google matrix）</td><td>2025s1 Appendix</td></tr>
 <tr><td>總分</td><td>100 分</td><td>真卷</td></tr>
-<tr><td>Section A</td><td>MCQ，老師講 <b>10 至 15 題</b>（之前兩份真卷大約 20 至 22 分）</td><td>老師堂上講、真卷</td></tr>
-<tr><td>Section B</td><td>4 至 5 題長題，約 78 至 80 分，<b>全部係 problem solving</b>：計數、畫圖、寫 code，唔考背書</td><td>老師堂上講</td></tr>
+<tr><td>Section A</td><td><b>10 題 MCQ</b>（舊年 MCQ 係出題方向）</td><td>Exam Review 錄音</td></tr>
+<tr><td>Section B</td><td><b>4 條長題</b>，全部 problem solving（code + 計數）；<b>唔考解釋題</b>（例如 RDD vs DataFrame 分別唔會出）</td><td>Exam Review 錄音</td></tr>
+<tr><td>DataFrame</td><td>Spark DataFrame 約佔 final <b>20%</b></td><td>Exam Review 錄音</td></tr>
+<tr><td>公式</td><td>印喺卷尾，唔使背</td><td>Exam Review 錄音</td></tr>
 <tr><td>範圍</td><td>L1 Big Data、L2 Parallelism、L3 Spark、L4 Hive/Shark/SparkSQL、L5–L6 NLP + LLM、L7 PageRank、L8 Graph Analytics</td><td>Exam Review.pdf</td></tr>
 </table></div>
 
@@ -45,37 +47,56 @@
 <tr><td><b>Spark DataFrame</b></td><td>—</td><td>—（Quiz 2 考咗 schema + UDF）</td><td>groupBy + sum + orderBy desc</td></tr>
 <tr><td><b>Levenshtein</b></td><td>—</td><td>Teh/The 表 + subproblem + 句子距離（8 分）</td><td>shoe/sock 表 + 句子距離</td></tr>
 <tr><td><b>Word2Vec</b></td><td>Skip-gram windows + CBOW 圖（9 分）</td><td>Embedding 定義、NLL、SGNS（12 分）</td><td>Embedding 定義 + Word2Vec 兩個問題</td></tr>
-<tr><td><b>BPE</b></td><td>—</td><td>apple pen 減到 10 tokens（6 分）</td><td>—</td></tr>
+<tr><td><b>BPE</b> <span class="tag t-skip">今次唔考長題</span></td><td>—</td><td>apple pen 減到 10 tokens（6 分）</td><td>—</td></tr>
 <tr><td><b>TF-IDF + cosine</b></td><td>TF-IDF、user profile、cosine（20 分）</td><td>—</td><td>—</td></tr>
 <tr><td><b>PageRank</b></td><td>5 頁、β = 0.8、2 個 iteration + RDD code（25 分）</td><td>兩個問題 + 4 頁計數（18 分）</td><td><b>同 2026s2 一模一樣</b></td></tr>
 <tr><td><b>Graph analytics</b></td><td>邊個 node centrality 最高（6 分）</td><td>Density、CC、low-degree 點解重要、認 centrality 圖（10 分）</td><td>Diameter、平均 degree、density、CC、平均 CC、認 centrality 圖</td></tr>
-<tr><td>Big Data Vs</td><td>—</td><td>Palantir case study（8 分）</td><td>—</td></tr>
+<tr><td>Big Data Vs <span class="tag t-skip">今次唔考長題</span></td><td>—</td><td>Palantir case study（8 分）</td><td>—</td></tr>
 </table></div>
+
+<h3>Exam Review 錄音：老師親口講嘅重點（2026-11-29）</h3>
+<div class="tw"><table class="stack"><tr><th>課</th><th>老師講考咩</th><th>喺邊度溫</th></tr>
+<tr><td>L1</td><td>只考 6Vs 意思（1 題 MCQ）；Netflix passage 題已刪</td><td><a href="P1-L1-L2.html#l1l2">P1 二</a></td></tr>
+<tr><td>L2</td><td>HDFS 三特點 + 對 MapReduce 嘅限制；<b>Dask 只考 MCQ，唔使記 code</b>（lazy、task graph、chunk 太細 overhead、divide &amp; conquer）</td><td><a href="P1-L1-L2.html#l1l2">P1 二</a></td></tr>
+<tr><td>MapReduce</td><td><b>最大提示</b>：Visits ⨝ UrlInfo 嘅<b>一階段</b>變化題（一個 job join + filter）；pseudocode 一定寫 <b>emit</b>（寫 return 扣分）；要寫 mapper output、reducer output；可能轉 Spark code。MapReduce 問題：mapper output 寫 disk、reducer 經 HDFS 攞數據；Spark 用 memory + lineage</td><td><a href="P1-L1-L2.html#join">P1 四B</a></td></tr>
+<tr><td>Spark RDD</td><td>考 code：map、flatMap、filter、textFile；narrow vs wide；map／flatMap／mapValues／flatMapValues 好多人搞亂</td><td><a href="P2-L3-L4.html#ops">P2 三</a></td></tr>
+<tr><td>DataFrame</td><td><b>約 20%</b>：createDataFrame、schema、select、filter、groupBy、agg、count、alias、join、orderBy、distinct、withColumn；重做 <b>T4 hills</b></td><td><a href="P2-L3-L4.html#hills">P2 hills</a></td></tr>
+<tr><td>NLP</td><td><b>BPE 唔考</b>；前處理、stemming vs lemmatization（lemma 配 POS → 真英文字）、one-hot、bag of words；Levenshtein 識砌 table（重做 Quiz 2 最後一條）</td><td><a href="P3-L5-L6.html#nlp">P3</a></td></tr>
+<tr><td>Embedding</td><td>冇數學；window／window size；<b>skip-gram 用 center word embedding、CBOW 用 context word embedding</b>；CBOW 平均 1/(2m)；SGNS：sigmoid、多類變二元、positive vs negative</td><td><a href="P3-L5-L6.html#sgcbow">P3 概念卡</a></td></tr>
+<tr><td>PageRank</td><td><b>一定考</b>，可能係 <b>Assignment 2 變化題</b>；column sum = 1、dead end／spider trap 點反映喺 matrix 同分數、teleport (1−β)/N；<b>唔考 PageRank code</b></td><td><a href="P4-L7.html#a2">P4 三B</a></td></tr>
+<tr><td>Graph</td><td>基礎（edge、degree、density、degree distribution、path、distance）出 MCQ；長題：diameter、平均路徑、CC、connectivity、<b>centrality 填表</b></td><td><a href="P5-L8.html#a2">P5 四B</a>、<a href="P5-L8.html#fill">四C</a></td></tr></table></div>
 
 <h3>老師出題習慣</h3>
 <ul>
 <li><b>重用題目</b>：Revision Qs 同 2026s2 真卷差唔多逐題一樣；Practice Quiz 2 Q2、Q3、Q4 都係抄 2026s2、2025s1。所以 Revision Qs 係最強預測。</li>
 <li><b>情境包裝</b>：題目會包一個故事（Netflix 字幕、Palantir、搜尋器、社交網絡），但底下計法唔變。</li>
 <li><b>Code 題用 skeleton + TODO／blanks</b>：同 Quiz 2 Q1 一樣，俾你填 transformation 名、schema、UDF。</li>
+<li><b>MapReduce pseudocode 一定寫 <code>emit</code></b>，唔好寫 <code>return</code>（Quiz 1 有人因此扣分）。</li>
 <li><b>計數題要「show all your steps」</b>：PageRank 要寫 matrix 同每個 iteration；Levenshtein 要填成個表。</li>
 <li><b>PageRank：β 題目俾幾多用幾多（past paper 0.8、slide 例子同 T7 0.85）、初始值 1/N（除非題目話 1）、計 2 個 iteration 再排序</b>。</li>
 </ul>
 
 <h2 id="predict">二、預測同溫習次序</h2>
-<p><span class="tag t-must">必考</span>差唔多肯定會出 · <span class="tag t-likely">好可能</span>出其中一部分 · <span class="tag t-know">識認就得</span>多數只喺 MCQ</p>
-<div class="tw"><table>
+<p class="sub">2026-11-29 跟 Exam Review 錄音更新（10 MCQ + 4 長題）。</p>
+<p><span class="tag t-must">必考</span>差唔多肯定會出 · <span class="tag t-likely">好可能</span>出其中一部分 · <span class="tag t-know">識認就得</span>多數只喺 MCQ · <span class="tag t-skip">今次唔考長題</span>有時間先睇</p>
+<div class="tw"><table class="stack">
 <tr><th>級別</th><th>題目</th><th>預計分數</th><th>喺邊頁</th></tr>
-<tr><td><span class="tag t-must">必考</span></td><td>PageRank：stochastic matrix、2 個 iteration、排序；dead end／spider trap 同 teleport</td><td>18–25</td><td><a href="P4-L7.html">P4</a></td></tr>
-<tr><td><span class="tag t-must">必考</span></td><td>MapReduce：Map-Shuffle-Reduce 圖 + pseudocode + PySpark RDD fill-in（flatMap、groupByKey、reduceByKey）</td><td>16–20</td><td><a href="P1-L1-L2.html">P1</a>、<a href="P2-L3-L4.html">P2</a></td></tr>
-<tr><td><span class="tag t-must">必考</span></td><td>Levenshtein：填 DP 表、traceback、句子距離</td><td>8–10</td><td><a href="P3-L5-L6.html">P3</a></td></tr>
-<tr><td><span class="tag t-must">必考</span></td><td>Graph：diameter、平均 degree、density、clustering coefficient、認 centrality</td><td>10</td><td><a href="P5-L8.html">P5</a></td></tr>
-<tr><td><span class="tag t-likely">好可能</span></td><td>Spark DataFrame code：groupBy、agg、orderBy、UDF、schema</td><td>8–12</td><td><a href="P2-L3-L4.html">P2</a></td></tr>
-<tr><td><span class="tag t-likely">好可能</span></td><td>Word2Vec：skip-gram windows、CBOW 圖、SGNS、Word2Vec 嘅問題</td><td>6–10</td><td><a href="P3-L5-L6.html">P3</a></td></tr>
-<tr><td><span class="tag t-likely">好可能</span></td><td>BPE、TF-IDF + cosine + user profile</td><td>6–20</td><td><a href="P3-L5-L6.html">P3</a></td></tr>
-<tr><td><span class="tag t-know">識認就得</span></td><td>6Vs、HDFS、Dask chunks、RDD lineage／lazy、Hive／Shark／Spark SQL、LLM 基礎</td><td>MCQ</td><td>P1、P2、P3</td></tr>
+<tr><td><span class="tag t-must">必考</span></td><td>PageRank：Assignment 2 Q1 變化（matrix、2 個 iteration、排序）+ column sum、dead end／spider trap、teleport</td><td>~20</td><td><a href="P4-L7.html#a2">P4 三B</a>、<a href="P4-L7.html#demo">三</a></td></tr>
+<tr><td><span class="tag t-must">必考</span></td><td>MapReduce 一階段 reduce-side join + filter：emit pseudocode、mapper／shuffle／reducer output，可能轉 RDD code</td><td>~20</td><td><a href="P1-L1-L2.html#join">P1 四B</a>、<a href="P2-L3-L4.html">P2</a></td></tr>
+<tr><td><span class="tag t-must">必考</span></td><td>Spark DataFrame（約 20%）：createDataFrame、schema、select、filter、groupBy、agg、alias、join、orderBy、distinct、withColumn（T4 hills 類）</td><td>~20</td><td><a href="P2-L3-L4.html#sql">P2 四</a>、<a href="P2-L3-L4.html#dffill">七</a></td></tr>
+<tr><td><span class="tag t-must">必考</span></td><td>Graph：diameter、平均路徑長度、CC、<b>centrality 填表</b>（closeness、harmonic、betweenness）</td><td>~15–20</td><td><a href="P5-L8.html#a2">P5 四B</a>、<a href="P5-L8.html#fill">四C</a></td></tr>
+<tr><td><span class="tag t-likely">好可能</span></td><td>Levenshtein 砌表（Quiz 2 最後一條）、skip-gram／CBOW 用邊個 embedding、SGNS（可能係第 4 條長題或者 MCQ）</td><td>~10 或 MCQ</td><td><a href="P3-L5-L6.html#sim">P3 五</a>、<a href="P3-L5-L6.html#sgcbow">六</a></td></tr>
+<tr><td><span class="tag t-know">識認就得</span></td><td>6Vs、HDFS 三特點、MapReduce 限制（寫 disk）、Dask（lazy、task graph、chunk）、narrow vs wide、map／flatMap／mapValues／flatMapValues、stemming vs lemmatization、one-hot、BoW、graph 基礎量度</td><td>MCQ</td><td>P1–P5</td></tr>
+<tr><td><span class="tag t-skip">今次唔考長題</span></td><td>BPE、Netflix／Palantir 4V case study、PageRank PySpark code、T7 收斂 loop、Dask code、RDD vs DataFrame 解釋題（TF-IDF 老師錄音冇提，唔肯定，保留喺 P3）</td><td>—</td><td>保留喺 P1、P3、P4</td></tr>
 </table></div>
-<div class="tip"><b>溫習次序建議（距離考試大約兩個禮拜）</b>
-先做分數最多又最穩陣嘅：<b>P4 PageRank → P5 Graph → P3 Levenshtein／Word2Vec → P1 + P2 MapReduce 同 Spark code</b>，最後做 MCQ 同模擬卷。</div>
+<h3>Section B 四條預測</h3>
+<ol class="steps">
+<li><b>MapReduce + RDD</b>：一階段 join 變化題（兩個 table 喺同一個 job join 埋再 filter），寫 emit pseudocode + mapper／reducer output 表，可能再寫 RDD code。→ <a href="P1-L1-L2.html#join">P1 四B（J1、J2）</a></li>
+<li><b>Spark DataFrame（約 20 分）</b>：T4 hills 類（兩個 file 合併再 filter、withColumn、groupBy + agg + orderBy）。→ <a href="P2-L3-L4.html#hills">P2 hills</a>、<a href="P2-L3-L4.html#dffill">DataFrame 填充</a></li>
+<li><b>PageRank</b>：Assignment 2 Q1 變化 + dead end／spider trap。→ <a href="P4-L7.html#a2">P4 三B（Q1、V1、V2）</a></li>
+<li><b>Graph centrality 填表</b>（Assignment 2 Q3–Q5 類）；或者 Levenshtein + skip-gram／CBOW（Revision Qs 有 5 個主題但只得 4 條，唔肯定邊個唔出）。→ <a href="P5-L8.html#fill">P5 四C</a>、<a href="P3-L5-L6.html#sim">P3 五</a></li></ol>
+<div class="tip"><b>溫習次序建議（距離 12 月 5 日考試大約一個禮拜）</b>
+① <a href="P4-L7.html#a2">P4 Assignment 2 PageRank</a> → ② <a href="P1-L1-L2.html#join">P1 一階段 join</a> → ③ <a href="P2-L3-L4.html#hills">P2 DataFrame（T4 hills + 填充）</a> → ④ <a href="P5-L8.html#a2">P5 Assignment 2 graph + 填表</a> → ⑤ <a href="P3-L5-L6.html#sim">P3 Levenshtein</a> + <a href="P3-L5-L6.html#sgcbow">skip-gram／CBOW</a> → 最後做各頁 MCQ 同模擬卷。BPE、4V case study、PageRank code 有時間先睇。</div>
 
 <h2 id="rq">三、Revision Questions 2026/27 答案</h2>
 <p>呢份係老師派嘅溫習題，同 2026s2 真卷幾乎一樣，最大機會再出。每題答案都係「考試寫法」，詳細教學喺對應嘅 P 頁。</p>

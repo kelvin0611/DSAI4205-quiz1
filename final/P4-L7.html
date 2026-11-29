@@ -26,6 +26,7 @@ td.c,th.c{text-align:center}
 .t-must{background:var(--badbg);color:var(--bad);border-color:transparent}
 .t-likely{background:var(--warnbg);color:var(--warn);border-color:transparent}
 .t-know{background:var(--okbg);color:var(--ok);border-color:transparent}
+.t-skip{background:#E6E8EC;color:#566273;border-color:#C4CBD4}
 .tip,.warn,.memo{border-radius:0;padding:10px 14px;margin:12px 0;border-left:4px solid}
 .tip{background:var(--soft);border-color:var(--acc2)}.warn{background:var(--warnbg);border-color:var(--warn)}.memo{background:var(--okbg);border-color:var(--ok)}
 .tip b:first-child,.warn b:first-child,.memo b:first-child{display:block;margin-bottom:2px}
@@ -169,12 +170,13 @@ svg.dia .tshuf{fill:var(--shuf);font-weight:600}
 <p class="sub">必考，每次 18–25 分 · 對應 L7_Link Analysis.pdf、2025s1 Q3、2026s2 Q3、Revision Qs</p>
 <ul class="toc">
 <li><a href="#exam">一、點考</a></li><li><a href="#notes">二、筆記：由零講起</a></li>
-<li><a href="#demo">三、完整示範：2025s1 Q3</a></li><li><a href="#drill">四、計數 drill</a></li>
-<li><a href="#code">五、PySpark PageRank code（2025s1）</a></li><li><a href="#t7">六、T7 RDD PageRank（收斂 loop）</a></li>
+<li><a href="#demo">三、完整示範：2025s1 Q3</a></li><li><a href="#a2">三B、Assignment 2 Q1 全答 + 變化題 ⭐</a></li><li><a href="#drill">四、計數 drill</a></li>
+<li><a href="#code">五、PySpark PageRank code（今次唔考）</a></li><li><a href="#t7">六、T7 RDD PageRank（今次唔考長題）</a></li>
 <li><a href="#mcq">七、MCQ</a></li><li><a href="#short">八、短答題</a></li><li><a href="#faq">九、常見疑問</a></li></ul>
 
 <h2 id="exam">一、點考</h2>
 <table class="stack"><tr><th>卷</th><th>題目</th><th>分數</th></tr>
+<tr><td><b>Exam Review 錄音（2026-11-29）</b></td><td>老師：PageRank <b>一定考</b>，可能係 <b>Assignment 2 Q1 變化題</b>；要識 column sum = 1、dead end／spider trap 點反映喺 matrix 同分數、teleport 常數 (1−β)/N；<b>唔考 PageRank code</b>（答案喺 <a href="#a2">三B</a>）</td><td>~20</td></tr>
 <tr><td>2025s1 Q3</td><td>5 頁 graph：(a) stochastic matrix (b) iteration 1、2 + 排序 (c) 用 RDD 寫 power iteration</td><td>25</td></tr>
 <tr><td>2026s2 Q3 ／ Revision Qs</td><td>(a) 兩個問題 + 例子 + 解決方法 (b) 4 頁 graph：matrix + 2 個 iteration + 排序</td><td>18</td></tr>
 <tr><td>L7 p.46–48（slide 例子）</td><td>Complete algorithm（S 補返）：dead end、spider trap 逐步計，β = 0.85（答案喺 <a href="#complete">7b</a>）</td><td>—</td></tr>
@@ -603,6 +605,125 @@ Reduce(key = page, values = contributions):
 <div class="warn"><b>易錯</b>Iteration 2 一定用 iteration 1 嘅結果，唔好再用 0.2。頁 1 冇 in-link，所以永遠只係 0.04。</div>
 </div></details>
 <p>(c) RDD code 喺 <a href="#code">第五部分</a>。</p>
+<h2 id="a2">三B、Assignment 2 Q1 全答 + 變化題 <span class="tag t-must">老師提示</span></h2>
+<div class="key"><b>一分鐘重點</b><ul>
+<li>老師喺 Exam Review 講：PageRank <b>一定考</b>，好可能係 <b>Assignment 2 Q1 嘅變化題</b>（換 graph、換 β、加 dead end 或者 spider trap）。</li>
+<li>做法同上面 2025s1 Q3 一樣五步：數 out-degree → 砌 M → 寫 equation → iteration 1、2 → 排序。</li>
+<li>每個 iteration 計完都要檢查<b>總和 = 1</b>。唔係 1，就一定係 matrix 砌錯，或者有 dead end 冇處理。</li>
+<li>老師特別提：<b>stochastic matrix 每個 column 加埋 = 1</b>；唔係 1 代表有 dead end（column 全 0）。</li></ul></div>
+
+<div class="practice" id="a2q1"><span class="src">Assignment 2 Q1（30 分）</span>
+<h4>4 頁網頁，β = 0.8，初始值 \(r^{(0)} = 1/N\)。(a) 砌 stochastic adjacency matrix（10 分）(b) 計 iteration 1、2，再由大到細排序，要寫晒步驟（20 分）</h4>
+<figure class="fig"><svg viewBox="0 0 300 250" role="img" aria-label="Assignment 2 Q1 graph" style="max-width:280px"><defs><marker id="a2m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs><line class="ln" x1="79.0" y1="50.0" x2="219.0" y2="50.0" marker-end="url(#a2m)"/><line class="ln" x1="60.0" y1="69.0" x2="60.0" y2="179.0" marker-end="url(#a2m)"/><path class="ln" d="M223.8 40.1 Q150 -5 77.9 39.0" marker-end="url(#a2m)"/><line class="ln" x1="240.0" y1="69.0" x2="240.0" y2="179.0" marker-end="url(#a2m)"/><path class="ln" d="M48.8 184.7 Q5 125 47.6 66.9" marker-end="url(#a2m)"/><line class="ln" x1="221.0" y1="200.0" x2="81.0" y2="200.0" marker-end="url(#a2m)"/><circle class="bx" cx="60" cy="50" r="19"/><text x="60" y="55" text-anchor="middle" font-weight="700">1</text><circle class="bx" cx="240" cy="50" r="19"/><text x="240" y="55" text-anchor="middle" font-weight="700">2</text><circle class="bx" cx="60" cy="200" r="19"/><text x="60" y="205" text-anchor="middle" font-weight="700">3</text><circle class="bx" cx="240" cy="200" r="19"/><text x="240" y="205" text-anchor="middle" font-weight="700">4</text></svg><figcaption>Assignment 2 Q1 嘅 graph（由 PDF 圖片逐條箭咀讀出嚟）</figcaption></figure>
+
+<span class="lab">Step 0：由圖讀 edge</span>
+<p>每條線睇<b>箭咀喺邊一頭</b>：箭咀指住嗰個 node 係「去」，另一頭係「由」。逐個 node 寫低佢射出去去邊：</p>
+<div class="tw"><table class="nostack"><tr><th>頁</th><th>箭咀射去（out-link）</th><th class="c">out-degree \(d_i\)</th><th>每條 link 分到</th></tr>
+<tr><td>1</td><td>2、3</td><td class="c">2</td><td>\(r_1/2\)</td></tr>
+<tr><td>2</td><td>1、4</td><td class="c">2</td><td>\(r_2/2\)</td></tr>
+<tr><td>3</td><td>1</td><td class="c">1</td><td>\(r_3\)（全部俾 1）</td></tr>
+<tr><td>4</td><td>3</td><td class="c">1</td><td>\(r_4\)（全部俾 3）</td></tr></table></div>
+<div class="warn"><b>易錯：兩條彎線</b>上面嗰條彎線箭咀喺 1，所以係 <b>2 → 1</b>（1 → 2 係直線嗰條）。左邊嗰條彎線箭咀亦喺 1，所以係 <b>3 → 1</b>（1 → 3 係直線嗰條）。即係 1 同 2、1 同 3 都係<b>雙向</b>。另外題目 (b) 寫「all five webpages」係筆誤，N = 4。</div>
+
+<span class="lab">(a) Stochastic adjacency matrix M</span>
+<p>規則：<b>column = 由邊頁出發，row = 去邊頁</b>。頁 i link 去頁 j，就喺第 j row、第 i column 填 \(1/d_i\)。</p>
+<ol class="steps">
+<li>Column 1（由 1 出發）：1 → 2、3，\(d_1 = 2\)，所以 row 2、row 3 填 1/2。</li>
+<li>Column 2（由 2 出發）：2 → 1、4，\(d_2 = 2\)，所以 row 1、row 4 填 1/2。</li>
+<li>Column 3（由 3 出發）：3 → 1，\(d_3 = 1\)，所以 row 1 填 1。</li>
+<li>Column 4（由 4 出發）：4 → 3，\(d_4 = 1\)，所以 row 3 填 1。</li>
+<li>檢查：每個 column 加埋都係 1 ✓（冇 dead end）。</li></ol>
+<div class="fx">$$M = \begin{bmatrix} 0 & \tfrac12 & 1 & 0 \\ \tfrac12 & 0 & 0 & 0 \\ \tfrac12 & 0 & 0 & 1 \\ 0 & \tfrac12 & 0 & 0 \end{bmatrix}$$</div>
+<p class="sub">（row 由上至下 = 去 1、2、3、4；column 由左至右 = 由 1、2、3、4）</p>
+<p>如果想寫埋 Google matrix \(A = \beta M + (1-\beta)\left[\tfrac1N\right]_{N\times N}\)：每格 = 0.8 × M 嗰格 + 0.05。</p>
+<div class="fx">$$A = \begin{bmatrix} 0.05 & 0.45 & 0.85 & 0.05 \\ 0.45 & 0.05 & 0.05 & 0.05 \\ 0.45 & 0.05 & 0.05 & 0.85 \\ 0.05 & 0.45 & 0.05 & 0.05 \end{bmatrix}$$</div>
+<span class="lab">(b) 寫每頁嘅 equation</span>
+<p>Teleport 常數 \((1-\beta)/N = 0.2/4 = 0.05\)。由 M 嘅每一個 <b>row</b> 讀出邊個 link 入嚟：</p>
+<div class="fx">$$r_1 = 0.8\left(\tfrac{r_2}{2} + r_3\right) + 0.05$$</div>
+<div class="fx">$$r_2 = 0.8\left(\tfrac{r_1}{2}\right) + 0.05$$</div>
+<div class="fx">$$r_3 = 0.8\left(\tfrac{r_1}{2} + r_4\right) + 0.05$$</div>
+<div class="fx">$$r_4 = 0.8\left(\tfrac{r_2}{2}\right) + 0.05$$</div>
+<span class="lab eg">Iteration 1（代 \(r^{(0)} = [0.25, 0.25, 0.25, 0.25]\)）</span>
+<div class="tw"><table class="nostack"><tr><th>頁</th><th>代入</th><th class="c">結果</th></tr>
+<tr><td>1</td><td>0.8(0.125 + 0.25) + 0.05 = 0.8 × 0.375 + 0.05</td><td class="c"><b>0.35</b></td></tr>
+<tr><td>2</td><td>0.8(0.125) + 0.05 = 0.10 + 0.05</td><td class="c"><b>0.15</b></td></tr>
+<tr><td>3</td><td>0.8(0.125 + 0.25) + 0.05</td><td class="c"><b>0.35</b></td></tr>
+<tr><td>4</td><td>0.8(0.125) + 0.05</td><td class="c"><b>0.15</b></td></tr></table></div>
+<p>檢查：0.35 + 0.15 + 0.35 + 0.15 = 1 ✓</p>
+
+<span class="lab eg">Iteration 2（代 \(r^{(1)} = [0.35, 0.15, 0.35, 0.15]\)）</span>
+<div class="tw"><table class="nostack"><tr><th>頁</th><th>代入</th><th class="c">結果</th></tr>
+<tr><td>1</td><td>0.8(0.15/2 + 0.35) + 0.05 = 0.8 × 0.425 + 0.05</td><td class="c"><b>0.39</b></td></tr>
+<tr><td>2</td><td>0.8(0.35/2) + 0.05 = 0.8 × 0.175 + 0.05</td><td class="c"><b>0.19</b></td></tr>
+<tr><td>3</td><td>0.8(0.35/2 + 0.15) + 0.05 = 0.8 × 0.325 + 0.05</td><td class="c"><b>0.31</b></td></tr>
+<tr><td>4</td><td>0.8(0.15/2) + 0.05 = 0.8 × 0.075 + 0.05</td><td class="c"><b>0.11</b></td></tr></table></div>
+<p>檢查：0.39 + 0.19 + 0.31 + 0.11 = 1 ✓</p>
+
+<span class="lab">排序</span>
+<p><b>Page 1 (0.39) &gt; Page 3 (0.31) &gt; Page 2 (0.19) &gt; Page 4 (0.11)</b></p>
+<span class="lab why">點解係咁</span>
+<ul><li>Page 1 有兩個人 link 佢，而且 page 3 只得一條 out-link，<b>成份分俾晒 1</b>，所以 1 最高。</li>
+<li>Page 3 都有兩個 in-link（1 同 4），而 4 亦係成份俾 3，所以第二。</li>
+<li>Page 4 只得 2 分一半俾佢，而 2 本身唔高，所以最低。</li>
+<li>Python（numpy 分數計、networkx 核對）一路 iterate 落去收斂到 [0.371, 0.198, 0.302, 0.129]，次序同 iteration 2 一樣。</li></ul>
+</div>
+
+<div class="practice" id="a2v1"><span class="src">變化題 V1 · Dead end（老師話：column 加埋唔係 1 會點？）</span>
+<h4>同 Q1 一樣，但刪走 4 → 3（page 4 冇 out-link）。β = 0.8，dead end 用「一定 teleport」處理，計 iteration 1、2 同排序。</h4>
+<figure class="fig"><svg viewBox="0 0 300 250" role="img" aria-label="Assignment 2 Q1 graph" style="max-width:280px"><defs><marker id="a2v1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs><line class="ln" x1="79.0" y1="50.0" x2="219.0" y2="50.0" marker-end="url(#a2v1)"/><line class="ln" x1="60.0" y1="69.0" x2="60.0" y2="179.0" marker-end="url(#a2v1)"/><path class="ln" d="M223.8 40.1 Q150 -5 77.9 39.0" marker-end="url(#a2v1)"/><line class="ln" x1="240.0" y1="69.0" x2="240.0" y2="179.0" marker-end="url(#a2v1)"/><path class="ln" d="M48.8 184.7 Q5 125 47.6 66.9" marker-end="url(#a2v1)"/><circle class="bx" cx="60" cy="50" r="19"/><text x="60" y="55" text-anchor="middle" font-weight="700">1</text><circle class="bx" cx="240" cy="50" r="19"/><text x="240" y="55" text-anchor="middle" font-weight="700">2</text><circle class="bx" cx="60" cy="200" r="19"/><text x="60" y="205" text-anchor="middle" font-weight="700">3</text><circle class="ac" cx="240" cy="200" r="19"/><text x="240" y="205" text-anchor="middle" font-weight="700">4</text></svg><figcaption>紅色 = dead end（page 4 冇箭咀射出去）</figcaption></figure>
+<details class="ans"><summary>睇答案</summary><div>
+<ol class="steps">
+<li><b>認出 dead end</b>：page 4 冇 out-link，M 嘅 column 4 全部係 0，加埋 = 0 ≠ 1，<b>M 唔再 column stochastic</b>。</li>
+<li><b>唔處理會點</b>：每個 iteration 去到 4 嘅分數就漏走。照計：iteration 1 總和 = 0.8，iteration 2 = 0.72，一路細落去。</li>
+<li><b>處理</b>：dead end 嗰個 column 改做全部 \(1/N = 1/4\)（即係去到 4 一定隨機跳去任何一頁）。</li></ol>
+<div class="fx">$$M' = \begin{bmatrix} 0 & \tfrac12 & 1 & \tfrac14 \\ \tfrac12 & 0 & 0 & \tfrac14 \\ \tfrac12 & 0 & 0 & \tfrac14 \\ 0 & \tfrac12 & 0 & \tfrac14 \end{bmatrix}$$</div>
+<div class="fx">$$r_1 = 0.8\left(\tfrac{r_2}{2} + r_3 + \tfrac{r_4}{4}\right) + 0.05$$</div>
+<div class="fx">$$r_2 = 0.8\left(\tfrac{r_1}{2} + \tfrac{r_4}{4}\right) + 0.05$$</div>
+<div class="fx">$$r_3 = 0.8\left(\tfrac{r_1}{2} + \tfrac{r_4}{4}\right) + 0.05$$</div>
+<div class="fx">$$r_4 = 0.8\left(\tfrac{r_2}{2} + \tfrac{r_4}{4}\right) + 0.05$$</div>
+<div class="tw"><table class="nostack"><tr><th>頁</th><th>Iteration 1</th><th>Iteration 2</th></tr>
+<tr><td>1</td><td>0.8(0.125 + 0.25 + 0.0625) + 0.05 = <b>0.40</b></td><td>0.8(0.1 + 0.2 + 0.05) + 0.05 = <b>0.33</b></td></tr>
+<tr><td>2</td><td>0.8(0.125 + 0.0625) + 0.05 = <b>0.20</b></td><td>0.8(0.2 + 0.05) + 0.05 = <b>0.25</b></td></tr>
+<tr><td>3</td><td>0.8(0.125 + 0.0625) + 0.05 = <b>0.20</b></td><td>0.8(0.2 + 0.05) + 0.05 = <b>0.25</b></td></tr>
+<tr><td>4</td><td>0.8(0.125 + 0.0625) + 0.05 = <b>0.20</b></td><td>0.8(0.1 + 0.05) + 0.05 = <b>0.17</b></td></tr>
+<tr><td>總和</td><td>1 ✓</td><td>1 ✓</td></tr></table></div>
+<p>排序：<b>1 (0.33) &gt; 2 = 3 (0.25) &gt; 4 (0.17)</b>。（Python 核對；收斂值 [0.362, 0.230, 0.230, 0.178]。）</p>
+<div class="warn"><b>易錯</b>Iteration 2 代 r₄ 用 iteration 1 嘅 0.20，所以 r₄/4 = 0.05；唔好用返 0.25。如果題目冇講點處理 dead end，寫明你用咗「column 改 1/N」，或者用 slide 嘅 complete algorithm（計完再將漏咗嘅 1 − S 平均加返），兩個做法答案一樣。</div>
+</div></details></div>
+
+<div class="practice" id="a2v2"><span class="src">變化題 V2 · Spider trap + β = 0.85</span>
+<h4>1 → 2、3；2 → 1、4；3 → 4；4 → 3。β = 0.85，計 iteration 1、2，排序，再講 3、4 係咩問題，冇 teleport 會點。</h4>
+<figure class="fig"><svg viewBox="0 0 300 260" role="img" aria-label="spider trap variant" style="max-width:280px"><defs><marker id="a2v2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs><line class="ln" x1="79.0" y1="50.0" x2="219.0" y2="50.0" marker-end="url(#a2v2)"/><line class="ln" x1="60.0" y1="69.0" x2="60.0" y2="179.0" marker-end="url(#a2v2)"/><path class="ln" d="M223.8 40.1 Q150 -5 77.9 39.0" marker-end="url(#a2v2)"/><line class="ln" x1="240.0" y1="69.0" x2="240.0" y2="179.0" marker-end="url(#a2v2)"/><line class="ln" x1="79.0" y1="200.0" x2="219.0" y2="200.0" marker-end="url(#a2v2)"/><path class="ln" d="M223.0 208.5 Q150 245 78.8 209.4" marker-end="url(#a2v2)"/><circle class="bx" cx="60" cy="50" r="19"/><text x="60" y="55" text-anchor="middle" font-weight="700">1</text><circle class="bx" cx="240" cy="50" r="19"/><text x="240" y="55" text-anchor="middle" font-weight="700">2</text><circle class="ac" cx="60" cy="200" r="19"/><text x="60" y="205" text-anchor="middle" font-weight="700">3</text><circle class="ac" cx="240" cy="200" r="19"/><text x="240" y="205" text-anchor="middle" font-weight="700">4</text></svg><figcaption>紅色 = spider trap（3、4 只係互相 link，入得去出唔返）</figcaption></figure>
+<details class="ans"><summary>睇答案</summary><div>
+<p>Teleport 常數 = (1 − 0.85)/4 = <b>0.0375</b>。每個 column 加埋都係 1（冇 dead end），但 3、4 係 spider trap。</p>
+<div class="fx">$$M = \begin{bmatrix} 0 & \tfrac12 & 0 & 0 \\ \tfrac12 & 0 & 0 & 0 \\ \tfrac12 & 0 & 0 & 1 \\ 0 & \tfrac12 & 1 & 0 \end{bmatrix}$$</div>
+<div class="fx">$$r_1 = 0.85\,\tfrac{r_2}{2} + 0.0375$$</div>
+<div class="fx">$$r_2 = 0.85\,\tfrac{r_1}{2} + 0.0375$$</div>
+<div class="fx">$$r_3 = 0.85\left(\tfrac{r_1}{2} + r_4\right) + 0.0375$$</div>
+<div class="fx">$$r_4 = 0.85\left(\tfrac{r_2}{2} + r_3\right) + 0.0375$$</div>
+<div class="tw"><table class="nostack"><tr><th>頁</th><th>Iteration 1</th><th>Iteration 2</th></tr>
+<tr><td>1</td><td>0.85 × 0.125 + 0.0375 = <b>0.14375</b></td><td>0.85 × 0.071875 + 0.0375 = <b>0.09859</b></td></tr>
+<tr><td>2</td><td>同 1 = <b>0.14375</b></td><td><b>0.09859</b></td></tr>
+<tr><td>3</td><td>0.85(0.125 + 0.25) + 0.0375 = <b>0.35625</b></td><td>0.85(0.071875 + 0.35625) + 0.0375 = <b>0.40141</b></td></tr>
+<tr><td>4</td><td>同 3 = <b>0.35625</b></td><td><b>0.40141</b></td></tr>
+<tr><td>總和</td><td>1 ✓</td><td>1 ✓</td></tr></table></div>
+<p>排序：<b>3 = 4 (0.4014) &gt; 1 = 2 (0.0986)</b>。</p>
+<ul><li><b>問題</b>：3、4 係 spider trap，分數一入去就出唔返，每個 iteration 都吸多啲。</li>
+<li><b>冇 teleport（β = 1）</b>：1、2 嘅分數每步減半（0.125 → 0.0625 → 0.03125 …）趨向 0，3、4 各自趨向 0.5，即係 trap 吸晒所有分數。</li>
+<li><b>有 teleport</b>：每步有 15% 機會隨機跳走，所以 1、2 唔會變 0；收斂值 3、4 = 0.435，1、2 = 0.065（Python 核對）。</li></ul>
+</div></details></div>
+
+<div class="practice" id="a2q2"><span class="src">Assignment 2 Q2（20 分） · <span class="tag t-skip">今次唔考 code</span></span>
+<h4>T7 PageRank code 嘅 bug：邊種 node 會出事？</h4>
+<p>老師講咗今次<b>唔考 PageRank code</b>，所以只記簡短答案，MCQ 可能會問概念。</p>
+<details class="ans"><summary>睇簡短答案</summary><div>
+<ul><li><b>出事嘅 node：冇 in-link 嘅 node</b>。例：A → B、B → C、C → B（A 冇人 link）。</li>
+<li><code>flatMap(computeContributions)</code> 只會為「有人 link 去」嘅 node 產生 (dst, contribution)，所以 A 唔會出現喺 contribution。</li>
+<li><code>reduceByKey(add)</code> 之後 new_ranks 冇 A，A 應該有嘅 \((1-\beta)/N\) 冇咗。</li>
+<li>下一輪 <code>adj_list.join(ranks)</code> 係 inner join，A 冇 rank 就被<b>丟走</b>，A 俾 B 嘅 contribution 都冇埋，B 嘅分數亦計錯；diff 嗰度嘅 join 亦唔會計 A。</li>
+<li>修正：reduceByKey 之前 union 返每個 node 一個 0（例如 <code>adj_list.mapValues(lambda _: 0.0).union(contribution).reduceByKey(add)</code>），確保每個 node 都有 rank。</li></ul>
+</div></details></div>
+
 <h2 id="drill">四、計數 drill</h2>
 <p class="q">Drill 1 · 冇 teleport 嘅 power iteration（lecture slide 24）</p>
 <p>A → B, C, D；B → A, D；C → A；D → B, C。β = 1（即係冇 teleport），用分數計兩步。</p>
@@ -661,7 +782,8 @@ r_c = r_b/2
 r_a = 2/5, r_b = 2/5, r_c = 1/5</code></pre>
 </div></details>
 
-<h2 id="code">五、PySpark PageRank code（2025s1 Q3c，10 分）</h2>
+<h2 id="code">五、PySpark PageRank code（2025s1 Q3c，10 分）<span class="tag t-skip">今次唔考長題</span></h2>
+<div class="warn"><b>今次唔考 PageRank code</b>老師喺 Exam Review 講明唔考 PageRank code。呢節保留做參考，有時間先睇；MCQ 可能問 flatMap／reduceByKey 喺 PageRank 嘅角色。</div>
 <p>要求：用 adjacency list RDD <code>(node, [out-neighbours])</code>，只用 RDD transformation（map、flatMap、join、reduceByKey），唔用 DataFrame 或者 matrix。</p>
 <pre><code>from pyspark.sql import SparkSession
 from operator import add
@@ -707,7 +829,7 @@ for page, r in sorted(ranks.collect()):
 <tr><td><code>mapValues(β·s + (1−β)/N)</code></td><td>加 teleport</td></tr></table></div>
 <p>輸出：1 0.04、2 0.3547、3 0.2107、4 0.0507、5 0.344，同人手計一樣（已用 Python 模擬 RDD 運算核對）。</p>
 
-<h2 id="t7">六、T7 RDD PageRank（tutorial 版，有收斂 loop）</h2>
+<h2 id="t7">六、T7 RDD PageRank（tutorial 版，有收斂 loop）<span class="tag t-skip">今次唔考長題</span><span class="tag t-skip">收斂 loop 只考 MCQ</span></h2>
 <p>同上面 2025s1 嘅 code 唔同：T7 由 <b>edge list</b> 開始，自己砌 adjacency list，而且用 <b>L1 change &lt; ε</b> 做停止條件。Notebook 每格 code 都係 <code>...</code>（俾你填），所以考 fill-in 好可能就係呢 7 步。</p>
 <div class="key"><b>一分鐘重點</b><ul>
 <li>Graph：1 → 2, 3；2 → 3；3 → 1（即 A → B, C；B → C；C → A），β = 0.85，N = 3。</li>
@@ -814,7 +936,10 @@ print(f"Converged after {it} iterations.")</code></pre>
 {"t":"L7","s":"<p>T7: links (1,2), (1,3), (2,3), (3,1), β = 0.85, r = 1/3 each. What is r₂ after one iteration?</p>","o":["0.1667","0.1917","0.475","0.4250"],"a":1,"e":"M·r 俾頁 2 = (1/3)/2 = 1/6；0.85 × 1/6 + 0.15/3 = 0.1417 + 0.05 = <b>0.1917</b>。"},
 {"t":"L7","s":"<p>The T7 notebook writes r(t+1) = βMr(t) + β/n. What is wrong?</p>","o":["Nothing","It should be (1 − β)/n; with β/n the ranks no longer sum to 1","It should be β/n²","It should be 1 − β without /n"],"a":1,"e":"筆誤。正確係 (1 − β)/n：notebook 輸出 0.1917 = 0.85/6 + 0.05。用 β/n 第一步總和已經 = 1.7。"},
 {"t":"L7","s":"<p>In the MapReduce example, Links.txt has A → B, C, D and the initial PageRank of every page is 1. What does the mapper emit for page A?</p>","o":["(A, 1)","(B, 1/3), (C, 1/3), (D, 1/3)","(B, 1/12), (C, 1/12), (D, 1/12)","(B, 1), (C, 1), (D, 1)"],"a":1,"e":"PR(A) ÷ out-degree = 1/3，key 係目的地頁。題目起點用 1 就跟題目，唔係 1/4。"},
-{"t":"L7","s":"<p>In the T7 convergence loop, the L1 change is:</p>","o":["max |r_new − r_old|","Σ |r_new − r_old| over all pages","Σ r_new","|Σ r_new − 1|"],"a":1,"e":"L1 change = 每頁差嘅<b>絕對值加埋</b>；&lt; ε（10⁻⁴）就停。"}
+{"t":"L7","s":"<p>In the T7 convergence loop, the L1 change is:</p>","o":["max |r_new − r_old|","Σ |r_new − r_old| over all pages","Σ r_new","|Σ r_new − 1|"],"a":1,"e":"L1 change = 每頁差嘅<b>絕對值加埋</b>；&lt; ε（10⁻⁴）就停。"},
+{"t":"L7","s":"<p>In a PageRank transition matrix M, one column sums to 0 instead of 1. What does this mean?</p>","o":["That page is a spider trap","That page is a dead end (no out-links), so its importance leaks out","β is too large","The graph is undirected"],"a":1,"e":"Column = 由嗰頁出發。全 0 = 冇 out-link = <b>dead end</b>，每個 iteration 總和會細過 1。處理：嗰個 column 改做 1/N。"},
+{"t":"L7","s":"<p>Assignment 2 Q1 graph (1→2,3; 2→1,4; 3→1; 4→3), β = 0.8, r(0) = 1/4. What is r₁ after iteration 1?</p>","o":["0.25","0.30","0.35","0.39"],"a":2,"e":"r₁ = 0.8(r₂/2 + r₃) + 0.05 = 0.8(0.125 + 0.25) + 0.05 = <b>0.35</b>（iteration 2 先係 0.39）。"},
+{"t":"L7","s":"<p>Pages 3 and 4 only link to each other (spider trap). With teleport β = 0.85, after many iterations their scores will:</p>","o":["Become exactly 1 in total","Become large but stay below 1 in total, because of teleport","Become 0","Oscillate forever"],"a":1,"e":"冇 teleport 會吸晒（總和 → 1）；有 teleport 每步有 15% 跳走，所以停喺一個細過 1 嘅值（例：變化題 V2 收斂到 0.87）。"}
 ]</script></div>
 
 <h2 id="short">八、短答題</h2>

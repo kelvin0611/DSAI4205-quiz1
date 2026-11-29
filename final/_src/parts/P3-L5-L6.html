@@ -4,14 +4,14 @@
 <li><a href="#exam">一、點考</a></li><li><a href="#nlp">二、L5 NLP 前處理同文字表示</a></li>
 <li><a href="#tfidf">三、TF-IDF + user profile + cosine（log₂ 版）</a></li><li><a href="#tfidfrdd">四、RDD 手計 TF-IDF（T5）</a></li>
 <li><a href="#sim">五、L6 Text similarity（Levenshtein 兩個擺法）</a></li>
-<li><a href="#emb">六、L6 Word embedding</a></li><li><a href="#past">七、Past paper 全答</a></li>
+<li><a href="#emb">六、L6 Word embedding（＋ skip-gram／CBOW 用邊個 embedding）</a></li><li><a href="#past">七、Past paper 全答</a></li>
 <li><a href="#drill">八、計數 drill</a></li><li><a href="#mcq">九、MCQ</a></li>
 <li><a href="#short">十、短答題</a></li><li><a href="#faq">十一、常見疑問</a></li></ul>
 
 <h2 id="exam">一、點考</h2>
 <div class="tw"><table><tr><th>題型</th><th>出現過喺</th><th>分數</th></tr>
 <tr><td>Levenshtein：填 DP 表、traceback／subproblem、句子距離</td><td>2026s2 Q4e、Quiz 2 Q2、Revision Qs</td><td>8–10</td></tr>
-<tr><td>BPE：將字串減到指定 token 數；用 merge rules 切新句子（segmenter）</td><td>2026s2 Q4d、Practice Quiz 2、L5 p.20</td><td>6</td></tr>
+<tr><td>BPE：將字串減到指定 token 數；用 merge rules 切新句子（segmenter）<span class="tag t-skip">今次唔考長題</span></td><td>2026s2 Q4d、Practice Quiz 2、L5 p.20</td><td>6</td></tr>
 <tr><td>Skip-gram windows + CBOW 架構圖</td><td>2025s1 Q2a,b、Practice Quiz 2</td><td>9</td></tr>
 <tr><td>TF-IDF + user profile + cosine（<b>log₂ + 1</b>）</td><td>2025s1 Q4</td><td>20</td></tr>
 <tr><td>RDD 手計 TF-IDF（TF／DF 模板 fill-in）</td><td>T5 TODO 0、1.1；T4 汽車例子</td><td>—</td></tr>
@@ -24,7 +24,8 @@
 <li>BPE：由單字母開始，每輪合併<b>最常出現嘅相鄰 pair</b>，解決 OOV。切新句子（segmenter）就<b>按學到嘅次序</b>逐條 merge rule apply。</li>
 <li>文字變數字：one-hot → bag of words → n-gram → <b>TF-IDF</b>（常見字權重低、罕見字權重高）。</li></ul></div>
 <div class="concept">
-<h3>BPE：每輪合併最常見嘅相鄰 pair</h3>
+<h3>BPE：每輪合併最常見嘅相鄰 pair <span class="tag t-skip">今次唔考長題</span></h3>
+<div class="warn"><b>今次唔考 BPE</b>老師喺 Exam Review 講 BPE Quiz 2 考咗，final 唔考。下面兩張卡保留做參考。</div>
 <span class="lab pic">流程圖</span>
 <figure class="fig"><svg viewBox="0 0 320 300" role="img" aria-label="BPE flow" style="max-width:320px">
 <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
@@ -44,7 +45,7 @@
 <p>數 pair 次數要計埋字嘅重複：“hug” 出現 3 次，“u g” 就有 3 次。打和揀邊個都得，但要寫明揀咗邊個。</p>
 </div>
 <div class="concept" id="bpe-seg">
-<h3>BPE segmenter：用學到嘅 merge rules 切新句子</h3>
+<h3>BPE segmenter：用學到嘅 merge rules 切新句子 <span class="tag t-skip">今次唔考長題</span></h3>
 <span class="lab">一句講完</span>
 <p>BPE 有兩部分：<b>learner</b>（由 corpus 學 merge rules，上面嗰個流程）同 <b>segmenter／encoder</b>（將新句子切成 token）。Segmenter 嘅做法係：先拆做單字母，再<b>按學到嘅次序</b>逐條 merge rule 喺成句度 apply 一次。</p>
 <span class="lab why">點解要跟次序</span>
@@ -457,11 +458,67 @@ $$\text{Jaccard distance} = 1 - J = 0.67$$
 
 <h2 id="emb">六、L6 Word embedding</h2>
 <div class="key"><b>一分鐘重點</b><ul>
+<li><b>老師（Exam Review）：skip-gram 用 center word 做 input → 用 center word embedding；CBOW 用 context word 做 input → 用 context word embedding</b>。冇數學，唔考公式（見 <a href="#sgcbow">概念卡</a>）。</li>
 <li>Word embedding = 每個字一個 dense 低維向量，意思近嘅字向量近。</li>
 <li>T06 notebook 係 <b>CBOW</b>：(1000, 8) → Embedding (1000, 8, 25) → mean (1000, 25) → softmax (1000, V)。</li>
 <li>Skip-gram：center 估 context；CBOW：context 估 center。Hidden layer node 數 = d，output = V。</li>
 <li>SGNS 將 softmax 變二元分類（1 正例 + k 負例），快好多；兩個 model 都用 NLL 做 loss。</li></ul></div>
 {{Q2SEC:embedding}}
+<div class="concept" id="sgcbow">
+<h3>Skip-gram vs CBOW：input 係咩字、最後用邊個 embedding <span class="tag t-must">老師話好重要</span> <span class="tag t-skip">唔考公式</span></h3>
+<span class="lab">一句講完</span>
+<ul><li><b>Skip-gram</b>：用 <b>center word 做 input</b>，估佢周圍嘅 context word；最後用嘅係 <b>center word embedding</b>。</li>
+<li><b>CBOW</b>：用 <b>context word 做 input</b>（幾個字平均），估中間嗰個 center word；最後用嘅係 <b>context word embedding</b>。</li></ul>
+<span class="lab why">由零講起</span>
+<ol class="steps">
+<li><b>Embedding 係咩</b>：一個 \(V \times d\) 嘅表（V = 字典有幾多個字，d = 向量長度，例如 25）。每個字對應一行，嗰一行就係佢嘅 word vector。</li>
+<li><b>Window</b>：揀一個中間字（center），左右各 m 個字（window size = m）係佢嘅 context。</li>
+<li><b>Input 一定係揭表攞 vector</b>：input 字變 one-hot，乘個表就係「揭出嗰行」。所以<b>邊啲字做 input，個表就係學嗰種字嘅 embedding</b>。</li>
+<li>Word2Vec 其實每個字有兩套 vector：一套喺 input 嗰邊、一套喺 output 嗰邊。訓練完我哋<b>留低 input 嗰邊</b>個表。</li>
+<li>所以：skip-gram input = center → 留低嘅係 <b>center word embedding</b>；CBOW input = context → 留低嘅係 <b>context word embedding</b>。</li></ol>
+<span class="lab pic">圖解（句子：the quick <b>brown</b> fox jumps，window size m = 2）</span>
+<figure class="fig"><svg viewBox="0 0 340 400" role="img" aria-label="skip-gram vs CBOW" style="max-width:340px">
+<defs><marker id="sgm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
+<g font-size="12">
+<text x="170" y="16" text-anchor="middle" font-weight="700">Skip-gram：center → context</text>
+<rect class="ac" x="20" y="55" width="80" height="34" rx="8"/><text x="60" y="76" text-anchor="middle" font-weight="700">brown</text>
+<text x="60" y="104" text-anchor="middle" class="small">input = center</text>
+<line class="ln" x1="100" y1="72" x2="128" y2="72" marker-end="url(#sgm)"/>
+<rect class="hl" x="131" y="45" width="78" height="54" rx="8"/><text x="170" y="67" text-anchor="middle">center</text><text x="170" y="84" text-anchor="middle">embedding</text>
+<line class="ln" x1="209" y1="72" x2="230" y2="72" marker-end="url(#sgm)"/>
+<g text-anchor="middle"><rect class="bx" x="234" y="26" width="90" height="22" rx="6"/><text x="279" y="41">the</text>
+<rect class="bx" x="234" y="51" width="90" height="22" rx="6"/><text x="279" y="66">quick</text>
+<rect class="bx" x="234" y="76" width="90" height="22" rx="6"/><text x="279" y="91">fox</text>
+<rect class="bx" x="234" y="101" width="90" height="22" rx="6"/><text x="279" y="116">jumps</text></g>
+<text x="279" y="140" text-anchor="middle" class="small">softmax 估 context</text>
+<text x="170" y="163" text-anchor="middle" class="small">訓練 pair：(brown, the) (brown, quick)</text><text x="170" y="178" text-anchor="middle" class="small">(brown, fox) (brown, jumps)</text>
+<line class="dash" x1="10" y1="188" x2="330" y2="188"/>
+<text x="170" y="214" text-anchor="middle" font-weight="700">CBOW：context → center</text>
+<g text-anchor="middle"><rect class="ac" x="15" y="228" width="80" height="22" rx="6"/><text x="55" y="243">the</text>
+<rect class="ac" x="15" y="253" width="80" height="22" rx="6"/><text x="55" y="268">quick</text>
+<rect class="ac" x="15" y="278" width="80" height="22" rx="6"/><text x="55" y="293">fox</text>
+<rect class="ac" x="15" y="303" width="80" height="22" rx="6"/><text x="55" y="318">jumps</text></g>
+<text x="55" y="342" text-anchor="middle" class="small">input = context</text>
+<line class="ln" x1="95" y1="276" x2="120" y2="276" marker-end="url(#sgm)"/>
+<rect class="hl" x="123" y="240" width="88" height="72" rx="8"/><text x="167" y="262" text-anchor="middle">context</text><text x="167" y="279" text-anchor="middle">embedding</text><text x="167" y="300" text-anchor="middle" class="small">平均 × 1/(2m)</text>
+<line class="ln" x1="211" y1="276" x2="234" y2="276" marker-end="url(#sgm)"/>
+<rect class="bx" x="237" y="262" width="90" height="30" rx="6"/><text x="282" y="282" text-anchor="middle" font-weight="700">brown</text>
+<text x="282" y="310" text-anchor="middle" class="small">softmax 估 center</text>
+<text x="170" y="372" text-anchor="middle" class="small">訓練樣本：([the, quick, fox, jumps] → brown)</text>
+<text x="170" y="392" text-anchor="middle" class="small">紅 = input 字；綠 = 最後留低用嘅 embedding 表</text></g>
+</svg><figcaption>Input 喺邊，用嘅 embedding 就叫咩名：skip-gram 用 center、CBOW 用 context</figcaption></figure>
+<div class="tw"><table class="nostack"><tr><th></th><th>Skip-gram</th><th>CBOW</th></tr>
+<tr><td>Input</td><td>1 個 center word</td><td>2m 個 context word（平均）</td></tr>
+<tr><td>估咩</td><td>每個 context word</td><td>center word</td></tr>
+<tr><td>用邊個 embedding</td><td><b>center word embedding</b></td><td><b>context word embedding</b></td></tr>
+<tr><td>一個 window 出幾多個訓練樣本</td><td>2m 個 pair</td><td>1 個</td></tr>
+<tr><td>T06 notebook</td><td>—</td><td>✓（<a href="#cbow">見下面</a>）</td></tr></table></div>
+<span class="lab trap">易錯</span>
+<ul><li>唔好調轉：記住「<b>input 係咩字，就用咩字嘅 embedding</b>」。</li>
+<li>CBOW 平均嗰度係 \(1/(2m)\)，m 係<b>每邊</b>幾多個字；m = 2 就係 4 個 context 字平均。</li>
+<li>老師講 embedding 部分<b>唔考數學公式</b>，考概念：window、window size、input／output、用邊個 embedding、softmax 估機率、SGNS（sigmoid、多類變二元、positive vs negative sample）。</li></ul>
+</div>
+
 <div class="concept" id="cbow">
 <h3>T06 個 model 其實係 CBOW：window code 同每層 shape</h3>
 <span class="lab">一句講完</span>
@@ -577,7 +634,9 @@ model.add(Dense(vocab_size, activation="softmax"))</code></pre>
 {"t":"L6","s":"<p>Swapping which word goes on the rows and which on the columns changes:</p>","o":["The final distance","Only whether ↑ / ← are called insert or delete","Nothing at all","The diagonal cost"],"a":1,"e":"表變成轉置，距離一樣；只係 insert／delete 嘅箭咀方向調轉。"},
 {"t":"L5","s":"<p>With merge rules learned in the order d+_ → d_, e+d_ → ed_, f+r → fr, fr+ed_ → fred_, how is “fred_” segmented?</p>","o":["f r e d _","fr ed_","fred_","fre d_"],"a":2,"e":"按次序：f r e <b>d_</b> → f r <b>ed_</b> → <b>fr</b> ed_ → <b>fred_</b>。Segmenter 要按學到嘅次序逐條 rule apply。"},
 {"t":"L5","s":"<p><code>rdd = [(0, ['a','b','a']), (1, ['a'])]</code>. What does <code>rdd.flatMapValues(lambda x: x).distinct().map(lambda x: (x[1], x[0])).countByKey()</code> return for 'a'?</p>","o":["3","2","1","An RDD"],"a":1,"e":"distinct 之後 (0,a) 只剩一個，(1,a) 一個 ⇒ 'a' 喺 <b>2</b> 份文件出現，即係 DF。countByKey 係 action，返回 dict，唔係 RDD。"},
-{"t":"L5","s":"<p>In T5 (TF × ln((n+1)/(df+1)), n = 3), why is the TF-IDF of “computer” 0 in every document?</p>","o":["It is a stop word","After lowercasing it appears in all 3 documents, so ln(4/4) = 0","Its TF is 0","The join drops it"],"a":1,"e":"“Computer”／“computer” lowercase 之後係同一個字，df = 3，IDF = ln(4/4) = <b>0</b>。"}
+{"t":"L5","s":"<p>In T5 (TF × ln((n+1)/(df+1)), n = 3), why is the TF-IDF of “computer” 0 in every document?</p>","o":["It is a stop word","After lowercasing it appears in all 3 documents, so ln(4/4) = 0","Its TF is 0","The join drops it"],"a":1,"e":"“Computer”／“computer” lowercase 之後係同一個字，df = 3，IDF = ln(4/4) = <b>0</b>。"},
+{"t":"L6","s":"<p>According to the lecturer, which embedding do we keep in skip-gram?</p>","o":["Context word embedding","Center word embedding","Both averaged","The softmax output"],"a":1,"e":"Skip-gram 用 <b>center word 做 input</b>，所以用 center word embedding；CBOW 先係用 context word embedding。"},
+{"t":"L6","s":"<p>In CBOW with window size m = 3 (each side), the hidden vector is the average of how many context word vectors?</p>","o":["3","6","7","1"],"a":1,"e":"每邊 3 個，共 2m = <b>6</b> 個，乘 1/(2m) 平均。"}
 ]</script></div>
 
 <h2 id="short">十、短答題</h2>
