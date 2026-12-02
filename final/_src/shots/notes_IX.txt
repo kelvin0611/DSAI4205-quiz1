@@ -1,0 +1,52 @@
+RQ|1|Revision Qs RQ1 原題：Mutual friends（題目＋例子）
+社交網絡搵「Common Friends」：每條 record 係一個 user 同佢嘅朋友 list；要畫 Map-Shuffle-Reduce 圖兼寫 PySpark code。
+Mapper 要將 user pair 按字母排（B、A 一律 emit 做 (A, B)）。
+Input：A → B, C, D；B → A, C, D, E；C → A, B, D, E；D → A, B, C；E → B, C；Expected：(A, B) → (C, D)、(A, C) → (B, D)、(B, C) → (A, D, E)、(A, D) → (B, C)…
+RQ|2|Revision Qs RQ1 (a)(b)
+(a) 畫完整 Map-Shuffle-Reduce 圖示範「Combinatorial Pair」方法。
+要清楚顯示：Map（每個 user 嘅朋友 list 點變 friend-pair key）、Shuffle（唔同 mapper 嘅 pair 點樣 group 埋）、Reduce（最少三對嘅結果，例如 A-B、A-C）。
+(b) 寫 pseudocode：`function map(user, friend_list):` 同 `function reducer(pair, user_list):`。
+RQ|3|Revision Qs RQ1 (c)：PySpark 填空
+`map_to_pairs(user_data)`：`user, friends = user_data`；TODO 1 用雙重 loop 搵每對朋友，要 sort（(B, C) 同 (C, B) 係同一個 key）。
+TODO 2：`pairs.append((pair, user))`，即 ((friend1, friend2), user)。
+TODO 3 `rdd.flatMap(map_to_pairs)`（將多個 pair 攤平做一個 RDD）、TODO 4 `groupByKey()`、TODO 5 `mapValues(list)`。
+RQ|4|Revision Qs RQ2 (a)：DataFrame total_spent
+Customer DataFrame：order_id 01–05、customer_id C1、C2、C1、C3、C2、order_amount 100.5、200.0、50.0、300.0、150.0。
+喺 `compute_total_spending(df)` 入面寫 code，回傳 customer_id 同 total_spent，按 total_spent 由大到細。
+Expected：C2 350.0、C3 300.0、C1 150.5（即 groupBy + agg(sum).alias + orderBy desc）。
+RQ|5|Revision Qs RQ2 (b)(c)：Levenshtein
+(b) 計「shoe」同「sock」嘅 Levenshtein distance，填 6 × 6 skeleton table（index 0–5，index 1 嗰行／列係空字串 ''）。
+即係期考格式：第 0 行／列放字母標籤，第 1 行／列先係 base case。
+(c) 計整句「The shoes are missing」同「The socks are missing」嘅 Levenshtein distance。
+RQ|6|Revision Qs RQ3：Text Embedding
+(a) 定義 word embedding、解釋喺 NLP 嘅主要用途，用具體例子說明 embedding 點樣表示字之間嘅關係。
+(b) Document1「The company's profits increased significantly…Our managers book a table to celebrate.」；Document2「…profits decreased significantly…The boss want to close the book on the most unearning project…」。
+Sally 想用 Word2vec 學呢兩份文件嘅 word vector：解釋兩個可能問題（例如 book 一字多義、increased／decreased 反義詞 context 一樣、data 太少）。
+PP26s2|1|2026s2 期考封面（Semester Two 2025/26）
+DSAI4205 Big Data Analytics，2026 年 5 月 9 日 12:30–14:30，2 小時，Dr Ken FONG。
+Closed-book；共 100 分：Section A 20 題 + Section B 4 題，全部要答。
+今次（2026-12-05）老師講係 Section A 10 題 MCQ + Section B 4 條長題，格式同呢份接近。
+PP26s2|3|2026s2 期考 Q2 原題：Mutual friends（16 分）
+同 Revision Qs RQ1 一模一樣：社交網絡搵共同朋友，畫 Map-Shuffle-Reduce 圖兼寫 PySpark code。
+Mapper 要將 pair 按字母排（B、A → (A, B)）。
+Input A → B, C, D…E → B, C；Expected (A, B) → (C, D)、(A, C) → (B, D)、(B, C) → (A, D, E)、(A, D) → (B, C)。
+PP26s2|4|2026s2 期考 Q2 (a)(b)
+(a) 畫完整「Combinatorial Pair」Map-Shuffle-Reduce 圖（8 分）：Map、Shuffle、Reduce 三階段，最少三對結果。
+(b) PySpark code（8 分）：`map_to_pairs` 嘅 TODO 1（雙重 loop + sort）、TODO 2（`pairs.append((pair, user))`）。
+TODO 3 `flatMap`、TODO 4 `groupByKey`、TODO 5 `mapValues(list)` —— 同 RQ1 (c) 一樣。
+PP25s1|1|2025s1 期考封面（Semester One 2025/26）
+DSAI4205 Big Data Analytics，2025 年 12 月 8 日 12:30–14:30，2 小時，Dr Ken FONG。
+Closed-book；24 題、100 分，Section A 同 Section B 全部喺題目紙上作答。
+「Some pages may be intentionally omitted」：老師派嘅版本刪咗部分頁。
+ER|2|Exam Review：Scope of the Examination
+考試範圍：Lecture 1 到 Lecture 8。
+表列出 L01 Big Data、L02 Parallelism、L03 Spark、L04 Hive／Shark／SparkSQL、L05+L06 NLP／LLM、L07 PageRank、L08 Graph Analytics。
+「Included in Multiple Choice」同「Included in Long Questions」兩欄喺 PDF 係空白，老師冇填（要靠錄音同 Revision Qs 推斷）。
+RQ|7|Exam Revision Questions p.7：Page Rank
+(a) 列出 basic PageRank 嘅兩個問題，每個最多一句，加例子，再講課堂教嘅 solution。
+(b) 4 頁網頁 A、B、C、D 嘅有向圖，random teleports、初始 1/N、β = 0.8：i. 填 4×4 stochastic adjacent matrix；ii. 計 iteration 1、2 再排序，要 show all steps。
+右半頁係 Graph Analytics 題（diameter、average degree、density、clustering、認 centrality 圖），屬 P5。
+RQ|8|Exam Revision Questions Graph Analytics 原題
+同 2026s2 Q5 同一個 graph G。
+問 (a) diameter、(b) 平均 degree k、(c) density、(d) 每個 node 嘅 CC 同平均 CC。
+留意 (d) 寫明「degree 1 嘅 node CC 當 1」（即係 B = 1）；(e) 認三幅 centrality 圖。

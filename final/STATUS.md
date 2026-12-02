@@ -24,7 +24,7 @@
 | final/P2-L3-L4.html | 原有內容 + 新增：一分鐘重點、lazy evaluation 圖、map vs flatMap、reduceByKey vs groupByKey 圖、DataFrame + UDF 資料流 + 步驟；**2026-11-23 第一批**：#ops2 mapValues／flatMapValues／countByKey／countByValue（H4）、#top2 top-2 URL 三種寫法（H5）、5 MCQ、2 FAQ | ✅ 2026-11-23 |
 | final/P3-L5-L6.html | 原有內容 + 新增：一分鐘重點、BPE 流程圖、TF-IDF LaTeX 公式 + 流程、Levenshtein DP 三鄰居圖 + LaTeX、embedding 重點；**2026-11-23 第一批**：Levenshtein 兩擺法並排 + 判斷方法（H1）、BPE segmenter（H2）、新 section 四「RDD 手計 TF-IDF」（H3），section 編號順延到十一 | ✅ 2026-11-23 |
 | final/P4-L7.html | **2026-11-23 第一批**：7b complete algorithm、8 MapReduce 改 slide Links.txt、新 section 六 T7 RDD PageRank（fill-in + 收斂），MCQ／短答／FAQ 順延做七–九。PageRank：**新版樣板（2026-11-22 重寫）**：8 個概念卡（一句講完／點解／圖解／例子／易錯）、10+ 幅 SVG 圖同流程圖、LaTeX 公式、2025s1 Q3 逐步表格答案、RDD pipeline 圖、4 drill、20 MCQ、FAQ | ✅ 新格式完成（Kelvin 已確認格式） |
-| final/P5-L8.html | **2026-11-23 第一批**：centrality 兩大類卡、eigenvector slide 例子、betweenness 兩個 slide 例子、5 MCQ、2 FAQ。Graph：**新格式（2026-11-22 重寫）**：答題流程圖、6 張筆記概念卡 + 5 張 centrality 概念卡、12 幅 SVG（degree、density、diameter 路徑、CC highlight、BFS 流程、closeness、betweenness diamond、認圖示意）、LaTeX、2026s2 Q5 + 2025s1 Q2c 全答、4 drill、18 MCQ | ✅ 新格式完成 |
+| final/P5-L8.html | **2026-12-01 加 68 張 slide 截圖**；**2026-11-23 第一批**：centrality 兩大類卡、eigenvector slide 例子、betweenness 兩個 slide 例子、5 MCQ、2 FAQ。Graph：**新格式（2026-11-22 重寫）**：答題流程圖、6 張筆記概念卡 + 5 張 centrality 概念卡、12 幅 SVG（degree、density、diameter 路徑、CC highlight、BFS 流程、closeness、betweenness diamond、認圖示意）、LaTeX、2026s2 Q5 + 2025s1 Q2c 全答、4 drill、18 MCQ | ✅ 新格式完成 |
 | final/mock2.html | （2026-11-23 只係重新 build，令 inline LaTeX render）第二套長題模擬卷：PageRank 3 條（基本、dead end、spider trap + RDD fill-in）、MapReduce 3 條（combinatorial pair + fill-in、filter+count、inverted index 帶次數）、Graph 3 條（基本量度、centrality、有向圖）、marking scheme、FAQ；全部數字 numpy/networkx 核對 | ✅ 完成 2026-11-22 |
 
 ## 點樣改／加頁
@@ -36,7 +36,18 @@
 - **2026-12-01 進行中：全站加 slide 截圖（Kelvin 要求「全面都截圖」）**
   - **進度（session 1，2026-12-01）**：✅ **P4 完成**（53 張：L7 p.3–50 除咗封面 p.1、agenda p.2、section 封面 p.13／29／42、Any questions p.51；+ RQ p.7、PP25s1 p.5／6／7／10、PP26s2 p.5、ASM2 p.1／2）。build ✅、check_shots ALL OK ✅、390px 冇 overflow／冇 KaTeX error ✅、已 copy 去 final/。
     ER p.102–114 同 L7 slide 內容重複，P4 冇放（用 L7 版）。
-  - **下一個 session 由 P5 開始**（L8 66 頁 + PP25s1 p.5 Q2c 上半、PP26s2 p.7 Q5、RQ p.8、ASM2 p.3–6），之後 P2 → P1 → P3 → index → mock2。
+  - **進度（session 2，2026-12-01）**：✅ **P5 完成**（68 張：L8 p.3–65 除咗封面 p.1、agenda p.2、section 封面 p.18／27、Any questions p.66；+ PP25s1 p.5、PP26s2 p.7、RQ p.8、ASM2 p.3–6）。build ✅、check_shots ALL OK ✅、390px 冇 overflow／冇 KaTeX error ✅、已 copy 去 final/。
+    p.28–30、32（centrality 引言）插喺 #types 概念卡之前；slide 筆誤記低咗：p.3 右邊例子其實係 directed、p.42 harmonic 實際 2.58（slide 寫 2.5）。
+    container 驗證方法：device 寫過嘅檔 stage 唔到 → container `git clone` repo（HEAD 同 device 一樣），喺 container 跑 ins_shots + build，md5 同 device out/ 一樣先做 overflow390。
+  - **進度（session 3，2026-12-02）**：✅ **P2 完成**（159 張：L3 63 張〔p.3–67，除咗 cover p.1、agenda p.2、section 封面 p.23／45、Any questions p.68〕、L4 75 張〔p.6–83，除咗 cover、agenda、p.3–5（同 L3 p.8–10 重複）、section 封面 p.32／48／69、Any questions p.84〕、T3S 6、T4S 5、Quiz 2 p.2–4（MCQ）＋ p.7–9（Q1）、PQ2 p.1–3、PP25s1 p.3）。build／check_shots／390px ✅，已 copy。
+    頁面分配：PP25s1 p.2 Q1a、PP26s2 p.2 Palantir → P1；PP25s1 p.4、p.8，PP26s2 p.6，Quiz 2 p.5–6、p.9（Q2），PQ2 p.4–7 → P3；PP25s1 p.1、PP26s2 p.1、p.3–4（mutual friends）、RQ p.1–6 → index（答案喺 index #rq）。PP25s1 p.9 係空白答題頁，唔放。
+  - ✅ **P1 完成**（98 張：L1 p.3–41〔除 cover、agenda、Any questions p.42〕、L2 p.3–58〔除 cover、agenda、section 封面 p.20／39／45、Any questions p.59〕、Quiz 1 p.1–4（MCQ，放 #mcq）、PP26s2 p.2（#case）、PP25s1 p.2（#past））。另外 Quiz 1 p.5（Section B Q1）放 P2 #short、p.6–7（Section B Q2 平均分）放 P2 #dffill（工具檔 notes_P2b／map_P2b）。P2 而家 162 張。
+  - ✅ **P3 完成**（142 張：L5 p.3–63〔除 cover、agenda、section 封面 p.12、Any questions p.64〕、L6 p.3–71〔除 cover、agenda、Any questions p.72〕、T5S p.2–5、PQ2 p.4–7（放喺 Practice Quiz 2 原題前）、PP25s1 p.4、p.8、PP26s2 p.6、Quiz 2 p.5–6（MCQ））。
+  - ✅ **index 完成**（13 張：ER p.2 考試範圍、兩份真卷封面、RQ p.1–8、PP26s2 p.3–4 mutual friends）。ER 其餘頁同 lecture slides 重複，唔放。
+  - ✅ **mock2 完成**（15 張：每條題目下面放對應 lecture slide —— L7 power iteration／Google matrix／dead end／spider trap、L3 MR pseudocode／inverted index、L8 diameter／CC／closeness／betweenness／directed distance、PP26s2 p.3）。
+  - **全站截圖完成（2026-12-02）**：P1 98、P2 162、P3 142、P4 53、P5 68、index 13、mock2 15，共 551 張；check_shots ALL OK；7 頁 390px 冇溢出、冇 KaTeX／JS error。final/img 約 44 MB。
+    新記低嘅 slide 筆誤（只寫喺截圖解釋，未入 index #typos）：L3 p.48 註解「1 to 10」其實 0–9；L3 p.51「1 vs 6 output」；L3 p.53 subtract 文字 {1,2} vs 輸出 [1,1,2]；L4 p.6 twitter 嘅 category 寫錯；L4 p.28 Kennth；L4 p.45 king_Fish；L2 p.47 pares_dates；L6 p.30 中間 dot product 照抄 0.1024（實際 0.1856）；L6 p.41 104.1 對唔上表；L6 p.62 loss 用 log₁₀。Quiz 2 Q10 BPE (m,o)／(o,p) 打和 9 次。
+  - 下一步：等 Kelvin 睇；要 push 先 commit（img 好多，留意 repo 大細）。
   - 工具（_src/shots/）：notes_<頁>.txt（每張：`KEY|頁|標題` + 2–4 行 point）、map_<頁>.json（[錨點文字, concept/after/before, [[KEY,頁],…]]，concept = 插喺嗰張概念卡 `</div>` 之前）、
     `python3 shots/ins_shots.py parts/<頁> shots/notes_<頁>.txt shots/map_<頁>.json` 插入；`python3 shots/overflow390.py <頁>` 喺有 playwright + /opt/npm-tools katex 嘅 container 跑（out/ 要先 build）。
   - 注意：device_stage_files 唔肯 stage device 新寫嘅檔（話 hardlinked）；睇圖要直接 stage slides_jpg 原檔，喺 container 用 PIL 砌 montage（2 張一幅）再睇。build 都喺 container 做（stage build.py、q1/q2.html、q*mcq.json）。

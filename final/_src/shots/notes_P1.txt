@@ -1,0 +1,392 @@
+L1|3|What is Data?
+John W. Tukey 名言：data 本身未必有答案，你逼佢夠耐，佢乜都會講俾你聽（提醒唔好硬套結論）。
+右邊 6 格圖：data（散點）→ information（點有顏色分類）→ knowledge（點連成線）→ insight（標出重點）→ wisdom（搵到路徑）→ impact。
+重點：data 要經整理、連結、分析先變成有用嘅 insight。
+L1|4|What is Big Data?
+點樣先算「BIG」？冇清楚定義。
+可以咁諗：太複雜，人睇唔明；要多部電腦一齊先處理到；一部電腦嘅 memory 放唔落。
+仲有：需要 brute force 以外嘅 algorithm；可能有好多 dimension；可能變得好快（high velocity）。
+L1|5|Why Big Data?
+收集 data 平：智能手機、embedded system、平價 sensor、醫療儀器、simulator 都不停出 data。
+儲存 data 平。
+平行運算（compute cluster）平：Cloud、電腦 cluster、GPU。
+L1|6|Big Data vs Traditional Data
+Volume：big data 動輒 petabyte 以上；傳統 data 量可控，由 database 等 structured source 穩定產生。
+Velocity：big data 要 real-time／near real-time 產生同處理；傳統 data 處理節奏慢。Variety：big data 有 structured、semi-structured、unstructured；傳統只有預設格式嘅 structured data。
+Processing：big data 用 Hadoop、Spark 分散式平行處理；傳統用單一 server 嘅 relational database；Tools：Hadoop、Spark、NoSQL、ML library vs SQL database。
+L1|7|The Six Vs of Big Data
+Volume = 來自無數來源嘅 data 量；Variety = data 類型（structured、semi-structured、unstructured）。
+Velocity = big data 產生嘅速度；Veracity = data 有幾可信。
+Value = 收集到嘅 data 有幾多商業價值；Variability = big data 被使用同格式化嘅方式（會變）。
+L1|8|Volume
+Volume = data 嘅量，而且以指數級增長；來源係大量裝置同 sensor。
+2022 年全球智能手機流動網絡 subscription 接近 6.4 billion。
+Bar chart（2023 年 1 月社交平台每月活躍用戶，百萬）：Facebook 2,958、YouTube 2,514、WhatsApp 2,000、Instagram 2,000、WeChat 1,309…
+L1|9|Variety
+Variety = data 類型嘅多樣性；一個 application 都可以產生／收集好多種 data（文字、email、圖片、聲音、影片、log、sensor data、社交媒體 post）。
+Structured type：有 rows 同 columns 嘅表。
+Semi-structured type：HTML、XML、JSON（有 keys 同 values）、graph；Unstructured type：文字、圖片、影片等。
+L1|10|Velocity
+Velocity = data 產生同處理嘅速度（streaming data）；來源：機器、網絡、社交媒體、手機。
+例：Google 每日大約 16.4 billion 次搜尋。
+Streaming data 要 real-time 決定：Online Data Analytics（遲決定 = 錯失機會）、按位置同購物紀錄即時推優惠、醫療儀器 sensor 監測，有異常即通知。
+L1|11|Sources of Big Data：Social data
+Big data 三大來源：(1) social data、(2) machine data、(3) transactional data。
+Social data：社交媒體上嘅 tweet、post、like、story，數碼相片同影片；可以了解消費者行為同情緒，對 marketing analytics 影響好大。
+右圖「Every minute of the day」：每分鐘都有大量活動，例如 YouTube 3.47M 條片被睇、231M 封 email 被發出。
+L1|12|Sources of Big Data：Machine data
+Machine data：由工業設備、裝喺機器上嘅 sensor、追蹤用戶行為嘅 web log 產生。
+隨住 Internet of Things 增長，machine data 預計以指數級增長。
+醫療儀器、smart meter、道路 camera、衛星、遊戲同 IoT 嘅 sensor 會帶嚟高 velocity、value、volume 同 variety 嘅 data。
+L1|13|Sources of Big Data：Transactional data
+Transactional data：每日線上同線下交易產生嘅 data。
+例子：發票、付款單、儲存紀錄、送貨收據等。
+考試：分 social／machine／transactional 三類，要識每類舉例。
+L1|14|Sources of Big Data（調查圖）
+Accenture 2014 調查：「你覺得以下邊啲屬於 big data？」
+最多人揀：Large data files（20TB 以上）65%、Advanced analytics or analysis 60%、visualization tools 嘅 data 50%、social networks 嘅 data 48%。
+之後：unstructured data（片、文字、聲音）43%、位置資料 38%、social media monitoring 37%、telematics 34%、log files 25%。
+L1|15|Veracity
+Veracity = data 嘅質素同準確度（可信程度）；data 唔準或者唔完整，分析就冇用。
+現實 data 會好亂，質素同準確度難控制。
+原因：量度誤差（measurement error）、人為錯誤（名、地址打錯字）、唔同來源嘅 data 唔一致。
+L1|16|Veracity（例子）
+例子：Amazon 上面俾錢買返嚟嘅假 review（Lumia 650 手機殼）。
+右邊三個 5 星／3 星 review，紅框標住句子：寫法好似、都話「保護到部手機」，可能係收咗免費貨換評價。
+重點：data 存在唔代表可信 → 分析前要處理 veracity 問題。
+L1|17|Value
+Value = data 對企業有幾有用；唔係所有收集返嚟嘅 data 都有商業價值。
+Value 同 veracity 有關：data fidelity 越高，對業務越有價值；data 唔一定啱你嘅 big data 問題，要確保相關。
+Value 都同處理時間有關：data 變成有用資訊所需時間越長，價值越低。
+L1|18|Variability
+Variability = 研究緊嘅 data 變化幾快、變化幾大。
+Data 會隨時間改變；同一個字可以有幾個意思。
+例：Netflix 用戶口味會變（新片上架、個人經歷、文化潮流都影響睇片習慣）；圖：Next on Netflix 2024 Preview。
+L1|19|Practice question（Netflix 4V）
+Netflix 每日超過 5 億小時觀看、190+ 國家、每小時 TB 級 data（睇片習慣、搜尋、評分、裝置互動）。
+Data real-time 湧入，格式有 structured log（timestamp、user ID）、semi-structured JSON metadata、unstructured review／字幕；仲要應付 GDPR 私隱同嘈雜嘅用戶反饋。
+題目：將 4V（Volume、Velocity、Variety、Veracity）對返 Netflix profile，每個寫 1 個證據 + 可能嘅解決方法。
+L1|20|What is Big Data Analytics?
+Big data analytics = data science 嘅一個範疇：用唔同工具、方法、技術分析極大又複雜嘅 data set，拆開再有系統咁攞出 insight。
+左圖：傳統做法一部 workstation（Matlab、Python、R）分析 40TB file 要好耐。
+右圖：將 40TB file 切開，分俾多部電腦平行處理（1hr 完成），工具係 Hadoop、Spark、NoSQL。
+L1|21|The Big Data Challenge
+漫畫：老闆話收集咗 250TB 客戶 data，問軟件分析出咩，答案只係「我哋有 250TB data」。
+重點：收集 data ≠ 產生 insight；存 250TB 係技術成就，但如果輸出只係重複講 data 有幾大，商業價值係零。
+好多機構用「有幾多 data」量度成功，而唔係「用得幾好」。
+L1|22|Insight
+好嘅 data analysis 唔係單純套統計公式，亦唔係單純用統計軟件。
+Data science 工具好多（Python、SQL、Spark、R、Excel、Tableau、TensorFlow、Matlab、Matplotlib…），但佢哋只係工具。
+名言：「The purpose of computing is insight, not numbers.」
+L1|23|Applications of Big Data in AI（ELIZA）
+AI = 令電腦做到一般要人類智能先做到嘅任務；big data 改變咗 AI：「AI Would Be Nothing Without Big Data」。
+ELIZA：1964–1967 年 MIT 嘅早期 NLP 程式（模仿心理治療師）。
+ELIZA 靠 pattern matching：parse 用戶輸入搵關鍵字，再出預設好嘅回應（圖係對話紀錄）。
+L1|24|Applications of Big Data in AI（Deep Blue、AlphaGo）
+1997 年 5 月 11 日：IBM Deep Blue 六局賽擊敗國際象棋世界冠軍。
+2016 年 3 月 15 日：DeepMind AlphaGo 五局賽擊敗圍棋世界冠軍李世乭（Lee Sedol）。
+上圖係國際象棋對局，下圖係 AlphaGo vs Lee Sedol。
+L1|25|Application: Web search
+Web／image search：例如 Google 搜尋「big data computing learning materials」。
+Virtual assistant：例如 PolyU DSAI Virtual Assistant chatbot。
+High Frequency Trading：自動化快速 BUY／SELL。
+L1|26|Application: Recommendation System
+用戶 search items（產品、網站、blog、新聞），系統反過嚟 recommend items 俾用戶。
+例子：Amazon、Pandora、StumbleUpon、del.icio.us、Netflix、movielens、last.fm、Google News。
+圖：用戶頭像 + 推薦商品（女裝、手袋），即係按用戶紀錄推介。
+L1|27|Application: Recommendation System（feeds）
+更多推薦系統例子：News feed、Music feed、Twitter feed。
+左圖：Spotify 類音樂 app 首頁按你口味推歌、podcast。
+右圖：Twitter「Home shows your top Tweets first」—— timeline 按推算排序，唔再係純時間次序。
+L1|28|Application: Graph Analytics
+用 `python3 site_graph.py https://www.polyu.edu.hk/dsai/` 爬系網站，log 顯示逐頁 visit（Sitemap、News 頁…）。
+右圖：成個網站畫成 graph，藍色係一大團互相連結嘅頁，橙色係外圍頁；左下另一個星形 cluster 由一條線連過嚟。
+連返 L7／L8：網頁 = node、hyperlink = edge（工具：github.com/tomlinsonk/site-graph）。
+L1|29|Application: Chatbot (e.g., ChatGPT)
+Programming with CoPilot：寫 code 時 AI 自動補完／解釋（左圖係 code editor + CoPilot 對話欄）。
+Image Generator with Chatbot：上載原相（女孩喺草地），chatbot 產生唔同動畫風格版本。
+重點：呢啲生成式 AI 都係靠大量 data 訓練出嚟。
+L1|30|Application: Autonomous driving
+自動駕駛車 = 冇人類司機都可以行駛嘅車。
+結合 sensor、software、通訊技術，按 real-time data 導航同做決定。
+圖：車內屏幕顯示偵測到嘅車輛同路線；下圖係車用 sensor 掃描四周（多條彩色線）。
+L1|31|Components of Big Data
+Big-Data Libraries：MLlib（machine learning）、NetworkX、data visualization。
+Distributed Computing：Dask、MapReduce（Hadoop 同 Google）、Resilient Distributed Dataset（Spark）；Big Data Distributed Storage：HDFS、key-value stores。
+Analytics and Algorithm：Similarity Search、Recommendation Systems、Link Analysis（即係本科之後幾課）。
+L1|32|Data Analytics Process（Google 搜尋）
+Google「Data analytics process」會出好多唔同模型圖（6 steps、7 steps、lifecycle…）。
+雖然畫法唔同，但核心原則一樣。
+下一頁就係老師用嘅版本。
+L1|33|Data Analytics Process（流程圖）
+Data analytics process = data analytics workflow 嘅高層描述。
+四個圈：Ask a question → Obtain Data → Understand the Data → Understand the World，箭咀可以返轉頭（例如 Understand the Data 返去 Ask a question、Obtain Data）。
+Understand the World 最後出 Reports, Decisions, and Solutions；重點：係循環，唔係一條直線。
+L1|34|Problem Formulation
+流程第一步「Ask a question」（圖中只highlight 呢個圈）。
+要問：我哋想知咩？想解決咩問題？
+仲要問：想測試咩 hypothesis？成功嘅 metric 係咩？
+L1|35|Data Acquisition and Cleaning
+流程第二步「Obtain Data」（同 Understand the Data 之間有來回箭咀）。
+要問：有咩 data？需要咩 data？點樣 sample 更多 data？
+Data 有冇代表性，代表到我哋想研究嘅 population？
+L1|36|Exploratory Data Analysis (EDA) & Visualization
+流程第三步「Understand the Data」。
+要問：data 點樣組織、入面有咩？已經有相關 data 未？
+data 有咩 bias、anomaly 或其他問題？要點 transform data 先方便分析？
+L1|37|Prediction and Inference
+流程第四步「Understand the World」，之後出 Reports, Decisions, and Solutions。
+要問：data 講咗咩關於世界嘅嘢？有冇答到我哋嘅問題、準確解決問題？
+結論有幾 robust？可唔可以信啲 prediction？
+L1|38|Data Analytics Process（分層架構）
+五層：ETL Layer（Client Data → Firewall → Staging Area，工具 Spark、Hadoop、Excel、Oracle）→ Data Preparation Layer（missing value、outlier、data exploration）。
+Feature Engineering Layer（log、Box Cox、PCA、factor analysis、synthetic feature）→ Model Building & Validation Layer（machine learning、regression、classification、clustering、cross validation、testing）。
+Report & Visualization Layer：custom UI（Python、Java、.NET）同 3rd party tools（Qlik、Tableau、Power BI、Excel）；中間綠色係 presentation area 串連各層。
+L1|39|MindMap of Big Data Analytics（I. Foundations）
+What is Big Data：超出傳統儲存同處理能力嘅複雜 data，要分散式運算 framework 先攞到價值。
+Characteristics：Volume、Variety、Velocity、Veracity、Value（各有兩點，例如 Velocity：real-time vs batch processing）。
+Big Data vs Traditional Data Management；Processing Techniques：Batch processing（歷史分析）同 Stream processing（real-time、sensor data）。
+L1|40|MindMap of Big Data Analytics（II. Technologies）
+Big Data Architecture：分散式儲存（HDFS 嘅 fault tolerance、replication）、分散式處理 framework（MapReduce divide-and-conquer、Spark in-memory）、Orchestration tools（Airflow）。
+Programming Languages：Python、R、Scala。
+Big Data Databases：NoSQL（document、key-value store）、SQL-on-Hadoop（Hive、Impala）；Cloud Computing for Big Data（scalability、雲端儲存同分析服務）。
+L1|41|MindMap of Big Data Analytics（III. Applications）
+Business Intelligence（客戶分群、優化營運）、Customer Analytics（個人化、預測流失）、Fraud Detection（ML 偵測異常、即時防詐騙）。
+Social Media Analytics（品牌情緒分析、追蹤 influencer）、Healthcare（基因個人化醫療、醫院資源）。
+IoT（預測性維修、smart home）、Smart Cities（交通管理、垃圾收集、公共安全）。
+L2|3|Scalability
+要更多運算資源，只有兩個選擇。
+Scale up（vertical）：換更好嘅硬件，或者喺現有系統加資源（圖：細煲換大煲）。
+Scale out（horizontal）：加更多機器／worker，將工作分散出去（圖：一個廚師變幾個廚師各自煮）。
+L2|4|Limitation of scaling up
+問題：點解要用多個 processor，而唔係一個更快嘅 processor？
+幾十年嚟靠技術進步：晶體管越嚟越細、CPU 每代都快啲。
+Moore's Law 圖：集成電路嘅晶體管數目大約每 18–24 個月翻一倍（1970–2020 log scale 一路上升）。
+L2|5|Clock Speed of Processors
+因為微縮化有物理極限（quantum tunneling、散熱），single CPU 已經唔可以每 18 個月快一倍。
+2005 年 Herb Sutter：「The Free Lunch Is Over」。
+Intel CPU Trends 圖：晶體管數（綠）繼續升，但 clock speed（藍）約 2005 年後變平。
+L2|6|Implications
+Microprocessor clock speed 短期內唔會再大幅提升，single-thread 效能只會溫和改善。
+點處理 big data？三條路：Data Reduction（feature selection、dimensionality reduction、data compression）。
+Efficient Algorithm and Data Structure（indexing、tree、HashMap／HashTable、graph）；Allocate workload to multiple processors／workers。
+L2|7|Possible Solutions to Big Data
+微處理器嘅晶體管數目仍然高速增長，主要用嚟增加 CPU core 數量。
+Low-end workstation（同大型 data center）嘅 core 數會穩定增加。
+所以 programming model 要改，先可以有效利用所有 concurrency（右圖係 Moore's Law）。
+L2|8|Multi-Core Processor
+處理器廠商開發 multi-core processor：同一塊 chip 放幾個 CPU core，平行處理。
+靠 shared memory model：同一個 memory address 喺所有 core 都指向同一份 data。
+圖：4 個 Core 共用 Shared L3 Cache 同 Memory Controller；每個 core 有自己嘅 local state，各自行 instruction loop。
+L2|9|Challenge of Parallel Processing
+點寫 algorithm 去協調唔同 core，令佢哋有效率咁工作？
+Worker 數目加倍，唔保證 throughput 都加倍（圖：5 人小組 vs 30 人小組）。
+協調本身有好大 overhead。
+L2|10|Bulk Operations
+管理同協調多個 worker 嘅方法叫 bulk operations。
+關鍵：做同一個 operation，而且可以喺唔同值上獨立執行。
+如果 task 可以喺 data 唔同部分「唔使協調」咁做，就可以分俾唔同 CPU core → 效能隨 core 數按比例 scale。
+L2|11|Data parallelism
+Data parallelism = 同一套 instruction，處理好多個 data item。
+DataFrame 上面 apply function 或者 conditional filtering，可以由唔同 core 平行處理唔同 row。
+例：`df[df['A'] > 1]`：4 行分俾兩個 CPU，各自 filter 出 (4, 2) 同 (2, 3)，再合併做結果。
+L2|12|Parallelism Mechanisms
+兩個方法：Sharding／Partitioning（將 dataset 或工作量切成細份 partition，分散到多個 node／server）。
+Replication（喺唔同 node 建立同維護同一份 data 或 service 嘅多個 replica，做 fault tolerance）。
+要處理兩個問題：data 點樣平行處理？點樣減少 worker 之間嘅溝通、降低協調 overhead？
+L2|13|Replication
+Replication = 複製 data，存喺唔同地方 → 確保 availability、fault tolerance、提升平行運算效能。
+圖：peer-to-peer 三個 database 互相同步（load balancing、high availability）。
+三點：Redundancy（多份副本，一個 node 壞都唔失 data）、Scalability（分散讀取，讀得快啲）、Consistency（要同步，令所有 replica 一致）。
+L2|14|Sharding／Partitioning
+表格 data 可以兩種切法。
+Vertically：唔同 table、唔同 column 分開存（圖左：兩個獨立嘅表）。
+Horizontally：同一個 table 嘅 row 分散存喺多個 node（圖右：同一個表上下兩半）。
+L2|15|Example of Horizontal Partitioning
+Multi-core 環境可以隨機將唔同 row 放去唔同 core（表：row 1、3 → CPU 0，row 2、4 → CPU 1）。
+做得好嘅 operation：filtering `df[df['A'] > 1]`、projection `df[['A', 'B']]`、apply `df['A'].apply(lambda x: add_one(x))`（每行獨立）。
+但 `groupby('A').count()` 唔得：同一個 A 值散落唔同 core；解決：重新排 data，令同一個 A 值喺同一個 partition。
+L2|16|How to shard the data
+方法一（左）：用 index 做 key，建立 key range → core 嘅 mapping（A–E、F–G、H–M、N–Z 各去一個 core），之後符合 key 嘅 tuple 送去指定 core。
+方法二（右）：Hashing：hash function 將值（hash key）變成大整數。
+有 n 個 core 就將 key k 放去 node \(h(k) \bmod n\)；圖：id % 4 分去 cluster 嘅 0、1、2、3 號 node。
+L2|17|Fault Tolerance
+圖：Data 分去 Partition 1…N，其中兩部 server 打咗交叉（壞咗）。
+問題：server crash 點算？
+有幾千部機嘅時候，壞機係經常發生嘅事 → 要設計 fault tolerance（例如 replication）。
+L2|18|Hadoop Distributed File System (HDFS)
+HDFS = 最廣泛使用嘅分散式檔案系統。
+三個特點：fixed-sized partitioning（切成固定大細嘅 block）、3-way replication（每個 block 存 3 份）、write-once read-many（寫一次、讀好多次）。
+圖：file 切成一格格 128MB block，每格用虛線分散存去多部機（橙色圓柱）。
+L2|19|Replication Mechanism
+Input file 有 5 個 block（A–E），每個 block 抄 3 份散落 5 個 node：Node 1 (A, B, D)、Node 2 (D, E, C)、Node 3 (C, A, B)、Node 4 (E, D, C)、Node 5 (A, B, C)。
+Node 1 打咗交叉（壞咗），但 A、B、D 喺其他 node 仍然有副本，data 冇失。
+考試：3-way replication 即係任何一部機壞，都仲有兩份可以用。
+L2|21|Dask
+Python 用 Numpy array、Pandas series／dataframe 呢啲複雜 data structure 做 data science，但 dataset 越嚟越大。
+Dataset 大到放唔落電腦 memory 點算？分析太耐點算？
+Dask = open-source Python library：做平行運算，scale Numpy、Pandas 等 package，由一部機到幾千 core 嘅 HPC cluster。
+L2|22|Why Dask?
+Familiar Interface：API 似 Numpy、Pandas，用少量改寫就可以平行化 Pandas／Numpy workflow。
+Scalability：由單機 scale 到幾千 node 嘅 HPC cluster 或雲端，可以用現有硬件或者加機。
+Flexibility：同 HPC 資源管理器、scheduler 整合，例如用 dask.delayed 包住 function 平行執行；Diagnostic Tools：live dashboard 顯示運算進度，幫手搵 bottleneck。
+L2|23|First rule of Dask
+Dask 官方 tweet：用 Dask 第一條規則 = 睇下可唔可以唔用 Dask；平行工具應該係最後手段。
+唔係所有問題最好都用 Dask：平行運算加多一層複雜度同 overhead，要諗清楚實際慳到幾多時間，debug 都可能更花時間。
+幾時用：data 大到放唔落 main memory（細 dataset 冇好處）；要做平行運算，例如 big data analysis。
+L2|24|Dask Collections（High level）
+Dask Collections = 做平行運算嘅用戶介面，分 high-level 同 low-level 兩層。
+High-level（當係平行版 numpy／pandas）：Dask Arrays、Dask DataFrames、Dask Bags，分別似 NumPy array、pandas dataframe、list，可以處理放唔落 memory 嘅 dataset。
+對照表：numpy.array → dask.array.from_array；pandas.read_csv → dask.dataframe.read_csv；[1,2,3] → dask.bag.from_sequence([1,2,3])。
+L2|25|Dask Collections（Low level）
+Low-level collection：俾用戶做自訂嘢、自訂 workflow。
+兩種：delayed —— 用平行方式行任意 Python function（似 loop 入面 call function）。
+futures —— 似 delayed，但容許 client script 入面同時發多個指令（似背景 process）；圖：布料 + 工具 → 自己做唔同款外套。
+L2|26|Dynamic Task Scheduling (Dask Scheduler)
+提交運算時：工作切成唔同 segment，分俾唔同 worker；scheduler 協調 worker、派 task、統籌一切。
+圖：Client（high-level interface，提交 task）→ Scheduler（協調 worker）→ 3 個 Worker（計算後將結果送返 scheduler）。
+Scheduler 同 worker 喺同一個 network；worker 計 task 並儲存／提供計算結果。
+L2|27|Dask Arrays
+Dask Array = 平行版 NumPy array，用嚟處理放唔落 memory 嘅 data；API 係 NumPy function 嘅一個 subset，可以直接代替 NumPy。
+切成好多細塊（chunks），每塊係一個 NumPy array（圖：大方格入面每格係一個 NumPy Array），放得落 memory，可以由 disk stream data，大減 memory 用量。
+Dask is Lazy：只喺需要結果嗰陣先計，「It only use whatever it needs!」
+L2|28|Block Algorithms（切 chunk）
+Block algorithm：將大運算切成細段，每段只處理一部分 data（chunk）；worker 只專注自己分到嘅細塊。
+例：4 × 4 array（1–16），`dask_arr = da.from_array(data, chunks=(2, 2))`。
+紅線將 array 切成 4 個 2 × 2 chunk：[1,2,5,6]、[3,4,7,8]、[9,10,13,14]、[11,12,15,16]。
+L2|29|Block Algorithms（sum）
+`dask_arr.sum()` 寫法同 numpy 一樣。
+步驟：先計每個 chunk 嘅 sum（1+2+5+6 = 14、3+4+7+8 = 22、9+10+13+14 = 46、11+12+15+16 = 54）。
+再將各 chunk 結果加埋：14 + 22 + 46 + 54 = 136。
+L2|30|Task Graph（low-level）
+`dask_arr.sum().visualize(rankdir="LR")`：rankdir="LR" 叫 Graphviz 由左至右排 node。
+圖：4 個 chunk (0,0)、(0,1)、(1,0)、(1,1) 各自經 sum → 全部箭咀指去 sum-aggregate → 最後結果 ()。
+Task graph = 運算嘅符號表示，定義 task 之間嘅關係同執行次序；每個 node 係一個 task，每條線係 task 之間嘅依賴。
+L2|31|Task Graph（high-level）
+上一頁嗰種叫 low-level task graph；dataset 一大，task graph 會多到睇唔晒。
+可以改用 high-level task graph：`dask_arr.sum().dask.visualize(rankdir="LR")`。
+High-level 只顯示主要步驟：array-#0 → sum-#1 → sum-aggregate-#2。
+L2|32|Large data example
+`np.ones((10000, 12000))`：NumPy 一次過生成成個 array。
+`da.ones((10000, 12000))`：Dask 只顯示摘要表，冇真係建立 data。
+摘要：Array 915.53 MiB、Chunk 76.29 MiB；Shape (10000, 12000) 切成 chunk (2500, 4000)；12 Tasks、12 Chunks（4 × 3 格）；type float64、numpy.ndarray。
+L2|33|Splitting Chunks（chunks 參數）
+Array 點切 chunk 會大大影響整體效能，建立 dask.array 時用 chunks 參數。
+小心：chunks 代表每個 chunk 嘅 shape，唔係 chunk 嘅數量。
+例：`da.ones((10000, 12000), chunks=1)` 即係每個 chunk 只有 1 個元素（會變成 1.2 億個 chunk）。
+L2|34|Splitting Chunks（幾種寫法）
+同一大細：chunks=1000 → 每個維度 1000，(1000, 1000) chunk，120 Tasks／120 Chunks，每塊 7.63 MiB。
+唔同大細：chunks=(1000, 2000) 或 dict {0: 1000, 1: 2000} → 60 Chunks，每塊 15.26 MiB。
+完全指定每塊：((1000, 1000, 1000, 5000, 2000), (3000, 2000, 7000)) → 5 × 3 = 15 Chunks，最大塊 (5000, 7000) 267.03 MiB。
+L2|35|Splitting Chunks（6 個 chunk）
+想切成 6 個 chunk：`da.ones((10000, 12000), chunks=(5000, 4000))`。
+10000 / 5000 = 2 行、12000 / 4000 = 3 列 → 2 × 3 = 6 Chunks、6 Tasks。
+每塊 (5000, 4000)，152.59 MiB；成個 array 仍然係 915.53 MiB。
+L2|36|Performance comparison
+NumPy `data.mean()`：wall time 105 ms，即刻出成個 array 結果。
+Dask `mean_of_1 = dask_data.mean()`：只係建 task graph（3.51 ms），未計；要 `mean_of_1.compute()` 先真計（wall time 29.9 ms，比 NumPy 快）。
+`compute()` 將 dask array 轉做 numpy array：`type(dask_data.compute())` → numpy.ndarray。
+L2|37|Task Graph（mean）
+處理大 Dask array 時，唔好一開始就 compute 生成成份 data，應該先做減細 data 嘅運算（例如 mean、標準差）。
+Code：建 6 chunk array → `data_mean = dask_data.mean()`（定義 reduction）→ `data_mean.compute()` 先執行。
+圖：6 個 ones_like → mean_chunk，再兩層 mean_combine-partial 合併，最後得平均值。
+L2|38|Rechunking Arrays
+`rechunk()` 可以喺建立後改 chunk 方式，但 rechunk 可以好貴。
+`rechunk(10, 10)`：800 B 一塊、1,200,000 Chunks、2,400,012 Tasks → wall time 7 min 13 s；`rechunk(10000, 10000)`：762.94 MiB、2 Chunks、22 Tasks → 86.2 ms。
+Chunk 太細 = overhead 太多；太大 = 未必放得落 memory；Dask 建議每塊 100MB–1GB。
+L2|40|Create workers (Start our cluster)
+`from dask.distributed import Client`，`client = Client(n_workers=2)` 喺自己部電腦開 2 個 worker。
+輸出顯示 Client 資料、Dashboard 連結（127.0.0.1:59735/status）同 Cluster Info；dashboard 有 Status、Workers、Tasks、Graph 等 tab。
+呢個 cluster 只喺自己電腦行；換做雲端 cluster，worker 就會喺其他電腦。
+L2|41|Dask Delayed（task graph）
+用 `@dask.delayed` 修飾 inc(x)（x + 1）、double(x)（x × 2）、add(x, y)（x + y），平行化運算、砌複雜 workflow。
+x = 5、a = inc(x)、b = double(x)、c = add(a, b)：c 只係一個 Delayed object（Delayed('add-…')），未計。
+右圖：inc 同 double 兩個 task 平行，結果一齊送去 add；定義 task 係 lazy，冇明確要求就唔執行。
+L2|42|Dask Delayed（Task Stream）
+每個 function 加 `time.sleep(random.random())` 模擬耗時，最後 `c.compute()` 先執行。
+Dashboard Task Stream：inc()（深綠）同 double()（淺綠）同時喺唔同 worker 行。
+inc() 完咗之後先有 transfer-add（紅）同 add()（藍）→ 證明 add 要等兩個輸入。
+L2|43|Dask Delayed（for loop 5 次）
+`for i in range(5)`：每次 x = random.random()，a = inc(x)、b = double(x)、c = add(a, b)，output.append(c)。
+最後 `total = dask.delayed(sum)(output)` 將 5 個結果加埋。
+Task graph：5 對 inc／double → 5 個 add → 1 個 sum，即係 5 組可以完全平行。
+L2|44|Dask Delayed（100 次 + threads 公式）
+同一段 code 改做 `for i in range(100)`，再 `total.compute()`。
+Dashboard：8 條 Task Stream 行晒（inc、double、add 交錯填滿），progress bar 顯示 add／double／inc 各 100/100、sum 0/1。
+每個 worker 嘅 thread 數：\(\text{Threads}_{\text{per worker}} = \max\left(1, \left\lfloor \frac{\text{Total CPU Cores}}{n_{\text{worker}}} \right\rfloor\right)\)。
+L2|46|Dask DataFrame（點解要用）
+Pandas 好適合處理表格 data，但 dataset 要放得落 memory；Pandas 處理細 dataset 最好。
+Dataset 太大用 pandas 會出 out of memory error。
+經驗法則：main memory 要有 dataset 大細嘅 5–10 倍；Dask DataFrame 可以解決 Pandas 嘅效能問題。
+L2|47|Dask DataFrame（read_csv 比較）
+Pandas `pd.read_csv('data/2000-01-01.csv', parse_dates='timestamp')`：即刻讀晒，顯示 86400 rows × 5 columns（timestamp、id、name、x、y）。
+Dask `dd.read_csv(...)`：只顯示「Dask DataFrame Structure」（column 名同 dtype：datetime64[ns]、int64、object、float64、float64，npartitions=1），係 lazy output。
+（slide 入面 dask 嗰句將 parse_dates 打錯咗做 pares_dates。）
+L2|48|Dask DataFrame（lazy result）
+`df.head()` 會即刻顯示頭 5 行（只讀少量 data）。
+`df.x.mean()` → `dd.Scalar<series-…, dtype=float64>`：lazy result，file 未 load 入 memory。
+要 `df.x.mean().compute()` 先真正讀 data 計出 0.0017233805619337674。
+L2|49|Dask DataFrame（一次讀多個 file）
+同 Pandas 唔同，Dask DataFrame 可以一次讀多個 file：`dd.read_csv('data/*.csv', parse_dates='timestamp')`。
+`df.groupby('name').x.std().compute()` → 每個名嘅 x 標準差（Alice 0.577489、Bob 0.576694…）。
+Task Stream：每次 compute，Dask 都會重新讀晒所有 CSV 再計（所以重複計好慢 → 要 persist）。
+L2|50|Dask DataFrame（partitions）
+Dask DataFrame 由好多個 pandas DataFrame（partition）組成：圖 D = D1 + D2 + D3 + D4，每個 Di 係一個 pandas DataFrame。
+Partition 係 lazy load：操作唔會計，直到你明確要求。
+可以喺多個 core 平行處理。
+L2|51|Dask DataFrame（大型多檔 DataFrame）
+假設有一個由好多 file 組成嘅大 DataFrame（天氣 data）：DATE index，column 有 ID、YEAR、MONTH、DAY、PRCP、SNOW、TMAX…
+由 1895-10-01 到 2022-12-31。
+規模：2,809,240 rows × 187 columns。
+L2|52|Dask DataFrame（blocksize）
+`dd.read_csv('*.csv', parse_dates=['DATE'], blocksize='64MB')`：每 64MB 切一個 partition。
+Dask DataFrame Structure 顯示 npartitions=66，同每個 column 嘅 dtype。
+`ddf.partitions[5].compute()` 可以單獨攞第 5 個 partition 出嚟睇（呢個 partition 有 43,978 行）。
+L2|53|Dask DataFrame（from_pandas）
+`dd.from_pandas(df, npartitions=10)` 將 Pandas DataFrame 轉成 Dask DataFrame（npartitions=10，index 由 1871-07-01 到 2023-02-02）。
+`ddf.map_partitions(len).compute()`：對每個 partition 套 len，睇每份有幾多行。
+結果 10 個 partition 各約 28 萬行（280,908、280,909…280,981），分得好平均。
+L2|54|LinkedIn Dataset Example（JSON）
+假設由 LinkedIn 攞到 10 萬條 JSON record，每條有 _id、education、group、name、locality、skills、industry、summary、url、experience、honors 等 field。
+轉 DataFrame：`open('linkedin.json.txt')`，逐行 `json.loads(line)` append 入 people list。
+最後 `df = pd.DataFrame(people)`。
+L2|55|LinkedIn Dataset Example（拆表）
+原本 LinkedIn DataFrame 有好多 column，將 skills、education、experience、honors 拆出去做獨立 table，剩低其他 column。
+`skills_df = people_df[['_id', 'skills']].explode('skills')`、education_df 同樣 explode（一格 list 拆成多行）。
+experience_df、honors_df 只揀 _id 同該 column；全部都保留 _id 做 join key。
+L2|56|LinkedIn Dataset Example（Pandas merge）
+用 Pandas 將 5 個表按 _id 連續 merge：linkedin_df ↔ experience_df ↔ skills_df ↔ honors_df ↔ education_df。
+`linkedin_df.merge(experience_df, on='_id').merge(skills_df, on='_id').merge(honors_df, on='_id').merge(education_df, on='_id')`。
+Wall time：6.95 s。
+L2|57|LinkedIn Dataset Example（Dask merge）
+每個表 `dd.from_pandas(..., npartitions=100)` 轉 Dask DataFrame，再做同樣 merge。
+只寫 merge（未 compute）：wall time 50.4 ms，因為係 lazy，只砌 task graph。
+加 `.compute()` 真正執行：wall time 4.06 s，比 Pandas 6.95 s 快。
+L2|58|When to use Dask DataFrame
+幾時用：需要可平行化嘅運算。
+例子：element-wise `df.x + df.y`、row-wise filtering `df[df.x > 0]`、常見 aggregation `df.x.max()`、drop duplicates `df.x.drop_duplicate()`。
+Dask 唔擅長要 shuffling 或 re-indexing 嘅操作，例如 set index `df.set_index(df.x)`。
+Q1|1|Quiz 1 原題 Section A Q1–5
+Q1 客戶 database 有重複帳戶、地址錯字、冇標貨幣 → 要先改善 Veracity（A）；Q2 GPS 不停入、相片 + 文字 + 結構化訂單、5 秒內要更新 → Variety + Velocity（B）。
+Q3 醫院 data 有數字、影像、文字、JSON → 多種格式同結構（C，即 Variety）；Q4 worker 加倍但只快少少，時間花喺交換訊息同等其他 partition → 協調同溝通 overhead（B）。
+Q5 4 億行獨立交易，每行金額加 5% → 每個 partition 獨立做同一個 row-level operation（A）= data parallelism。
+Q1|2|Quiz 1 原題 Section A Q6–9
+Q6 word count：D1「spark fast spark」、D2「fast data」→ mapper 逐個字 emit (spark, 1), (fast, 1), (spark, 1), (fast, 1), (data, 1)（B），唔會先合併。
+Q7 `textFile('missing_file.txt')` → filter → `collect()`：要到 collect()（action）先觸發 lazy chain，先報 file 唔存在（C）。
+Q8 reduceByKey 係 wide transformation，同 key 嘅值可能要跨 partition 搬（B）；Q9 RDD 有 12 個 partition、filter 唔使 shuffle → 一個 stage 12 個 task（C）。
+Q1|3|Quiz 1 原題 Section A Q10–12
+Q10 `da.ones((10000, 12000), chunks=(3000, 5000))`：行方向 3000、3000、3000、1000（4 塊），列方向 5000、5000、2000（3 塊）→ 12 個 chunk，右下角 1000 × 2000（A）。
+Q11 最唔適合用 Dask／Spark：50 MB CSV 喺一部 laptop memory 放得落（C）。
+Q12 大量研究 data、機壞都要讀到、上載一次分析好多次 → 固定大細 block、3 份 replica、write-once read-many（B）= HDFS。
+Q1|4|Quiz 1 原題 Section A Q13–15
+Q13 worker 壞咗、RDD partition 冇咗 → Spark 用 lineage 重新計失咗嘅 partition，task 派去其他 worker（B）。
+Q14 MapReduce 迭代 20 次好慢嘅兩個原因：中間結果寫 disk（A）+ iteration 之間靠 shared storage 傳 data 而唔係 in-memory（C）。
+Q15 (D1, "big data analytics") → ("big", "D1"), ("data", "D1"), ("analytics", "D1")：一個 input 變多個 output → flatMap()（B）。
+PP26s2|2|2026s2 期考 Q1 原題：Palantir case study（8 分）
+Palantir Skywise（Airbus 用）：飛機有幾千個 sensor，每次飛行 500 GB–1 TB，總共幾百 PB，用可 scale 嘅分散式雲端儲存。
+用高速 ingestion pipeline 處理 streaming telemetry，做 in-flight 診斷同預測性維修；要同步 structured data（航班表、零件庫存）同 unstructured data（手寫機師 log、技術手冊、sensor 時間序列），用統一「Ontology」令全部資料可搜尋。
+重視 data integrity：自動 data lineage 工具記錄每次改動，確保安全決定用嘅資料準確、已核實、合規；題目：用 4V 分類，每個寫 1 個證據 + 解決方法。
+PP25s1|2|2025s1 期考 Q1(a) 原題：Inverted index pseudocode
+Section B Q1（20 分）：搜尋引擎要建 inverted index（每個字 → 出現過嘅 document ID list）。
+Example input：D1 || the cat sat on the mat、D2 || a quick brown fox jumps、D3 || the quick brown fox、D4 || sat on the brown mat；desired output：a: [D2]、brown: [D2, D3, D4]…the: [D1, D3, D4]。
+(a) 寫一個 MapReduce job 嘅 pseudocode（10 分）：`function MAP(doc_id, document_text)` 同 `function REDUCE(word, doc_ids_list)`。

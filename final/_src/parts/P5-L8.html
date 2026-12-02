@@ -54,6 +54,9 @@
 <span class="lab trap">易錯</span>
 <p>有向圖每個 node 有 <b>in-degree</b>（指入嚟）同 <b>out-degree</b>（指出去）兩個數；距離亦唔對稱，\(d(A,B)\) 可以唔等於 \(d(B,A)\)。</p>
 <p><b>Slide 筆誤</b>：L8 p.3 有向圖下面寫「Examples of Undirected links」（URLs、phone calls、metabolic reactions），其實係 <b>directed</b> links 嘅例子。</p>
+<details class="shot"><summary>📷 L8 slide 3：Undirected and Directed graphs</summary><figure><img src="img/L8/p3.jpg" loading="lazy" alt="L8 slide 3"><ul><li>左邊 undirected：link 冇方向（symmetrical），例子 co-authorship、actor network、protein interactions；圖入面有 self-loop 同兩點之間兩條線（multi-edge）。</li><li>右邊 directed：link 有箭咀（arcs），圖：A→B、A→C、B→C、D→C、E→D、F→E、G→F。</li><li>右下例子（URLs、phone calls、metabolic reactions）其實係 directed 例子，slide 標題寫錯咗做「Undirected links」。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 7：Weighted and Unweighted networks</summary><figure><img src="img/L8/p7.jpg" loading="lazy" alt="L8 slide 7"><ul><li>Unweighted：關係只有「有／冇」（朋友定陌生人、follow 定唔 follow、有冇 link）。</li><li>Weighted：每條 edge 有 weight \(w_{ij}\)（友誼強度、溝通次數、bandwidth）。</li><li>圖入面每條 edge 標 s（strong）或 w（weak），係 weighted 嘅例子。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 10：Paths in a graph</summary><figure><img src="img/L8/p10.jpg" loading="lazy" alt="L8 slide 10"><ul><li>Path = 一串 node，每個 node 都同下一個有 link：\(P_n = \{(i_0,i_1),(i_1,i_2),\dots,(i_{n-1},i_n)\}\)。</li><li>Path 可以兜返轉頭、重複行同一條 edge：例 ACBDCDEG（DCD 行咗兩次 C–D）。</li><li>Directed graph 入面 path 只可以跟箭咀方向行；圖中 X 冇連任何 node。</li></ul></figure></details>
 </div>
 
 <div class="concept">
@@ -73,6 +76,8 @@ $$\langle k \rangle = \frac{1}{N}\sum_i k_i = \frac{2E}{N}$$
 <p>N = 7，E = 9：\(\langle k\rangle = 2 \times 9 / 7 = 18/7 \approx 2.571\)。</p>
 <span class="lab trap">易錯</span>
 <p>寫 \(E/N\) 係錯嘅（漏咗 ×2）。可以用「degree 加埋 = 2E」嚟檢查自己有冇數漏 edge。</p>
+<details class="shot"><summary>📷 L8 slide 5：Undirected graph：degree、average degree、density</summary><figure><img src="img/L8/p5.jpg" loading="lazy" alt="L8 slide 5"><ul><li>Degree \(k_i\) = 掂到 node i 嘅 edge 數；手寫圖：v1 = 1，v2 = 4，v3 = 3（self-loop 計 2）。</li><li>Average degree \(k = \sum k_i / N\)；edge 數 \(M = Nk/2\)（每條 edge 計咗兩次 degree）。</li><li>Density = \(\frac{Nk/2}{N(N-1)/2} = \frac{k}{N-1} \approx \frac{k}{N}\)；k 固定、N 好大 → 網絡「sparse」。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 6：Directed graph：in-degree、out-degree</summary><figure><img src="img/L8/p6.jpg" loading="lazy" alt="L8 slide 6"><ul><li>Directed = asymmetric（Twitter follow、網頁 link）；要分 in-degree \(k_{in}\) 同 out-degree \(k_{out}\)。</li><li>\(\sum k_{in} = \sum k_{out}\)，\(M = kN\)（k = 平均 in／out degree，唔使除 2）。</li><li>最多 edge = \({}_NP_2 = N(N-1)\)；density 仍然係 \(\frac{k}{N-1} \approx \frac{k}{N}\)。</li></ul></figure></details>
 </div>
 
 <div class="concept" id="degdist">
@@ -98,6 +103,9 @@ $$P(k) = \frac{N_k}{N}$$
 <span class="lab trap">易錯</span>
 <ul><li>真實網絡（例如 MSN）嘅 degree distribution <b>好 skewed</b>：大部分人得幾個朋友，極少數人有好多。普通 axis 睇唔到，要用 <b>log-log</b> 圖。</li>
 <li>\(P(k)\) 係<b>比例</b>（除 N），唔係 node 數目。</li></ul>
+<details class="shot"><summary>📷 L8 slide 8：Degree Distribution</summary><figure><img src="img/L8/p8.jpg" loading="lazy" alt="L8 slide 8"><ul><li>\(P(k) = N_k / N\)：隨機揀一個 node，degree 係 k 嘅機會；\(N_k\) = degree 係 k 嘅 node 數。</li><li>左圖 10 個 node，右邊 bar chart：P(1) = 0.6、P(2) = 0.1、P(3) = 0.2、P(4) = 0.1，加埋 = 1。</li><li>考試：數每個 node 嘅 degree → 分組 → 除 N。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 9：Degree Distribution（兩個真實 graph）</summary><figure><img src="img/L8/p9.jpg" loading="lazy" alt="L8 slide 9"><ul><li>左邊兩個好密嘅 graph：橙色 Graph B、藍色 Graph A，右邊係佢哋嘅 degree histogram（x = degree，y = density）。</li><li>Graph B（橙）degree 集中喺 20–40（峰值約 28）；Graph A（藍）集中喺 50–70（峰值約 61）→ A 每個 node 平均連得多啲。</li><li>底下 code：`node_degree = [j for (i,j) in gd1w.degree]`，networkx 嘅 `G.degree` 係 (node, degree) pair，攞 j 就係 degree。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 22：MSN: Degree distribution</summary><figure><img src="img/L8/p22.jpg" loading="lazy" alt="L8 slide 22"><ul><li>左圖：普通 linear 軸，所有點迫埋喺 k ≈ 0 附近，乜都睇唔到。</li><li>右圖：同一份 data 轉做 log–log 軸，見到 degree 越大、node 數急跌（heavily skewed）。</li><li>考試：大部分人 degree 好細，極少數人 degree 好大（hub）；睇 skewed distribution 要用 log scale。</li></ul></figure></details>
 </div>
 <div class="concept">
 <h3>3. Density：個 graph 有幾密</h3>
@@ -120,6 +128,7 @@ $$\text{Directed: } \frac{E}{N(N-1)}$$
 <span class="lab eg">例子</span>
 <p>Graph G：\(\dfrac{9}{7 \times 6 / 2} = \dfrac{9}{21} \approx 0.429\)。</p>
 <p>真實網絡通常好 <b>sparse</b>：MSN 有 1.8 億人，但平均 degree 只係 14.4，density 細到接近 0。</p>
+<details class="shot"><summary>📷 L8 slide 4：Undirected graph：最多幾多條 edge</summary><figure><img src="img/L8/p4.jpg" loading="lazy" alt="L8 slide 4"><ul><li>Undirected = symmetric：i 連 j 即係 j 都連 i（例：Facebook friendship）。</li><li>圖：4 個 node 兩兩相連，第一個 node 3 條、第二個 2 條、第三個 1 條，共 6 條。</li><li>公式：\(|edges| = (n-1)+(n-2)+\dots+1 = \frac{n(n-1)}{2}\)，係 density 嘅分母。</li></ul></figure></details>
 </div>
 
 <div class="concept">
@@ -144,6 +153,11 @@ $$\bar{\ell} = \frac{1}{N(N-1)}\sum_{i \ne j} d(i,j)$$
 <ul><li>環形 <code>cycle_graph(10)</code>：diameter = <b>5</b>（N 粒成個圈，最遠係對面，⌊N/2⌋）。</li><li>完全圖 <code>complete_graph(10)</code>：diameter = <b>1</b>（個個都直接連住）。</li></ul>
 <span class="lab trap">易錯</span>
 <p>Diameter 唔係「最長嘅路徑」（可以兜好多圈），而係「<b>最短</b>路徑入面最長嗰個」。每一對都要用最短行法。</p>
+<details class="shot"><summary>📷 L8 slide 11：Distance in a Graph（undirected）</summary><figure><img src="img/L8/p11.jpg" loading="lazy" alt="L8 slide 11"><ul><li>Distance = 最短 path 嘅 edge 數；圖：B–C–D，所以 \(d_{B,D} = 2\)。</li><li>兩個 node 唔連通 → distance 定義為 ∞：X 冇 edge，所以 \(d_{A,X} = \infty\)。</li><li>考試：計 distance 數「edge」唔係數「node」。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 12：Distance in a Graph（directed）</summary><figure><img src="img/L8/p12.jpg" loading="lazy" alt="L8 slide 12"><ul><li>圖嘅箭咀：A→B、B→C、C→A、C→D；path 一定要跟箭咀。</li><li>\(d_{B,C} = 1\)（B→C），但 \(d_{C,B} = 2\)（C→A→B）→ directed distance 唔對稱。</li><li>易錯：directed 題要逐對分開計 \(d_{i,j}\) 同 \(d_{j,i}\)。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 13：Network Diameter 同 Average path length</summary><figure><img src="img/L8/p13.jpg" loading="lazy" alt="L8 slide 13"><ul><li>Diameter = 所有 node pair 嘅「最短 path distance」入面最大嗰個。</li><li>Average path length \(l_G = \frac{W(G)}{n(n-1)}\)，\(W(G) = \sum_{i,j\ne i} w_{i,j}\)（\(w_{i,j}\) 即 i 去 j 嘅 distance，有序 pair 全部加埋）。</li><li>只適用於 connected graph 或 strongly connected directed graph；右下圖 0→1→2→3→0 任何 node 都去到任何 node = strongly connected。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 14：Motivation of Average path length</summary><figure><img src="img/L8/p14.jpg" loading="lazy" alt="L8 slide 14"><ul><li>Internet：平均 path 短 → 資訊傳得快、成本低。</li><li>Power grid：平均 path 越短，電力損耗越少；圖係瑞士電網（紅線 380 kV、綠線 220 kV、紅點 substation）。</li><li>考試：短答題可以用呢兩個例子解釋「點解 average path length 重要」。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 15：Network Diameter（networkx 三個例子）</summary><figure><img src="img/L8/p15.jpg" loading="lazy" alt="L8 slide 15"><ul><li>`nx.cycle_graph(10)`：10 個 node 圍一個圈，最遠嘅兩點（對面）要行 5 步 → diameter = 5。</li><li>`nx.complete_graph(10)`：每對 node 都直接相連 → diameter = 1（最細可能值）。</li><li>`nx.fast_gnp_random_graph(10, 0.3)`：隨機圖（每對 node 有 0.3 機會連線）→ 呢次 diameter = 3；結論：越密 diameter 越細。</li></ul></figure></details>
 </div>
 
 <div class="concept">
@@ -169,6 +183,8 @@ $$\bar{C} = \frac{1}{N}\sum_i C_i$$
 <span class="lab trap">易錯</span>
 <ul><li>\(e_i\) 只數<b>鄰居同鄰居之間</b>嘅 edge，唔好數連去自己嗰啲。</li>
 <li>Degree 1 嘅 node 分母 = 0，公式冇定義。Revision Qs 寫明當 1；networkx 預設當 0。考試<b>跟題目假設</b>，冇講就寫明你點假設。</li></ul>
+<details class="shot"><summary>📷 L8 slide 16：Clustering Coefficient</summary><figure><img src="img/L8/p16.jpg" loading="lazy" alt="L8 slide 16"><ul><li>問題：node i 嘅鄰居之間有幾多 % 係互相連住？公式 \(C_i = \frac{2e_i}{k_i(k_i-1)} \in [0,1]\)，\(e_i\) = 鄰居之間嘅 edge 數。</li><li>三個圖：i（紅）都有 4 個鄰居（最多 6 條鄰居 edge）；全部 6 條都有 → \(C_i = 1\)；有 3 條 → 0.5；一條都冇 → 0。</li><li>Average CC：\(C = \frac{1}{N}\sum_i C_i\)；易錯：degree &lt; 2 嘅 node，\(C_i\) 一般當 0。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 23：MSN: Clustering</summary><figure><img src="img/L8/p23.jpg" loading="lazy" alt="L8 slide 23"><ul><li>\(C_k = \frac{1}{N_k}\sum_{i:k_i=k} C_i\)：degree 係 k 嘅所有 node 嘅 CC 平均。</li><li>log–log 圖：degree 越大，CC 越細，大約 \(C \propto k^{-0.37}\)（綠色虛線）。</li><li>MSN 平均 clustering coefficient C = 0.1140。</li></ul></figure></details>
 </div>
 
 <div class="concept">
@@ -187,6 +203,8 @@ $$\bar{C} = \frac{1}{N}\sum_i C_i$$
 <polygon class="ac" points="150,187 240,212 150,237 60,212"/><text x="150" y="216" text-anchor="middle" font-size="12">仲有未到過嘅 node？</text>
 <path class="ln" d="M240 212 L 280 212 L 280 28 L 252 28" marker-end="url(#g2)"/><text x="248" y="204" font-size="12">有</text>
 </svg><figcaption>冇未到過嘅 node 就完成；只得一個 component 即係個 graph 係 connected</figcaption></figure>
+<details class="shot"><summary>📷 L8 slide 17：Connectivity：Connected component</summary><figure><img src="img/L8/p17.jpg" loading="lazy" alt="L8 slide 17"><ul><li>Largest connected component（giant component）= 最大嘅一組 node，入面任何兩個都有 path 連住。</li><li>圖：{A, B, C, D}、{F, G}、{H} 三個 component → giant component size = 4。</li><li>點搵：由隨機 node 做 BFS，標記行過嘅 node；全部都行到 = connected，否則揀一個未行過嘅 node 再 BFS。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 24：MSN: Connected Components</summary><figure><img src="img/L8/p24.jpg" loading="lazy" alt="L8 slide 24"><ul><li>x 軸 = weakly connected component 嘅 size，y 軸 = 有幾多個咁大嘅 component（log–log）。</li><li>左邊一大堆細 component（size 1、2、3…）；最右箭咀：largest component 一個，包咗 99.9% node。</li><li>右上細圖示意：一個大 component + 幾個細 component／孤立點。</li></ul></figure></details>
 </div>
 <div class="concept" id="realnet">
 <h3>7. 真實網絡嘅數字：MSN 同 PPI（L8 p.19–26）</h3>
@@ -204,6 +222,11 @@ $$\bar{C} = \frac{1}{N}\sum_i C_i$$
 <li>有一個 <b>giant connected component</b> 包住大部分 node。</li></ol>
 <span class="lab trap">易錯</span>
 <p>MSN 有 1.8 億 node 但 ⟨k⟩ 只係 14.4 ⇒ density 接近 0（好 sparse），但平均路徑仍然只係 6.6：sparse 唔代表遠。</p>
+<details class="shot"><summary>📷 L8 slide 19：MSN Messenger（1 個月數據）</summary><figure><img src="img/L8/p19.jpg" loading="lazy" alt="L8 slide 19"><ul><li>245 million 用戶登入，180 million 有傾偈。</li><li>超過 30 billion 次對話、255 billion 條訊息。</li><li>用途：下一頁將呢啲用戶同對話砌成 communication network 嚟量度。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 20：Communication Network（MSN）</summary><figure><img src="img/L8/p20.jpg" loading="lazy" alt="L8 slide 20"><ul><li>Node = 用戶（180 million people），edge = 兩人之間有傾過偈（1.3 billion edges）。</li><li>地圖上色點 = 用戶位置（紅／黃 = 多），藍線 = 跨地區通訊。</li><li>之後幾頁（p.21–26）就係量呢個 network 嘅 degree、clustering、component、diameter。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 21：Network Construction（MSN 點砌 graph）</summary><figure><img src="img/L8/p21.jpg" loading="lazy" alt="L8 slide 21"><ul><li>圖：橙線 = contact（加咗好友），藍線 = conversation（真係傾過偈）。</li><li>規則：u 同 v 交換過最少一條訊息就加一條 edge (u, v)，所以係 undirected graph。</li><li>規模：N = 180 million people，E = 1.3 billion edges。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 25：MSN: Diameter</summary><figure><img src="img/L8/p25.jpg" loading="lazy" alt="L8 slide 25"><ul><li>曲線：largest component 入面「相隔 d hops」嘅 node pair 數，峰值大約 6–7 hops，最遠去到 ~29。</li><li>右表：由隨機 node 做 BFS，每一步新到嘅 node 數（step 7 最多：79,059,497）。</li><li>結論：average path length = 6.6；90% node 可以喺 &lt; 8 hops 內到達（small world）。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 26：Key network properties of MSN（+ PPI）</summary><figure><img src="img/L8/p26.jpg" loading="lazy" alt="L8 slide 26"><ul><li>MSN：degree heavily skewed、平均 degree 14.4；average path length 6.6；CC 0.11；有 giant component。</li><li>PPI（protein interaction）：2018 proteins、2930 edges；平均 degree 2.9；path length 5.8；CC 0.12；185 個 component，最大 1647 node（81%）。</li><li>共通點：兩個網絡都係 skewed degree、短 path、有 giant component；下面 a–d 細圖係 PPI 嘅 network、degree、distance、C(k) 分佈。</li></ul></figure></details>
 </div>
 
 <h2 id="cent">三、Centrality：邊個 node 最重要</h2>
@@ -219,6 +242,10 @@ $$\bar{C} = \frac{1}{N}\sum_i C_i$$
 <tr><td><b>Betweenness</b></td><td>幾多對人要經過你？</td><td>橋樑、broker</td></tr>
 <tr><td><b>Eigenvector</b></td><td>你嘅朋友重唔重要？</td><td>連住重要人物</td></tr></table>
 
+<details class="shot"><summary>📷 L8 slide 28：Why measuring Node Importance?</summary><figure><img src="img/L8/p28.jpg" loading="lazy" alt="L8 slide 28"><ul><li>好多網絡要知道邊個 node 重要：搵合適嘅 ranking、避免 single point of failure（一壞就成個網斷）。</li><li>應用：衛星通訊網入面最 vital 嘅 node；social network 入面最 influential 嘅人。</li><li>考試：短答「點解要 centrality」用呢兩個理由。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 29：Network Centrality：定義</summary><figure><img src="img/L8/p29.jpg" loading="lazy" alt="L8 slide 29"><ul><li>Centrality 源自 social network analysis，用嚟量 node 有幾重要。</li><li>Indicators of centrality = 按 node 喺網絡嘅位置，俾每個 node 一個數字或排名。</li><li>右圖每個圈入面個數字就係佢嘅 degree：中間 node 連 5 條線 = 5，兩個互連嘅 node 各 2，外圍 3 個各 1。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 30：Network Centrality：唔同 measure 揀唔同 node</summary><figure><img src="img/L8/p30.jpg" loading="lazy" alt="L8 slide 30"><ul><li>紅色 node：喺星形中心、去邊都近 → High Closeness Centrality。</li><li>藍色 node：夾喺左右兩舊中間，所有跨邊 path 都經佢 → High Betweenness Centrality。</li><li>紫色 node Degree = 4；綠色 node 喺右邊三角形入面、鄰居互相連 → High Clustering Coefficient。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 32：Network Centrality：用途</summary><figure><img src="img/L8/p32.jpg" loading="lazy" alt="L8 slide 32"><ul><li>Centrality 常用嚟偵測：social network 入面一個人有幾 influential。</li><li>Transportation network 入面一條路有幾常用；一個 web page 有幾重要。</li><li>右圖：大型社交網絡，圈越大代表越重要（centrality 越高），唔同顏色係唔同社群。</li></ul></figure></details>
 <div class="concept" id="types">
 <h3>0. Centrality 兩大類（L8 p.31、36、54）</h3>
 <span class="lab">一句講完</span>
@@ -238,6 +265,9 @@ $$\bar{C} = \frac{1}{N}\sum_i C_i$$
 <p>公式入面有 \(d(x, y)\)（距離）或者最短路徑 ⇒ geometric；公式係 \(c = Ac\)、要 power iteration ⇒ connectivity-based。</p>
 <span class="lab trap">易錯</span>
 <p>Betweenness 數嘅係「最短路徑經唔經你」，slide 將佢放喺 <b>geometric</b> 下面。MCQ 問「邊個唔係 geometric」，答 eigenvector 或者 Katz。</p>
+<details class="shot"><summary>📷 L8 slide 31：Types of Centrality Measures</summary><figure><img src="img/L8/p31.jpg" loading="lazy" alt="L8 slide 31"><ul><li>兩大類：Geometric measures（重要性 = 同其他 node 嘅 distance 嘅 function，例 closeness、harmonic）。</li><li>Connectivity-based centralities：根據 graph matrix 嘅 eigen-structure（例 eigenvector centrality、PageRank）。</li><li>圖：同一個 graph，highest betweenness（兩舊之間嘅橋）、best closeness、degree centrality（右邊連最多線）、highest eigenvector（左邊密集區）係唔同 node。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 36：Types of Centrality Measures：Geometric</summary><figure><img src="img/L8/p36.jpg" loading="lazy" alt="L8 slide 36"><ul><li>Geometric measures：重要性 = 同其他 node 嘅 distance 嘅 function。</li><li>Closeness：你同其他 node 嘅平均 distance 幾多？Harmonic：你同其他 node 嘅 harmonic average distance 幾多？</li><li>Betweenness：你幫個網絡保持連通幫幾多（幾多最短 path 經過你）？</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 54：Types of Centrality Measures：Connectivity-based</summary><figure><img src="img/L8/p54.jpg" loading="lazy" alt="L8 slide 54"><ul><li>Connectivity-based measures：根據 graph 相關 matrix 嘅 eigen-structure。</li><li>Eigenvector：你有冇連住重要嘅 node？</li><li>Katz：你嘅影響力（degree of influence）有幾大？</li></ul></figure></details>
 </div>
 
 <div class="concept">
@@ -246,6 +276,9 @@ $$\bar{C} = \frac{1}{N}\sum_i C_i$$
 <p>鄰居越多越重要：\(C_{deg}(i) = k_i\)，normalize 就係 \(k_i/(N-1)\)。</p>
 <span class="lab why">幾時唔準</span>
 <p>通常夠用（例如電影主角同最多人講嘢），但唔一定：Twitter 最多 contact 嘅帳號往往係 spam；Wikipedia link 最多嘅頁通常係參考列表。</p>
+<details class="shot"><summary>📷 L8 slide 33：A Leading Question（Degree example）</summary><figure><img src="img/L8/p33.jpg" loading="lazy" alt="L8 slide 33"><ul><li>問題：social network 入面邊個 node 最重要？一個可行答案：degree 越大，centrality 越高。</li><li>圖：k(a) = 4（連 d、e、b、f）、k(b) = 2（連 a、h）、k(g) = 1（只連 d）。</li><li>留意 h 都係 degree 4（b、i、j、k），所以單睇 degree，a 同 h 打和。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 34：Degree Centrality</summary><figure><img src="img/L8/p34.jpg" loading="lazy" alt="L8 slide 34"><ul><li>Degree centrality = 一個 node 有幾多個 neighbor；好多時已經夠搵出重要 node（例：電影主角同最多人講嘢，圖中 Harry 字最大）。</li><li>但唔係次次啱：Twitter 上 contact 最多嘅好多係 spam。</li><li>Webpage／Wikipedia 上 link 最多嘅，往往只係 reference list → degree 高 ≠ 真係重要。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 35：In-degree Centrality</summary><figure><img src="img/L8/p35.jpg" loading="lazy" alt="L8 slide 35"><ul><li>Directed graph 用 in-degree：\(C_{deg}(x) = d_{in}(x)\)（指入嚟嘅 link 數）。</li><li>等於「distance 係 1 嘅 node 數」，好似 majority voting（多人投你一票）。</li><li>圖：大紅色 node 1 同 34 連最多線 → in-degree centrality 最高；顏色由藍到紅代表由低到高。</li></ul></figure></details>
 </div>
 
 <div class="concept">
@@ -268,6 +301,10 @@ $$\text{normalised: } \frac{N-1}{\sum_y d(y,x)}$$
 <p>有 node 去唔到，\(d = \infty\)，Σd = ∞，所有 node 都變 0。所以先有 <b>harmonic centrality</b>：</p>
 $$C_{harm}(x) = \sum_{y \ne x} \frac{1}{d(y,x)}$$
 <p>去唔到嘅 node \(1/\infty = 0\)，唔會搞到成條數變 0。例：鄰居 1 個、距離 2 嘅 2 個、距離 3、4 各 1 個：\(1 + \tfrac12 \times 2 + \tfrac13 + \tfrac14 \approx 2.58\)。</p>
+<details class="shot"><summary>📷 L8 slide 37：Closeness Centrality（例子圖）</summary><figure><img src="img/L8/p37.jpg" loading="lazy" alt="L8 slide 37"><ul><li>\(C_{clos}(x) = \frac{1}{\sum_y d(y,x)}\)，d(y, x) = y 同 x 之間最短 path 長度。</li><li>越 central 嘅 node，距離總和越細 → closeness 越大（slide 寫「Who are the bridges?」）。</li><li>圖：同一個 34-node 網絡，紅色（1、3、34、32…）closeness 高，外圍藍色 node 低。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 38：Closeness Centrality（A–E 一條線）</summary><figure><img src="img/L8/p38.jpg" loading="lazy" alt="L8 slide 38"><ul><li>意思：一個 node 唔靠第三者傳話，可以幾容易同所有人溝通。</li><li>5 個 node 排一條線：A、E = 0.1，B、D = 0.14，C = 0.16（中間最高）。</li><li>計 \(C_{clos}(A)\)：A 去 B、C、D、E = 1 + 2 + 3 + 4 = 10 → 1/10 = 0.1；C：2 + 1 + 1 + 2 = 6 → 1/6 ≈ 0.16。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 39：Closeness Centrality（normalized）</summary><figure><img src="img/L8/p39.jpg" loading="lazy" alt="L8 slide 39"><ul><li>Normalize：乘 n − 1，令分數代表「平均」最短 path 長度而唔係總和：\(C_{close}(x) = \frac{n-1}{\sum_y d(y,x)}\)。</li><li>Closeness 越高 = 越 central；closeness = 1 即係直接連住所有其他 node。</li><li>只喺 connected network 先定義得好（有 ∞ distance 就出問題）。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 40：Limitation of Closeness Centrality</summary><figure><img src="img/L8/p40.jpg" loading="lazy" alt="L8 slide 40"><ul><li>左圖：graph 唔連通（右下有一對分開咗嘅 node），所有 node 都得 null。</li><li>原因：唔連通嘅 pair distance = ∞，任何數除 ∞ 都係 0 → closeness 失效。</li><li>右圖：connected 4-node graph（0–1、0–2、0–3、1–2、1–3），`nx.closeness_centrality(G)` = {0: 1.0, 1: 1.0, 2: 0.75, 3: 0.75}；node 2：3 / (1 + 1 + 2) = 0.75。</li></ul></figure></details>
 </div>
 
 <div class="concept" id="harm">
@@ -281,6 +318,9 @@ $$C_{harm} = \frac11 + \frac12(2) + \frac13 + \frac14 = 2.58$$
 <span class="lab trap">易錯</span>
 <ul><li>Slide 寫「= 2.5」同圖上 2.5、3.8、3.1，都係截斷咗；準確值係 2.58、3.83、3.17。右上角嗰粒 slide 寫 2.5，但照計係 1 + 1/2 + 1/3 + 2 × 1/4 = 2.33。考試自己計就以計出嚟嘅數為準。</li>
 <li>右下兩粒只得對方：harmonic = 1/1 = 1。</li></ul>
+<details class="shot"><summary>📷 L8 slide 41：Harmonic Centrality</summary><figure><img src="img/L8/p41.jpg" loading="lazy" alt="L8 slide 41"><ul><li>將「平均 distance」換成所有 distance 嘅 harmonic mean：\(C_{har}(x) = \sum_{y\ne x} \frac{1}{d(y,x)}\)。</li><li>同 closeness 高度相關，但到唔到嘅 node：1/∞ = 0，照計得。</li><li>所以可以用喺唔係 strongly connected 嘅 graph（closeness 做唔到）。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 42：Harmonic Example</summary><figure><img src="img/L8/p42.jpg" loading="lazy" alt="L8 slide 42"><ul><li>同 p.40 一樣嘅唔連通 graph，今次每個 node 都有數（中間 3.8 最高，右下孤立嘅一對各 1）。</li><li>左上 node：距離 1 有 1 個、距離 2 有 2 個、距離 3、4 各 1 個 → \(\frac{1}{1} + \frac{1}{2}(2) + \frac{1}{3} + \frac{1}{4}\)。</li><li>實際 = 2.58，slide 寫 2.5（四捨五入／截短咗）；到唔到嗰對 node 貢獻 0，唔使理。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 43：Closeness vs Harmonic Centrality</summary><figure><img src="img/L8/p43.jpg" loading="lazy" alt="L8 slide 43"><ul><li>同一個網絡左右兩幅顏色圖：紅 = 高，藍 = 低。</li><li>Closeness：紅色 node 同所有其他 node 都近。</li><li>Harmonic：紅色 node 同所有 node 都近，而且 degree 較大；兩幅圖分佈好似（強相關）。</li></ul></figure></details>
 </div>
 <div class="concept">
 <h3>3. Betweenness centrality</h3>
@@ -332,6 +372,13 @@ $$C_{bet}(v) = \sum_{s \ne v \ne t} \frac{\sigma_{st}(v)}{\sigma_{st}}$$
 <div class="tip"><b>快捷計法</b>如果拎走 v 之後個 graph 斷開做兩邊，大細係 m 同 n，而且所有跨邊嘅最短路徑都要經 v（冇第二條路），咁 v 嘅 betweenness 至少係 \(m \times n\)。Path 嘅 C = 2 × 2、bow-tie 嘅 d = 3 × 3、c = 2 × 4 都係咁計。</div>
 <span class="lab trap">易錯</span>
 <p>有幾條一樣短嘅路徑時要<b>攤分</b>（partial credit）；唔好當成全部經你。</p>
+<details class="shot"><summary>📷 L8 slide 44：Brokerage not captured by degree</summary><figure><img src="img/L8/p44.jpg" loading="lazy" alt="L8 slide 44"><ul><li>圖：X 連住左邊三角形同右邊三角形，係兩舊之間唯一嘅橋；Y 只喺左邊三角形入面。</li><li>Brokerage = 一個 node 夾喺其他人中間；X 嘅 brokerage 角色比 Y 大。</li><li>重點：單睇 degree 睇唔出呢種「橋」嘅重要性 → 引出 betweenness centrality。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 45：Betweenness Centrality：定義</summary><figure><img src="img/L8/p45.jpg" loading="lazy" alt="L8 slide 45"><ul><li>直覺：有幾多對人要「經過你」先可以用最少 hops 到對方？</li><li>\(C_{bet}(v) = \sum_{s,t\in V} \frac{g_{s,t}(v)}{g_{s,t}}\)，\(g_{s,t}\) = s 去 t 嘅最短 path 數，\(g_{s,t}(v)\) = 其中經過 v 嘅數目。</li><li>圖：5 個 node 一條線，X 喺正中（betweenness 4），Y 喺第四個（3）→ X 夾喺更多 pair 中間。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 46：Example of Betweenness（星形）</summary><figure><img src="img/L8/p46.jpg" loading="lazy" alt="L8 slide 46"><ul><li>星形：中心連住 5 個 leaf，leaf 之間一定要經中心。</li><li>中心 \(C_{bet} = \binom{5}{2} = \frac{5(5-1)}{2} = 10\)；每個 leaf = 0（冇人經佢）。</li><li>考試：星形中心 betweenness = leaf 數揀 2（undirected、unnormalized）。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 47：Example of Betweenness（A–E 一條線）</summary><figure><img src="img/L8/p47.jpg" loading="lazy" alt="L8 slide 47"><ul><li>結果：A = 0、B = 3、C = 4、D = 3、E = 0。</li><li>A 唔夾喺任何兩個 node 中間；B 夾喺 A 同 C、D、E 之間 → 3。</li><li>C 夾喺 (A,D)、(A,E)、(B,D)、(B,E) 4 對中間，而且冇第二條 path，所以每對都攞 full credit 1。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 48：Example of Betweenness（兩個三角形 + 中間 node）</summary><figure><img src="img/L8/p48.jpg" loading="lazy" alt="L8 slide 48"><ul><li>7 個 node：左右各一個三角形，兩個 hub（8）經中間 node（9）連埋。</li><li>中間 node：左邊 3 個 × 右邊 3 個 = 9 對都要經佢 → 9。</li><li>左 hub：左邊 2 個外圍 node × 對面 4 個 node（中間 + 右邊 3 個）= 8；三角形外圍 node = 0。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 49：Example of Betweenness（diamond A–B–C/D–E）</summary><figure><img src="img/L8/p49.jpg" loading="lazy" alt="L8 slide 49"><ul><li>Edge：A–B、B–C、B–D、C–E、D–E；C、D 各 1，B 3.5，A 0，E 冇寫數（slide 問你）。</li><li>C = 1：(B,E) 有 B–C–E 同 B–D–E 兩條最短 path，C 攞 ½；(A,E) 一樣 ½ → 1。</li><li>B = 3.5：(A,C)、(A,D)、(A,E) 各 1 = 3，再加 (C,D) 兩條路（經 B 或經 E）攞 ½；E 同理只得 (C,D) 嘅 ½ → 0.5。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 51：Example of Betweenness（Facebook network）</summary><figure><img src="img/L8/p51.jpg" loading="lazy" alt="L8 slide 51"><ul><li>Facebook 朋友網絡：node 大細 = degree，顏色 = betweenness（紅高、藍低）。</li><li>左邊大團中間有好多大又紅嘅 node；連去右上另一團嘅「橋」上面嘅細 node 都係紅色。</li><li>重點：node 細（degree 低）都可以 betweenness 高，因為佢係兩團之間嘅通道。</li></ul></figure></details>
 </div>
 
 <div class="concept" id="edgebet">
@@ -345,6 +392,7 @@ $$C_{bet}(v) = \sum_{s \ne v \ne t} \frac{\sigma_{st}(v)}{\sigma_{st}}$$
 <text x="150" y="50" font-weight="700" fill="#BF4A14">9</text><text x="68" y="36">4</text><text x="18" y="64">1</text><text x="68" y="94">4</text></g></svg>
 <figcaption>自己整嘅例子（networkx 核對）：bridge 3–4 = 3 × 3 = 9；三角形入面 1–3、2–3 = 4，1–2 = 1</figcaption></figure>
 <p>Slide 嘅圖：兩個 cluster 之間嗰條 bridge b = 16，另一條 b = 7.5（有兩條一樣短嘅路徑時攤分，所以會有 .5）。</p>
+<details class="shot"><summary>📷 L8 slide 50：Edge Betweenness</summary><figure><img src="img/L8/p50.jpg" loading="lazy" alt="L8 slide 50"><ul><li>Edge betweenness = 經過某條 edge 嘅最短 path 數（量 edge 唔係量 node）。</li><li>右圖：兩個 4-node 小團用一條 edge 連住，呢條橋 b = 16（左 4 × 右 4 對都要經佢）；團入面一條 edge b = 7.5。</li><li>左圖：大網絡入面紅／橙色粗線係 betweenness 高嘅 edge（主幹），綠色係末梢。</li></ul></figure></details>
 </div>
 <div class="concept">
 <h3 id="eig">4. Eigenvector centrality</h3>
@@ -385,6 +433,14 @@ $$A\,x = \lambda\,x$$
 <span class="lab trap">易錯</span>
 <ul><li>除 <b>L2 norm</b>（√平方和），唔係除總和；兩個做法比例一樣，但數字唔同，答題要跟 slide。</li>
 <li>無向圖 A 係對稱；\(A c\) 嘅第 i 格 = node i 所有鄰居嘅分數加埋。</li></ul>
+<details class="shot"><summary>📷 L8 slide 55：Connectivity-based Measures：直覺</summary><figure><img src="img/L8/p55.jpg" loading="lazy" alt="L8 slide 55"><ul><li>一個 node 嘅 centrality = 佢 neighbor 嘅 centrality 嘅 function。</li><li>連住 central node 嘅 node，分數會高過連住非 central node 嘅 node。</li><li>兩個代表：Eigenvector Centrality、Katz's Index。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 56：Eigenvector Centrality：公式直覺</summary><figure><img src="img/L8/p56.jpg" loading="lazy" alt="L8 slide 56"><ul><li>你嘅 centrality 取決於你 neighbor 嘅 centrality。</li><li>圖：i 連住 j、k、l，edge weight 分別係 \(w_{ji}\)、\(w_{ki}\)、\(w_{li}\)。</li><li>\(C(i) = w_{ji}\,C(j) + w_{ki}\,C(k) + w_{li}\,C(l)\)：neighbor 分數按 weight 加埋。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 57：Degree Centrality vs Eigenvector Centrality</summary><figure><img src="img/L8/p57.jpg" loading="lazy" alt="L8 slide 57"><ul><li>同一個 34-node 網絡：左邊按 degree、右邊按 eigenvector centrality 改大細同顏色。</li><li>紅圈圈住嘅兩個 node：degree 一樣低（都係細點），但右圖上面嗰個連住大 node 34，所以 eigenvector 分數明顯大過下面嗰個。</li><li>重點：eigenvector 唔只數有幾多朋友，仲睇朋友有幾重要。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 58：Eigenvector Centrality：定義</summary><figure><img src="img/L8/p58.jpg" loading="lazy" alt="L8 slide 58"><ul><li>量 node 嘅 influence：每個 node 起初分數一樣，每輪將分數傳俾 successor。</li><li>\(C_{eig}(x) = \frac{1}{\lambda}\sum_{y\to x} C_{eig}(y)\)，λ = normalization constant \(\sqrt{\sum_i c_i^2}\)；最後收斂到 adjacency matrix A 嘅 dominant eigenvector，λ 收斂到 dominant eigenvalue。</li><li>等價寫法 \(AX = \lambda X\)；問題：graph 要 strongly connected！</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 59：How to compute? Power Iteration（步驟）</summary><figure><img src="img/L8/p59.jpg" loading="lazy" alt="L8 slide 59"><ul><li>Step 1：\(c^{(0)} = 1\)（全部 1），k = 1；Step 2：\(c^{(k)} = A c^{(k-1)}\)。</li><li>Step 3：\(c^{(k)} = c^{(k)} / \|c^{(k)}\|_2\)（除 L2 norm）；Step 4：如果 \(\|c^{(k)} - c^{(k-1)}\| &gt; \epsilon\)，k = k + 1，返去 Step 2。</li><li>圖：5-node graph（1–2、1–3、2–3、2–4、2–5、3–5），右邊係佢嘅 5×5 adjacency matrix A 同 \(C^{(0)}\) = 全 1。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 60：How to compute? Power Iteration（逐步數字）</summary><figure><img src="img/L8/p60.jpg" loading="lazy" alt="L8 slide 60"><ul><li>Iteration 1：\(Ac^{(0)} = [2, 4, 3, 1, 2]\)（即係 degree），除 \(\sqrt{34}\) → [0.34, 0.68, 0.51, 0.17, 0.34]。</li><li>Iteration 2：A 乘返 → [1.19, 1.36, 1.36, 0.68, 1.19] → normalize [0.45, 0.51, 0.51, 0.25, 0.45]；Iteration 3 → [0.38, 0.62, 0.53, 0.19, 0.38]。</li><li>Iteration k 收斂：c = [1, 1.41, 1.27, 0.52, 1]（以 node 1 = 1 縮放）→ node 2 最重要、node 4 最低；numpy 核對 λ ≈ 2.686。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 61：Eigencentrality Example</summary><figure><img src="img/L8/p61.jpg" loading="lazy" alt="L8 slide 61"><ul><li>每個 node 嘅數字係 eigenvector centrality（最高嗰個縮放做 100）。</li><li>中間兩個 hub 100 同 95 互相連住，又各自連住好多 node；只連 hub 嘅 node 得 49 或 25。</li><li>右上 13：只連住 53（一個普通 node），所以分數最低 → 連住邊個比連幾多個更重要。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 62：Connectivity-based Centralities</summary><figure><img src="img/L8/p62.jpg" loading="lazy" alt="L8 slide 62"><ul><li>Eigenvector centrality（eigencentrality）= 量 node 喺網絡嘅 influence。</li><li>連去高分 node 貢獻多過連去低分 node；Google PageRank 同 Katz centrality 都係 eigenvector centrality 嘅變種。</li><li>Code：`nx.eigenvector_centrality(G)` 輸出 {'C': 0.4004, 'B': 0.6479, 'A': 0.6479}（A、B 對稱所以一樣分）。</li></ul></figure></details>
 </div>
 
 <div class="concept" id="compare">
@@ -394,6 +450,7 @@ $$A\,x = \lambda\,x$$
 <tr><td>Path A–B–C–D–E</td><td>中間 3 粒一樣（2），頭尾 1</td><td>C 最大（0.667）</td><td>C 最大（4）</td></tr>
 <tr><td>Bow-tie（兩個三角形 + 中間 d）</td><td><b>c、e 最大</b>（3）；d 得 2</td><td><b>d 最大</b>（0.6）</td><td><b>d 最大</b>（9）</td></tr></table></div>
 <p>Star 所有指標都一致；path 嘅 degree 分唔到中間三粒；bow-tie 中間嗰粒 degree 細，但係唯一嘅橋，所以 betweenness 最大。（networkx 核對）</p>
+<details class="shot"><summary>📷 L8 slide 52：Comparing Centrality Measures（三個小圖）</summary><figure><img src="img/L8/p52.jpg" loading="lazy" alt="L8 slide 52"><ul><li>三行圖（星形、5-node 一條線、兩個三角形 + 中間 node），三欄係 degree、closeness、betweenness，圈越大分越高。</li><li>星形：三種 measure 都係中心最大；一條線：degree 中間 3 個一樣大，closeness 同 betweenness 正中最大。</li><li>兩個三角形：degree 係兩個 hub 最大（中間 node 只得 2），betweenness 係中間 node 最大 → 唔同 measure 揀唔同 node。</li></ul></figure></details>
 </div>
 
 <div class="concept" id="kite">
@@ -409,6 +466,9 @@ $$A\,x = \lambda\,x$$
 <li>Centrality 只係<b>排次序</b>，唔量度 node 之間差幾多。</li>
 <li>識別「最重要 node」嘅特徵，唔一定適用於其他 node。</li></ol>
 <p>研究入面最多人用 degree，其次 betweenness、closeness、eigenvector；但<b>冇一個係最好</b>，要睇問題。</p>
+<details class="shot"><summary>📷 L8 slide 63：Which Centrality is the Best?</summary><figure><img src="img/L8/p63.jpg" loading="lazy" alt="L8 slide 63"><ul><li>答案：No one is the best！冇一個 centrality 係最好。</li><li>Bar chart：63 份研究用咗邊種 centrality：Degree 最多，跟住 Betweenness、Closeness，Eigenvector 同 Other 最少。</li><li>出處：Vignery &amp; Laurier (2020)，PLoS One 研究 student networks。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 64：Limitations of Centrality（Krackhardt kite）</summary><figure><img src="img/L8/p64.jpg" loading="lazy" alt="L8 slide 64"><ul><li>限制：一個 application 最啱嘅 centrality，換去另一個 application 往往唔啱。</li><li>Krackhardt kite graph（10 人：上面 7 人密集嘅「風箏」+ 下面 Sam–Dave–Liz 一條尾）：(b) degree 最大係 Mike（中間）。</li><li>(c) eigenvector 都係 Mike 最大；(d) betweenness 最大係 Sam（風箏同條尾之間嘅橋）→ 三種 measure 揀出唔同 node（右邊色板：紅 = large，藍 = small）。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 65：Limitations of Centrality（三點）</summary><figure><img src="img/L8/p65.jpg" loading="lazy" alt="L8 slide 65"><ul><li>Centrality 唔係設計嚟量 node 嘅一般 influence。</li><li>Ranking 只係排次序，冇量化唔同名次之間重要性差幾多。</li><li>喺某個網絡／application 搵啱最重要 node 嘅特徵，唔一定適用於其餘 node。</li></ul></figure></details>
 </div>
 <div class="concept">
 <h3>5. 認 centrality 圖（必考位）</h3>
@@ -425,9 +485,12 @@ $$A\,x = \lambda\,x$$
 <li>最後按題目要求嘅<b>次序</b>寫答案。2026s2／Revision Qs：Degree = (i)、Closeness = (iii)、Betweenness = (ii)。</li></ol>
 <span class="lab trap">易錯</span>
 <p>題目次序係「Degree, Closeness, Betweenness」，唔係 (i)(ii)(iii) 次序。答 <b>(i), (iii), (ii)</b>。</p>
+<details class="shot"><summary>📷 L8 slide 53：Comparing Centrality Measures（34-node 網絡）</summary><figure><img src="img/L8/p53.jpg" loading="lazy" alt="L8 slide 53"><ul><li>同一個 34-node 社交網絡，用三種 centrality 上色（紅 = 高）同改大細。</li><li>Degree：node 1 同 34 最大；Closeness：紅色 node 多好多（1、3、34、32…），差距細啲。</li><li>Betweenness：node 1 遠大過其他（佢連住好多只同佢有關嘅 node），34 第二。</li></ul></figure></details>
 </div>
 <h2 id="past">四、Past paper 全答</h2>
 <h3>2026s2 Q5 ／ Revision Qs（graph G）</h3>
+<details class="shot"><summary>📷 2026s2 期考 原題 第 7 頁：2026s2 Q5 Graph Analytics 原題</summary><figure><img src="img/PP26s2/p7.jpg" loading="lazy" alt="2026s2 期考 原題 第 7 頁"><ul><li>Graph G（7 node、9 edge：A–C、A–E、C–E、E–F、C–F、B–C、C–D、D–G、F–G），共 10 分。</li><li>(a) density（2 分）、(b) 填 cc(C)、cc(D)、cc(E)、cc(F)（2 分）、(c) 解釋 low-degree node 幾時都重要 + 畫圖（3 分）。</li><li>(d) 三幅網絡圖 (i)(ii)(iii) 認邊幅係 degree、closeness、betweenness（3 分）；同 L8 p.53 嘅圖一樣。</li></ul></figure></details>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 8 頁：Exam Revision Questions Graph Analytics 原題</summary><figure><img src="img/RQ/p8.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 8 頁"><ul><li>同 2026s2 Q5 同一個 graph G。</li><li>問 (a) diameter、(b) 平均 degree k、(c) density、(d) 每個 node 嘅 CC 同平均 CC。</li><li>留意 (d) 寫明「degree 1 嘅 node CC 當 1」（即係 B = 1）；(e) 認三幅 centrality 圖。</li></ul></figure></details>
 <p>Edges：A–C、A–E、C–E、E–F、C–F、B–C、C–D、D–G、F–G。N = 7、E = 9。</p>
 <details class="ans"><summary>睇完整答案（diameter、⟨k⟩、density、CC、認圖）</summary><div>
 <div class="tw"><table><tr><th>Node</th><th>鄰居</th><th>k</th><th>鄰居之間嘅 edge</th><th>CC</th></tr>
@@ -453,6 +516,7 @@ $$A\,x = \lambda\,x$$
 </div></details>
 
 <h3>2025s1 Q2c（6 分）</h3>
+<details class="shot"><summary>📷 2025s1 期考 原題 第 5 頁：2025s1 Q2c centrality 原題</summary><figure><img src="img/PP25s1/p5.jpg" loading="lazy" alt="2025s1 期考 原題 第 5 頁"><ul><li>Q2c（6 分）：undirected graph，edge 1–2、1–3、2–3、3–4、2–5、5–6、5–7；打和要全部寫。</li><li>問 (i) 最高 degree centrality、(ii) 最高 betweenness、(iii) 最高 closeness（答案：2/3/5；2 同 5；2）。</li><li>同一頁下半係 Q3 PageRank（5 個網頁、β = 0.8），喺 P4 講，呢度唔使理。</li></ul></figure></details>
 <p>Edges：1–2、1–3、2–3、3–4、2–5、5–6、5–7。打和要全部寫。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <div class="tw"><table><tr><th>Node</th><th>Degree</th><th>Σd</th><th>Closeness 1/Σd</th><th>Betweenness</th></tr>
@@ -477,6 +541,7 @@ $$A\,x = \lambda\,x$$
 
 <div class="practice" id="a2q3"><span class="src">Assignment 2 Q3（10 分）</span>
 <h4>6 個人：1 連 2、3、4；2 連 1、3、5；3 連 1、2；4 連 1、5、6；5 連 2、4；6 連 4。(a) 每對 node 最短距離 + 平均最短路徑長度（寫 path sum）(b) 每個 node degree、平均 degree、幾多個 node degree 嚴格大過平均。</h4>
+<details class="shot"><summary>📷 Assignment 2 原題 第 3 頁：Assignment 2 Q3 原題（Graph Analytics I）</summary><figure><img src="img/ASM2/p3.jpg" loading="lazy" alt="Assignment 2 原題 第 3 頁"><ul><li>6 人社交網絡：1 連 2、3、4；2 連 1、3、5；3 連 1、2；4 連 1、5、6；5 連 2、4；6 連 4。</li><li>(a) 計所有 unique pair 嘅最短 distance，求 average shortest path length（要列 path sum）。</li><li>(b) 每個 node 嘅 degree、平均 degree，同埋有幾多個 node 嘅 degree 嚴格大過平均。</li></ul></figure></details>
 <figure class="fig"><svg viewBox="0 0 320 290" role="img" aria-label="Assignment 2 Q3 graph" style="max-width:300px"><g class="ln"><line x1="70" y1="40" x2="230" y2="40"/><line x1="70" y1="40" x2="150" y2="115"/><line x1="70" y1="40" x2="70" y2="185"/><line x1="230" y1="40" x2="150" y2="115"/><line x1="230" y1="40" x2="290" y2="165"/><line x1="70" y1="185" x2="290" y2="165"/><line x1="70" y1="185" x2="70" y2="265"/></g><circle class="bx" cx="70" cy="40" r="17"/><text x="70" y="45" text-anchor="middle" font-weight="700">1</text><circle class="bx" cx="230" cy="40" r="17"/><text x="230" y="45" text-anchor="middle" font-weight="700">2</text><circle class="bx" cx="150" cy="115" r="17"/><text x="150" y="120" text-anchor="middle" font-weight="700">3</text><circle class="bx" cx="70" cy="185" r="17"/><text x="70" y="190" text-anchor="middle" font-weight="700">4</text><circle class="bx" cx="290" cy="165" r="17"/><text x="290" y="170" text-anchor="middle" font-weight="700">5</text><circle class="bx" cx="70" cy="265" r="17"/><text x="70" y="270" text-anchor="middle" font-weight="700">6</text></svg><figcaption>由題目文字畫出嚟：7 條 edge（1–2、1–3、1–4、2–3、2–5、4–5、4–6）</figcaption></figure>
 <details class="ans"><summary>睇答案</summary><div>
 <span class="lab">Step 1：數 edge</span>
@@ -508,6 +573,7 @@ $$\langle k \rangle = \frac{14}{6} = \frac{2E}{N} = 2.33$$
 
 <div class="practice" id="a2q4"><span class="src">Assignment 2 Q4（10 分）</span>
 <h4>6 個 node（A–F），計每個 node 嘅 local clustering coefficient \(C_i = \dfrac{2L_i}{k_i(k_i-1)}\)，再計平均 CC。</h4>
+<details class="shot"><summary>📷 Assignment 2 原題 第 4 頁：Assignment 2 Q4 原題（Clustering coefficient）</summary><figure><img src="img/ASM2/p4.jpg" loading="lazy" alt="Assignment 2 原題 第 4 頁"><ul><li>6 個 node：上排 A、B、C，下排 D、E、F；edge A–B、B–C、A–D、B–E、C–F、D–E、E–F，加斜線 B–D、C–E。</li><li>要計每個 node 嘅 local CC，再計全網平均 CC。</li><li>題目俾咗公式 \(C_i = \frac{2L_i}{k_i(k_i-1)}\)，\(L_i\) = 鄰居之間嘅 edge 數，\(k_i\) = degree。</li></ul></figure></details>
 <figure class="fig"><svg viewBox="0 0 320 190" role="img" aria-label="Assignment 2 Q4 graph" style="max-width:300px"><g class="ln"><line x1="40" y1="40" x2="160" y2="40"/><line x1="40" y1="40" x2="40" y2="150"/><line x1="160" y1="40" x2="280" y2="40"/><line x1="160" y1="40" x2="40" y2="150"/><line x1="160" y1="40" x2="160" y2="150"/><line x1="280" y1="40" x2="160" y2="150"/><line x1="280" y1="40" x2="280" y2="150"/><line x1="40" y1="150" x2="160" y2="150"/><line x1="160" y1="150" x2="280" y2="150"/></g><circle class="bx" cx="40" cy="40" r="17"/><text x="40" y="45" text-anchor="middle" font-weight="700">A</text><circle class="bx" cx="160" cy="40" r="17"/><text x="160" y="45" text-anchor="middle" font-weight="700">B</text><circle class="bx" cx="280" cy="40" r="17"/><text x="280" y="45" text-anchor="middle" font-weight="700">C</text><circle class="bx" cx="40" cy="150" r="17"/><text x="40" y="155" text-anchor="middle" font-weight="700">D</text><circle class="bx" cx="160" cy="150" r="17"/><text x="160" y="155" text-anchor="middle" font-weight="700">E</text><circle class="bx" cx="280" cy="150" r="17"/><text x="280" y="155" text-anchor="middle" font-weight="700">F</text></svg><figcaption>由 PDF 圖讀出 9 條 edge：A–B、A–D、B–C、B–D、B–E、C–E、C–F、D–E、E–F</figcaption></figure>
 <details class="ans"><summary>睇答案</summary><div>
 <span class="lab">點計（每個 node 三步）</span>
@@ -526,6 +592,8 @@ $$\bar{C} = \frac{13/3}{6} = \frac{13}{18} = 0.722$$
 
 <div class="practice" id="a2q5"><span class="src">Assignment 2 Q5（30 分）</span>
 <h4>7 個 node：A、B、C、D 四個互相連晒（K4），B、D 連 E，E–F–G 一條線。(a) E、G 嘅 normalized closeness (b) F、A 嘅 harmonic centrality (c) B、E 嘅 betweenness（寫出經過佢嘅最短路徑比例）。</h4>
+<details class="shot"><summary>📷 Assignment 2 原題 第 5 頁：Assignment 2 Q5 原題（Graph Analytics II）</summary><figure><img src="img/ASM2/p5.jpg" loading="lazy" alt="Assignment 2 原題 第 5 頁"><ul><li>Graph：A、B、C、D 四個 node 兩兩相連（K4，有交叉線），B、D 再連去 E，然後 E–F–G 一條尾。</li><li>(a) 計 bridge node E 同尾端 node G 嘅 normalized closeness centrality（10 分）。</li><li>重點：normalized 即係 \(\frac{n-1}{\sum d}\)，n = 7。</li></ul></figure></details>
+<details class="shot"><summary>📷 Assignment 2 原題 第 6 頁：Assignment 2 Q5 (b)(c) 原題</summary><figure><img src="img/ASM2/p6.jpg" loading="lazy" alt="Assignment 2 原題 第 6 頁"><ul><li>(b) 計 node F 同 node A 嘅 harmonic centrality（10 分）。</li><li>(c) 計 node B 同 node E 嘅 exact betweenness，要列出經 bridge link 嘅 pair 嘅最短 path 分數（10 分）。</li><li>提示：B 同 D 對稱，經 bridge 嘅 pair 會喺 B、D 之間平分（各 ½）。</li></ul></figure></details>
 <figure class="fig"><svg viewBox="0 0 410 180" role="img" aria-label="Assignment 2 Q5 graph" style="max-width:380px"><g class="ln"><line x1="35" y1="35" x2="135" y2="35"/><line x1="35" y1="35" x2="35" y2="145"/><line x1="35" y1="35" x2="135" y2="145"/><line x1="135" y1="35" x2="35" y2="145"/><line x1="135" y1="35" x2="135" y2="145"/><line x1="35" y1="145" x2="135" y2="145"/><line x1="135" y1="35" x2="225" y2="90"/><line x1="135" y1="145" x2="225" y2="90"/><line x1="225" y1="90" x2="300" y2="90"/><line x1="300" y1="90" x2="375" y2="90"/></g><circle class="bx" cx="35" cy="35" r="17"/><text x="35" y="40" text-anchor="middle" font-weight="700">A</text><circle class="bx" cx="135" cy="35" r="17"/><text x="135" y="40" text-anchor="middle" font-weight="700">B</text><circle class="bx" cx="35" cy="145" r="17"/><text x="35" y="150" text-anchor="middle" font-weight="700">C</text><circle class="bx" cx="135" cy="145" r="17"/><text x="135" y="150" text-anchor="middle" font-weight="700">D</text><circle class="ac" cx="225" cy="90" r="17"/><text x="225" y="95" text-anchor="middle" font-weight="700">E</text><circle class="bx" cx="300" cy="90" r="17"/><text x="300" y="95" text-anchor="middle" font-weight="700">F</text><circle class="bx" cx="375" cy="90" r="17"/><text x="375" y="95" text-anchor="middle" font-weight="700">G</text></svg><figcaption>紅色 E = structural bridge（左邊個 K4 同右邊條尾嘅唯一通道）</figcaption></figure>
 <details class="ans"><summary>睇答案</summary><div>
 <span class="lab">Step 1：Distance 表（只列要用嘅 node）</span>

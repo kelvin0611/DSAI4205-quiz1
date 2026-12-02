@@ -1,0 +1,12 @@
+Q1|5|Quiz 1 原題 Section B Q1（短答）
+(i) 定義 parallel computing 入面嘅 lazy evaluation，並用 Dask 解釋（5 分）。
+答題方向：operation 先砌 task graph、唔即刻計，要 `compute()` 先執行（例：`dask_data.mean()` 只出 dd.Scalar，`.compute()` 先有數）。
+(ii) Spark fault tolerance：咩係 deterministic transformation？點樣幫 Spark 恢復唔見咗嘅 RDD partition（5 分）→ 同一 input 一定出同一 output，所以可以照 lineage 由原始 data 重新計。
+Q1|6|Quiz 1 原題 Section B Q2(i)：每科平均分 MapReduce
+Data 格式 `CourseID, Score`，例子：CS101 80、CS102 70、CS101 90、CS102 60。
+寫 mapper（一次處理一行，emit key-value，2 分）同 reducer（收到一科所有分數，計平均再 emit，5 分）。
+作答框：`mapper(record):`（假設每行係一個 string）同 `reducer(course_id, scores):`；答案：mapper emit (CS101, 80)…，reducer 出 (CS101, 85)、(CS102, 65)。
+Q1|7|Quiz 1 原題 Section B Q2(i) 輸出 + Q2(ii) RDD 填空
+(i) 仲要寫 mapper output 同 reducer 最終輸出（各 1 分）。
+(ii) RDD 填空：Blank A `map`（拆成 (course, float(score))）、Blank B `mapValues`、Blank C `(score, 1)`、Blank D `a[0] + b[0]`（總分）、Blank E `a[1] + b[1]`（個數）。
+Blank F：`total_and_count[0] / total_and_count[1]`；最後 `average_scores.sortByKey().collect()`。

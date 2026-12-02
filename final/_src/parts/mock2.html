@@ -16,6 +16,8 @@
 
 <div class="practice"><span class="src">A1 · 基本題（18 分）</span>
 <h4>4 頁、冇 dead end</h4>
+<details class="shot"><summary>📷 L7 slide 23：Power Iteration Algorithm</summary><figure><img src="img/L7/p23.jpg" loading="lazy" alt="L7 slide 23"><ul><li>Pseudocode：r[0] = [1/N, …, 1/N]、r[-1] = [0, …, 0]。</li><li>while error_norm(r[t], r[t-1]) &gt; min_error：r[t+1] = M.r[t]；t += 1；solution = r[t]。</li><li>考試：fill-in 位：初始化、M.r[t]、停止條件。</li></ul></figure></details>
+<details class="shot"><summary>📷 L7 slide 40：The Google Matrix</summary><figure><img src="img/L7/p40.jpg" loading="lazy" alt="L7 slide 40"><ul><li>Google Matrix：\(A = \beta M + (1-\beta)[1/N]_{N\times N}\)，問題變成 \(r = A \cdot r\)，power method still works。</li><li>What is β？In practice，β = 0.8, 0.9。</li><li>考試：記 A 嘅公式；但題目俾咩 β 就用咩 β。</li></ul></figure></details>
 <p>A → B, C；B → C, D；C → A；D → A, C。\(\beta = 0.8\)，\(r^{(0)} = 1/4\)。(a) 寫 stochastic matrix M。(b) 寫每頁 equation。(c) 計 iteration 1、2，排序。</p>
 <figure class="fig"><svg viewBox="0 0 300 220" role="img" aria-label="A1 graph" style="max-width:300px">
 <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
@@ -48,6 +50,8 @@ $$\begin{aligned} r_A &= 0.8\left(r_C + \tfrac{r_D}{2}\right) + 0.05 \\ r_B &= 0
 
 <div class="practice"><span class="src">A2 · Dead end（20 分）</span>
 <h4>5 頁，E 冇 out-link</h4>
+<details class="shot"><summary>📷 L7 slide 36：Dead Ends Problem</summary><figure><img src="img/L7/p36.jpg" loading="lazy" alt="L7 slide 36"><ul><li>圖：y 有 self-loop、y ⇄ a、a → m，m 冇 out-link（m is a dead-end）；M 表 m column 全 0。</li><li>迭代 (y, a, m)：1/3,1/3,1/3 → 2/6,1/6,1/6 → 3/12,2/12,1/12 → 5/24,3/24,2/24 → … → 0, 0, 0。</li><li>考試：dead end 令總分一路減到 0（leak out）；同 spider trap（→ 0,0,1）要分清楚。</li></ul></figure></details>
+<details class="shot"><summary>📷 L7 slide 37：Solution: Teleport again!</summary><figure><img src="img/L7/p37.jpg" loading="lazy" alt="L7 slide 37"><ul><li>Dead end 嘅處理：由 dead end 一定 follow random teleport links（probability 1.0），然後 adjust matrix。</li><li>睇兩個表：左邊 m column = (0,0,0)；右邊改做 (⅓, ⅓, ⅓)（紅色），即 1/N。</li><li>考試：dead end 嗰 column 換成 1/N，M 先會 column stochastic。</li></ul></figure></details>
 <p>A → B, C；B → D；C → B, D, E；D → A；E 冇任何 link。\(\beta = 0.8\)，\(r^{(0)} = 0.2\)。(a) 指出問題頁同點處理。(b) 寫 M。(c) 計 iteration 1、2，排序。</p>
 <figure class="fig"><svg viewBox="0 0 320 230" role="img" aria-label="A2 graph" style="max-width:320px">
 <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
@@ -80,6 +84,8 @@ $$\begin{aligned} r_A &= 0.8\left(r_D + \tfrac{r_E}{5}\right) + 0.04 \\ r_B &= 0
 
 <div class="practice"><span class="src">A3 · Spider trap + RDD（22 分）</span>
 <h4>5 頁，D 同 E 互相 link</h4>
+<details class="shot"><summary>📷 L7 slide 34：Spider Traps Problem</summary><figure><img src="img/L7/p34.jpg" loading="lazy" alt="L7 slide 34"><ul><li>圖：y ⇄ a、a → m，m 只指返自己（m is a spider trap）；M 表 m column = (0, 0, 1)。</li><li>迭代 (y, a, m)：1/3,1/3,1/3 → 2/6,1/6,3/6 → 3/12,2/12,7/12 → 5/24,3/24,16/24 → … → 0, 0, 1。</li><li>考試：spider trap 會食晒所有分數（m → 1）；注意 slide 左上公式有重疊字，係排版問題。</li></ul></figure></details>
+<details class="shot"><summary>📷 L7 slide 35：Solution: Teleports</summary><figure><img src="img/L7/p35.jpg" loading="lazy" alt="L7 slide 35"><ul><li>每一步 random surfer 有兩個選擇：probability β 跟 link 行；probability (1 − β) jump to some random page。</li><li>Common values for β：0.8 to 0.9。</li><li>圖：左邊 m 自己困住自己；右邊加咗綠色虛線（teleport）→ surfer will teleport out of spider trap within a few time steps。</li></ul></figure></details>
 <p>A → B, C；B → D；C → A, D；D → E；E → D。\(\beta = 0.8\)，\(r^{(0)} = 0.2\)。(a) 指出 spider trap，解釋點解係問題。(b) 計 iteration 1、2，排序。(c) 解釋 teleport 點解解決到。(d) 完成 PySpark code。</p>
 <figure class="fig"><svg viewBox="0 0 330 200" role="img" aria-label="A3 graph" style="max-width:330px">
 <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
@@ -128,6 +134,7 @@ print(sorted(ranks.collect()))</code></pre>
 <h2 id="mr">B、MapReduce + PySpark</h2>
 <div class="practice"><span class="src">B1 · Combinatorial pair（16 分，同 mutual friends 同一個套路）</span>
 <h4>每對科目有邊幾個學生一齊讀</h4>
+<details class="shot"><summary>📷 2026s2 期考 原題 第 3 頁：2026s2 期考 Q2 原題：Mutual friends（16 分）</summary><figure><img src="img/PP26s2/p3.jpg" loading="lazy" alt="2026s2 期考 原題 第 3 頁"><ul><li>同 Revision Qs RQ1 一模一樣：社交網絡搵共同朋友，畫 Map-Shuffle-Reduce 圖兼寫 PySpark code。</li><li>Mapper 要將 pair 按字母排（B、A → (A, B)）。</li><li>Input A → B, C, D…E → B, C；Expected (A, B) → (C, D)、(A, C) → (B, D)、(B, C) → (A, D, E)、(A, D) → (B, C)。</li></ul></figure></details>
 <p>每行：<code>(student, [courses])</code>。S1：BigData, NLP, Graph；S2：BigData, Graph；S3：NLP, Graph, Stats；S4：BigData, NLP。輸出每對科目（按字母排序）同埋同時讀兩科嘅學生。(a) 畫 Map-Shuffle-Reduce 圖。(b) 寫 pseudocode。(c) 完成 PySpark。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <p><b>直覺</b>：S1 讀 BigData、NLP、Graph，即係 S1 屬於 (BigData, Graph)、(BigData, NLP)、(Graph, NLP) 三對嘅名單。所以 mapper 將每個學生嘅科目兩兩配對，value 係學生自己。</p>
@@ -174,6 +181,7 @@ print(result.collect())</code></pre>
 
 <div class="practice"><span class="src">B2 · Filter + count（14 分）</span>
 <h4>每個城市有幾多張「Electronics 而且金額 &gt; 1000」嘅訂單</h4>
+<details class="shot"><summary>📷 L3 slide 11：Map Reduce Example（pseudocode）</summary><figure><img src="img/L3/p11.jpg" loading="lazy" alt="L3 slide 11"><ul><li>題目：數一大堆文件入面每個字出現幾多次；key = document id，value = 文件入面啲字。</li><li>`map(key, value)`：for each word w in value → `emitIntermediate(w, 1)`。</li><li>`reduce(key, values)`：sum = 0，for each v in values：sum += v → `emit(key, sum)`；考試寫 pseudocode 就跟呢個格式。</li></ul></figure></details>
 <p>大 table 分散喺好多個 file，每行 <code>(order_id, city, category, amount)</code>。例子：(1, HK, Electronics, 1200)、(2, HK, Books, 1500)、(3, Tokyo, Electronics, 900)、(4, HK, Electronics, 3000)、(5, Tokyo, Electronics, 1800)、(6, Seoul, Electronics, 1001)、(7, Seoul, Toys, 2000)。(a) Map、Reduce pseudocode。(b) PySpark 完整 code（file 叫 orders.csv，用逗號分隔）。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <p><b>直覺</b>：兩個條件都喺 Map 度檢查，唔符合就唔 emit；符合就 emit (city, 1)，Reduce 加總。</p>
@@ -205,6 +213,7 @@ for city, n in sorted(counts.collect()):
 
 <div class="practice"><span class="src">B3 · Inverted index 變化（16 分）</span>
 <h4>記埋每份文件出現幾多次</h4>
+<details class="shot"><summary>📷 L3 slide 65：In class exercise：Inverted index（題目）</summary><figure><img src="img/L3/p65.jpg" loading="lazy" alt="L3 slide 65"><ul><li>搜尋引擎要建 inverted index：每個字 → 出現過嘅 document ID list。</li><li>Sample input：D1「the cat sat on the mat」、D2「a quick brown fox jumps」、D3「the quick brown fox」、D4「sat on the brown mat」。</li><li>Expected output：brown: [D2, D3, D4]、the: [D1, D3, D4]、mat: [D1, D4]、quick: [D2, D3]… 每個字列出佢喺邊幾份文件。</li></ul></figure></details>
 <p>D1：big data big model；D2：data model；D3：big graph data data。輸出 <code>word: [(doc, count), ...]</code>，按字母排。(a) Pseudocode。(b) RDD code（documents.txt 每行 <code>D1 || big data big model</code>）。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <p><b>直覺</b>：同普通 inverted index 一樣按字 group，但 value 要帶埋次數。Mapper 可以先喺自己份文件數好（Counter），再 emit (word, (doc, count))。</p>
@@ -239,6 +248,8 @@ for w, ps in index.collect():
 
 <div class="practice"><span class="src">C1 · 基本量度（10 分）</span>
 <h4>Diameter、⟨k⟩、density、CC</h4>
+<details class="shot"><summary>📷 L8 slide 13：Network Diameter 同 Average path length</summary><figure><img src="img/L8/p13.jpg" loading="lazy" alt="L8 slide 13"><ul><li>Diameter = 所有 node pair 嘅「最短 path distance」入面最大嗰個。</li><li>Average path length \(l_G = \frac{W(G)}{n(n-1)}\)，\(W(G) = \sum_{i,j\ne i} w_{i,j}\)（\(w_{i,j}\) 即 i 去 j 嘅 distance，有序 pair 全部加埋）。</li><li>只適用於 connected graph 或 strongly connected directed graph；右下圖 0→1→2→3→0 任何 node 都去到任何 node = strongly connected。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 16：Clustering Coefficient</summary><figure><img src="img/L8/p16.jpg" loading="lazy" alt="L8 slide 16"><ul><li>問題：node i 嘅鄰居之間有幾多 % 係互相連住？公式 \(C_i = \frac{2e_i}{k_i(k_i-1)} \in [0,1]\)，\(e_i\) = 鄰居之間嘅 edge 數。</li><li>三個圖：i（紅）都有 4 個鄰居（最多 6 條鄰居 edge）；全部 6 條都有 → \(C_i = 1\)；有 3 條 → 0.5；一條都冇 → 0。</li><li>Average CC：\(C = \frac{1}{N}\sum_i C_i\)；易錯：degree &lt; 2 嘅 node，\(C_i\) 一般當 0。</li></ul></figure></details>
 <p>計 diameter、平均 degree、density、每個 node 嘅 clustering coefficient（degree 1 當 1）同平均 CC。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <p>N = 8，E = 9。</p>
@@ -259,6 +270,8 @@ for w, ps in index.collect():
 
 <div class="practice"><span class="src">C2 · Centrality（10 分）</span>
 <h4>同一個圖：邊個 node 最重要？</h4>
+<details class="shot"><summary>📷 L8 slide 37：Closeness Centrality（例子圖）</summary><figure><img src="img/L8/p37.jpg" loading="lazy" alt="L8 slide 37"><ul><li>\(C_{clos}(x) = \frac{1}{\sum_y d(y,x)}\)，d(y, x) = y 同 x 之間最短 path 長度。</li><li>越 central 嘅 node，距離總和越細 → closeness 越大（slide 寫「Who are the bridges?」）。</li><li>圖：同一個 34-node 網絡，紅色（1、3、34、32…）closeness 高，外圍藍色 node 低。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 45：Betweenness Centrality：定義</summary><figure><img src="img/L8/p45.jpg" loading="lazy" alt="L8 slide 45"><ul><li>直覺：有幾多對人要「經過你」先可以用最少 hops 到對方？</li><li>\(C_{bet}(v) = \sum_{s,t\in V} \frac{g_{s,t}(v)}{g_{s,t}}\)，\(g_{s,t}\) = s 去 t 嘅最短 path 數，\(g_{s,t}(v)\) = 其中經過 v 嘅數目。</li><li>圖：5 個 node 一條線，X 喺正中（betweenness 4），Y 喺第四個（3）→ X 夾喺更多 pair 中間。</li></ul></figure></details>
 <p>(a) 邊個 degree 最高？(b) 計每個 node 嘅 closeness（1/Σd），邊個最高？(c) 邊個 betweenness 最高？(d) 揀一個 degree 低但重要嘅 node 解釋。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <div class="tw"><table><tr><th>Node</th><th class="c">Degree</th><th class="c">Σd</th><th class="c">Closeness</th><th class="c">Betweenness</th></tr>
@@ -279,6 +292,8 @@ for w, ps in index.collect():
 
 <div class="practice"><span class="src">C3 · 有向圖（8 分）</span>
 <h4>A → B、B → C、C → A、C → D、D → E</h4>
+<details class="shot"><summary>📷 L8 slide 6：Directed graph：in-degree、out-degree</summary><figure><img src="img/L8/p6.jpg" loading="lazy" alt="L8 slide 6"><ul><li>Directed = asymmetric（Twitter follow、網頁 link）；要分 in-degree \(k_{in}\) 同 out-degree \(k_{out}\)。</li><li>\(\sum k_{in} = \sum k_{out}\)，\(M = kN\)（k = 平均 in／out degree，唔使除 2）。</li><li>最多 edge = \({}_NP_2 = N(N-1)\)；density 仍然係 \(\frac{k}{N-1} \approx \frac{k}{N}\)。</li></ul></figure></details>
+<details class="shot"><summary>📷 L8 slide 12：Distance in a Graph（directed）</summary><figure><img src="img/L8/p12.jpg" loading="lazy" alt="L8 slide 12"><ul><li>圖嘅箭咀：A→B、B→C、C→A、C→D；path 一定要跟箭咀。</li><li>\(d_{B,C} = 1\)（B→C），但 \(d_{C,B} = 2\)（C→A→B）→ directed distance 唔對稱。</li><li>易錯：directed 題要逐對分開計 \(d_{i,j}\) 同 \(d_{j,i}\)。</li></ul></figure></details>
 <p>(a) Density。(b) d(A, E) 同 d(E, A)。(c) 係咪 strongly connected？(d) 點解呢個圖用 closeness 唔好，要用 harmonic？</p>
 <figure class="fig"><svg viewBox="0 0 330 140" role="img" aria-label="C3 directed" style="max-width:330px">
 <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>

@@ -26,6 +26,9 @@
 <li>老師會<b>重用題目</b>：Revision Qs 同 2026s2 真卷差唔多一樣，係最強預測。</li>
 <li>Section B 最可能四條：<b>MapReduce 一階段 join + RDD</b>、<b>Spark DataFrame（約 20%）</b>、<b>PageRank（Assignment 2 變化）</b>、<b>Graph centrality 填表</b>（或者 Levenshtein + skip-gram／CBOW）。</li></ul></div>
 <h3>考試格式</h3>
+<details class="shot"><summary>📷 ER slide 2：Exam Review：Scope of the Examination</summary><figure><img src="img/ER/p2.jpg" loading="lazy" alt="ER slide 2"><ul><li>考試範圍：Lecture 1 到 Lecture 8。</li><li>表列出 L01 Big Data、L02 Parallelism、L03 Spark、L04 Hive／Shark／SparkSQL、L05+L06 NLP／LLM、L07 PageRank、L08 Graph Analytics。</li><li>「Included in Multiple Choice」同「Included in Long Questions」兩欄喺 PDF 係空白，老師冇填（要靠錄音同 Revision Qs 推斷）。</li></ul></figure></details>
+<details class="shot"><summary>📷 2025s1 期考 原題 第 1 頁：2025s1 期考封面（Semester One 2025/26）</summary><figure><img src="img/PP25s1/p1.jpg" loading="lazy" alt="2025s1 期考 原題 第 1 頁"><ul><li>DSAI4205 Big Data Analytics，2025 年 12 月 8 日 12:30–14:30，2 小時，Dr Ken FONG。</li><li>Closed-book；24 題、100 分，Section A 同 Section B 全部喺題目紙上作答。</li><li>「Some pages may be intentionally omitted」：老師派嘅版本刪咗部分頁。</li></ul></figure></details>
+<details class="shot"><summary>📷 2026s2 期考 原題 第 1 頁：2026s2 期考封面（Semester Two 2025/26）</summary><figure><img src="img/PP26s2/p1.jpg" loading="lazy" alt="2026s2 期考 原題 第 1 頁"><ul><li>DSAI4205 Big Data Analytics，2026 年 5 月 9 日 12:30–14:30，2 小時，Dr Ken FONG。</li><li>Closed-book；共 100 分：Section A 20 題 + Section B 4 題，全部要答。</li><li>今次（2026-12-05）老師講係 Section A 10 題 MCQ + Section B 4 條長題，格式同呢份接近。</li></ul></figure></details>
 <div class="tw"><table>
 <tr><th>項目</th><th>內容</th><th>根據</th></tr>
 <tr><td>時間</td><td>2 小時</td><td>2025/26 Sem 1、Sem 2 真卷</td></tr>
@@ -102,6 +105,11 @@
 <p>呢份係老師派嘅溫習題，同 2026s2 真卷幾乎一樣，最大機會再出。每題答案都係「考試寫法」，詳細教學喺對應嘅 P 頁。</p>
 
 <h3>RQ1 · MapReduce and Spark：Mutual friends</h3>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 1 頁：Revision Qs RQ1 原題：Mutual friends（題目＋例子）</summary><figure><img src="img/RQ/p1.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 1 頁"><ul><li>社交網絡搵「Common Friends」：每條 record 係一個 user 同佢嘅朋友 list；要畫 Map-Shuffle-Reduce 圖兼寫 PySpark code。</li><li>Mapper 要將 user pair 按字母排（B、A 一律 emit 做 (A, B)）。</li><li>Input：A → B, C, D；B → A, C, D, E；C → A, B, D, E；D → A, B, C；E → B, C；Expected：(A, B) → (C, D)、(A, C) → (B, D)、(B, C) → (A, D, E)、(A, D) → (B, C)…</li></ul></figure></details>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 2 頁：Revision Qs RQ1 (a)(b)</summary><figure><img src="img/RQ/p2.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 2 頁"><ul><li>(a) 畫完整 Map-Shuffle-Reduce 圖示範「Combinatorial Pair」方法。</li><li>要清楚顯示：Map（每個 user 嘅朋友 list 點變 friend-pair key）、Shuffle（唔同 mapper 嘅 pair 點樣 group 埋）、Reduce（最少三對嘅結果，例如 A-B、A-C）。</li><li>(b) 寫 pseudocode：`function map(user, friend_list):` 同 `function reducer(pair, user_list):`。</li></ul></figure></details>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 3 頁：Revision Qs RQ1 (c)：PySpark 填空</summary><figure><img src="img/RQ/p3.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 3 頁"><ul><li>`map_to_pairs(user_data)`：`user, friends = user_data`；TODO 1 用雙重 loop 搵每對朋友，要 sort（(B, C) 同 (C, B) 係同一個 key）。</li><li>TODO 2：`pairs.append((pair, user))`，即 ((friend1, friend2), user)。</li><li>TODO 3 `rdd.flatMap(map_to_pairs)`（將多個 pair 攤平做一個 RDD）、TODO 4 `groupByKey()`、TODO 5 `mapValues(list)`。</li></ul></figure></details>
+<details class="shot"><summary>📷 2026s2 期考 原題 第 3 頁：2026s2 期考 Q2 原題：Mutual friends（16 分）</summary><figure><img src="img/PP26s2/p3.jpg" loading="lazy" alt="2026s2 期考 原題 第 3 頁"><ul><li>同 Revision Qs RQ1 一模一樣：社交網絡搵共同朋友，畫 Map-Shuffle-Reduce 圖兼寫 PySpark code。</li><li>Mapper 要將 pair 按字母排（B、A → (A, B)）。</li><li>Input A → B, C, D…E → B, C；Expected (A, B) → (C, D)、(A, C) → (B, D)、(B, C) → (A, D, E)、(A, D) → (B, C)。</li></ul></figure></details>
+<details class="shot"><summary>📷 2026s2 期考 原題 第 4 頁：2026s2 期考 Q2 (a)(b)</summary><figure><img src="img/PP26s2/p4.jpg" loading="lazy" alt="2026s2 期考 原題 第 4 頁"><ul><li>(a) 畫完整「Combinatorial Pair」Map-Shuffle-Reduce 圖（8 分）：Map、Shuffle、Reduce 三階段，最少三對結果。</li><li>(b) PySpark code（8 分）：`map_to_pairs` 嘅 TODO 1（雙重 loop + sort）、TODO 2（`pairs.append((pair, user))`）。</li><li>TODO 3 `flatMap`、TODO 4 `groupByKey`、TODO 5 `mapValues(list)` —— 同 RQ1 (c) 一樣。</li></ul></figure></details>
 <p>Input：A → B,C,D；B → A,C,D,E；C → A,B,D,E；D → A,B,C；E → B,C。Mapper 要將 pair 按字母排序。</p>
 <details class="ans"><summary>(a) Map-Shuffle-Reduce 圖</summary><div>
 <p><b>核心諗法（Combinatorial pair）</b>：如果 A 嘅朋友有 B、C、D，咁 A 就係 (B,C)、(B,D)、(C,D) 每一對嘅共同朋友。所以 mapper 將每個 user 嘅朋友 list 兩兩配對，value 係 user 自己。</p>
@@ -156,6 +164,8 @@ final_output = grouped_rdd.mapValues(list)        # TODO 5</code></pre>
 </div></details>
 
 <h3>RQ2 · Spark DataFrame and Text Similarity</h3>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 4 頁：Revision Qs RQ2 (a)：DataFrame total_spent</summary><figure><img src="img/RQ/p4.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 4 頁"><ul><li>Customer DataFrame：order_id 01–05、customer_id C1、C2、C1、C3、C2、order_amount 100.5、200.0、50.0、300.0、150.0。</li><li>喺 `compute_total_spending(df)` 入面寫 code，回傳 customer_id 同 total_spent，按 total_spent 由大到細。</li><li>Expected：C2 350.0、C3 300.0、C1 150.5（即 groupBy + agg(sum).alias + orderBy desc）。</li></ul></figure></details>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 5 頁：Revision Qs RQ2 (b)(c)：Levenshtein</summary><figure><img src="img/RQ/p5.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 5 頁"><ul><li>(b) 計「shoe」同「sock」嘅 Levenshtein distance，填 6 × 6 skeleton table（index 0–5，index 1 嗰行／列係空字串 ''）。</li><li>即係期考格式：第 0 行／列放字母標籤，第 1 行／列先係 base case。</li><li>(c) 計整句「The shoes are missing」同「The socks are missing」嘅 Levenshtein distance。</li></ul></figure></details>
 <p class="q">(a) 計每個 customer 嘅總消費，輸出 <code>total_spent</code>，按大至細排。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <pre><code>from pyspark.sql.functions import sum, col
@@ -194,6 +204,7 @@ def compute_total_spending(df):
 </div></details>
 
 <h3>RQ3 · Text Embedding</h3>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 6 頁：Revision Qs RQ3：Text Embedding</summary><figure><img src="img/RQ/p6.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 6 頁"><ul><li>(a) 定義 word embedding、解釋喺 NLP 嘅主要用途，用具體例子說明 embedding 點樣表示字之間嘅關係。</li><li>(b) Document1「The company's profits increased significantly…Our managers book a table to celebrate.」；Document2「…profits decreased significantly…The boss want to close the book on the most unearning project…」。</li><li>Sally 想用 Word2vec 學呢兩份文件嘅 word vector：解釋兩個可能問題（例如 book 一字多義、increased／decreased 反義詞 context 一樣、data 太少）。</li></ul></figure></details>
 <p class="q">(a) Define word embedding，用例子說明。(b) 兩份文件用 Word2Vec 學 vector，講兩個可能問題。</p>
 <details class="ans"><summary>睇答案</summary><div>
 <p><b>(a)</b> Word embedding 係將每個字變成一個<b>低維、dense 嘅實數向量</b>（例如 300 維），令意思相近或者用法相近嘅字，喺向量空間入面距離近。目的係俾 model 用數字理解字義，取代 one-hot 呢種又長又 sparse、又睇唔到相似度嘅表示法。</p>
@@ -206,6 +217,7 @@ def compute_total_spending(df):
 </div></details>
 
 <h3>RQ4 · PageRank</h3>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 7 頁：Exam Revision Questions p.7：Page Rank</summary><figure><img src="img/RQ/p7.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 7 頁"><ul><li>(a) 列出 basic PageRank 嘅兩個問題，每個最多一句，加例子，再講課堂教嘅 solution。</li><li>(b) 4 頁網頁 A、B、C、D 嘅有向圖，random teleports、初始 1/N、β = 0.8：i. 填 4×4 stochastic adjacent matrix；ii. 計 iteration 1、2 再排序，要 show all steps。</li><li>右半頁係 Graph Analytics 題（diameter、average degree、density、clustering、認 centrality 圖），屬 P5。</li></ul></figure></details>
 <p>Graph：A → B, C, D；B → A, D；C → A；D → B, C。β = 0.8，N = 4，r⁽⁰⁾ = 1/4。</p>
 <svg viewBox="0 0 300 220" role="img" aria-label="PageRank 4 node graph" style="max-width:300px">
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -255,6 +267,7 @@ $$\begin{aligned} r_A &= 0.8\left(\tfrac{r_B}{2} + r_C\right) + 0.05 \\ r_B &= 0
 </div></details>
 
 <h3>RQ5 · Graph Analytics</h3>
+<details class="shot"><summary>📷 Exam Revision Questions 原題 第 8 頁：Exam Revision Questions Graph Analytics 原題</summary><figure><img src="img/RQ/p8.jpg" loading="lazy" alt="Exam Revision Questions 原題 第 8 頁"><ul><li>同 2026s2 Q5 同一個 graph G。</li><li>問 (a) diameter、(b) 平均 degree k、(c) density、(d) 每個 node 嘅 CC 同平均 CC。</li><li>留意 (d) 寫明「degree 1 嘅 node CC 當 1」（即係 B = 1）；(e) 認三幅 centrality 圖。</li></ul></figure></details>
 <svg viewBox="0 0 300 230" role="img" aria-label="Graph G" style="max-width:300px">
 <g class="ln"><line x1="40" y1="30" x2="150" y2="25"/><line x1="40" y1="30" x2="100" y2="95"/><line x1="150" y1="25" x2="100" y2="95"/><line x1="150" y1="25" x2="210" y2="95"/><line x1="100" y1="95" x2="210" y2="95"/><line x1="40" y1="135" x2="100" y2="95"/><line x1="100" y1="95" x2="100" y2="195"/><line x1="100" y1="195" x2="210" y2="195"/><line x1="210" y1="95" x2="210" y2="195"/></g>
 <g><circle class="hl" cx="40" cy="30" r="16"/><text x="40" y="35" text-anchor="middle">A</text><circle class="hl" cx="150" cy="25" r="16"/><text x="150" y="30" text-anchor="middle">E</text><circle class="hl" cx="100" cy="95" r="16"/><text x="100" y="100" text-anchor="middle">C</text><circle class="hl" cx="210" cy="95" r="16"/><text x="210" y="100" text-anchor="middle">F</text><circle class="hl" cx="40" cy="135" r="16"/><text x="40" y="140" text-anchor="middle">B</text><circle class="hl" cx="100" cy="195" r="16"/><text x="100" y="200" text-anchor="middle">D</text><circle class="hl" cx="210" cy="195" r="16"/><text x="210" y="200" text-anchor="middle">G</text></g>
@@ -425,7 +438,15 @@ Iteration 2: A = 0.8(0.55)+0.05 = 0.49
 <tr><td>L8 p.3</td><td>有向圖下面寫「Undirected links」</td><td>係 <b>directed</b> links 例子（<a href="P5-L8.html#notes">P5</a>）</td></tr>
 <tr><td>L8 p.58、60 eigenvector</td><td>λ 寫成 normalization constant；第一步 0.68</td><td>收斂後 norm 先等於 λ；4/√34 = 0.686（<a href="P5-L8.html#eig">P5</a>）</td></tr>
 <tr><td>Exam Review p.130 harmonic</td><td>1 + 1/2(2) + 1/3 + 1/4 = 2.5</td><td>= <b>2.58</b>；右上角 2.5 應係 2.33（<a href="P5-L8.html#harm">P5</a>）</td></tr>
-<tr><td>L4 p.6–13 UrlInfo 表</td><td>twitter.com 個 category 印咗 facebook.com；espn PR 0.9／0.6</td><td>Social Network；唔影響 top-2 答案（<a href="P2-L3-L4.html#top2">P2</a>）</td></tr></table></div></div>
+<tr><td>L4 p.6–13 UrlInfo 表</td><td>twitter.com 個 category 印咗 facebook.com；espn PR 0.9／0.6</td><td>Social Network；唔影響 top-2 答案（<a href="P2-L3-L4.html#top2">P2</a>）</td></tr><tr><td>L2 p.47 Dask DataFrame code</td><td><code>pares_dates</code></td><td>參數名係 <b>parse_dates</b>（<a href="P1-L1-L2.html">P1</a>）</td></tr>
+<tr><td>L3 p.48 randomSplit</td><td>註解寫「1 to 10」</td><td>例子資料實際係 <b>0–9</b>（<a href="P2-L3-L4.html">P2</a>）</td></tr>
+<tr><td>L3 p.53 subtract</td><td>文字寫 {1,2,3} subtract {3,4,5} = {1,2}</td><td>RDD 輸出會<b>保留重複</b>：例如 [1,1,2,3] subtract [3,4,5] → <b>[1,1,2]</b>（<a href="P2-L3-L4.html">P2</a>）</td></tr>
+<tr><td>L4 p.28、p.45 例子資料</td><td>Kennth、king_Fish</td><td>只係資料串錯字（Kenneth、king fish），唔影響計法（<a href="P2-L3-L4.html">P2</a>）</td></tr>
+<tr><td>L6 p.30 cosine（Jay vs Allie）</td><td>分子寫 0.1024</td><td>dot product 實際係 <b>0.1856</b>（0.2436 − 0.01 − 0.0256 + 0 − 0.0224）；最後答案 0.3458 啱（<a href="P3-L5-L6.html">P3</a>）</td></tr>
+<tr><td>L6 p.41 capybara 距離</td><td>圖上 104.1 同旁邊個表對唔上</td><td>跟表入面嘅數自己用 Euclidean distance 計（<a href="P3-L5-L6.html">P3</a>）</td></tr>
+<tr><td>L6 p.62 skip-gram loss</td><td>loss = 0.818…</td><td>呢個數係用 <b>log₁₀</b> 計（−log₁₀ 0.152 ≈ 0.818）；用自然 log 會係另一個數，考試跟題目（<a href="P3-L5-L6.html">P3</a>）</td></tr>
+<tr><td>Quiz 2 Q10 BPE</td><td>只寫一個 merge</td><td>(m,o) 同 (o,p) <b>打和，都係 9 次</b>，揀邊個都得，寫明揀咗邊個（<a href="P3-L5-L6.html">P3</a>）</td></tr>
+</table></div></div>
 <div class="tw"><table class="stack"><tr><th>公式</th><th>寫法</th><th>易錯位</th></tr>
 <tr><td>PageRank</td><td>\(r_j = \sum_{i\to j} \beta \frac{r_i}{d_i} + \frac{1-\beta}{N}\)</td><td>d_i 係 <b>出發頁</b> 嘅 out-degree；teleport 係 (1−β)/N</td></tr>
 <tr><td>Google matrix</td><td>\(A = \beta M + (1-\beta)\left[\frac1N\right]_{N\times N}\)</td><td>M 嘅 column = from，row = to，每個 column 加埋 = 1</td></tr>

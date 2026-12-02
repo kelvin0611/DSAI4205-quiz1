@@ -1,0 +1,60 @@
+L7|23|Power Iteration Algorithm
+Pseudocode：r[0] = [1/N, …, 1/N]、r[-1] = [0, …, 0]。
+while error_norm(r[t], r[t-1]) > min_error：r[t+1] = M.r[t]；t += 1；solution = r[t]。
+考試：fill-in 位：初始化、M.r[t]、停止條件。
+L7|40|The Google Matrix
+Google Matrix：\(A = \beta M + (1-\beta)[1/N]_{N\times N}\)，問題變成 \(r = A \cdot r\)，power method still works。
+What is β？In practice，β = 0.8, 0.9。
+考試：記 A 嘅公式；但題目俾咩 β 就用咩 β。
+L7|36|Dead Ends Problem
+圖：y 有 self-loop、y ⇄ a、a → m，m 冇 out-link（m is a dead-end）；M 表 m column 全 0。
+迭代 (y, a, m)：1/3,1/3,1/3 → 2/6,1/6,1/6 → 3/12,2/12,1/12 → 5/24,3/24,2/24 → … → 0, 0, 0。
+考試：dead end 令總分一路減到 0（leak out）；同 spider trap（→ 0,0,1）要分清楚。
+L7|37|Solution: Teleport again!
+Dead end 嘅處理：由 dead end 一定 follow random teleport links（probability 1.0），然後 adjust matrix。
+睇兩個表：左邊 m column = (0,0,0)；右邊改做 (⅓, ⅓, ⅓)（紅色），即 1/N。
+考試：dead end 嗰 column 換成 1/N，M 先會 column stochastic。
+L7|34|Spider Traps Problem
+圖：y ⇄ a、a → m，m 只指返自己（m is a spider trap）；M 表 m column = (0, 0, 1)。
+迭代 (y, a, m)：1/3,1/3,1/3 → 2/6,1/6,3/6 → 3/12,2/12,7/12 → 5/24,3/24,16/24 → … → 0, 0, 1。
+考試：spider trap 會食晒所有分數（m → 1）；注意 slide 左上公式有重疊字，係排版問題。
+L7|35|Solution: Teleports
+每一步 random surfer 有兩個選擇：probability β 跟 link 行；probability (1 − β) jump to some random page。
+Common values for β：0.8 to 0.9。
+圖：左邊 m 自己困住自己；右邊加咗綠色虛線（teleport）→ surfer will teleport out of spider trap within a few time steps。
+PP26s2|3|2026s2 期考 Q2 原題：Mutual friends（16 分）
+同 Revision Qs RQ1 一模一樣：社交網絡搵共同朋友，畫 Map-Shuffle-Reduce 圖兼寫 PySpark code。
+Mapper 要將 pair 按字母排（B、A → (A, B)）。
+Input A → B, C, D…E → B, C；Expected (A, B) → (C, D)、(A, C) → (B, D)、(B, C) → (A, D, E)、(A, D) → (B, C)。
+L3|11|Map Reduce Example（pseudocode）
+題目：數一大堆文件入面每個字出現幾多次；key = document id，value = 文件入面啲字。
+`map(key, value)`：for each word w in value → `emitIntermediate(w, 1)`。
+`reduce(key, values)`：sum = 0，for each v in values：sum += v → `emit(key, sum)`；考試寫 pseudocode 就跟呢個格式。
+L3|65|In class exercise：Inverted index（題目）
+搜尋引擎要建 inverted index：每個字 → 出現過嘅 document ID list。
+Sample input：D1「the cat sat on the mat」、D2「a quick brown fox jumps」、D3「the quick brown fox」、D4「sat on the brown mat」。
+Expected output：brown: [D2, D3, D4]、the: [D1, D3, D4]、mat: [D1, D4]、quick: [D2, D3]… 每個字列出佢喺邊幾份文件。
+L8|13|Network Diameter 同 Average path length
+Diameter = 所有 node pair 嘅「最短 path distance」入面最大嗰個。
+Average path length \(l_G = \frac{W(G)}{n(n-1)}\)，\(W(G) = \sum_{i,j\ne i} w_{i,j}\)（\(w_{i,j}\) 即 i 去 j 嘅 distance，有序 pair 全部加埋）。
+只適用於 connected graph 或 strongly connected directed graph；右下圖 0→1→2→3→0 任何 node 都去到任何 node = strongly connected。
+L8|16|Clustering Coefficient
+問題：node i 嘅鄰居之間有幾多 % 係互相連住？公式 \(C_i = \frac{2e_i}{k_i(k_i-1)} \in [0,1]\)，\(e_i\) = 鄰居之間嘅 edge 數。
+三個圖：i（紅）都有 4 個鄰居（最多 6 條鄰居 edge）；全部 6 條都有 → \(C_i = 1\)；有 3 條 → 0.5；一條都冇 → 0。
+Average CC：\(C = \frac{1}{N}\sum_i C_i\)；易錯：degree < 2 嘅 node，\(C_i\) 一般當 0。
+L8|37|Closeness Centrality（例子圖）
+\(C_{clos}(x) = \frac{1}{\sum_y d(y,x)}\)，d(y, x) = y 同 x 之間最短 path 長度。
+越 central 嘅 node，距離總和越細 → closeness 越大（slide 寫「Who are the bridges?」）。
+圖：同一個 34-node 網絡，紅色（1、3、34、32…）closeness 高，外圍藍色 node 低。
+L8|45|Betweenness Centrality：定義
+直覺：有幾多對人要「經過你」先可以用最少 hops 到對方？
+\(C_{bet}(v) = \sum_{s,t\in V} \frac{g_{s,t}(v)}{g_{s,t}}\)，\(g_{s,t}\) = s 去 t 嘅最短 path 數，\(g_{s,t}(v)\) = 其中經過 v 嘅數目。
+圖：5 個 node 一條線，X 喺正中（betweenness 4），Y 喺第四個（3）→ X 夾喺更多 pair 中間。
+L8|6|Directed graph：in-degree、out-degree
+Directed = asymmetric（Twitter follow、網頁 link）；要分 in-degree \(k_{in}\) 同 out-degree \(k_{out}\)。
+\(\sum k_{in} = \sum k_{out}\)，\(M = kN\)（k = 平均 in／out degree，唔使除 2）。
+最多 edge = \({}_NP_2 = N(N-1)\)；density 仍然係 \(\frac{k}{N-1} \approx \frac{k}{N}\)。
+L8|12|Distance in a Graph（directed）
+圖嘅箭咀：A→B、B→C、C→A、C→D；path 一定要跟箭咀。
+\(d_{B,C} = 1\)（B→C），但 \(d_{C,B} = 2\)（C→A→B）→ directed distance 唔對稱。
+易錯：directed 題要逐對分開計 \(d_{i,j}\) 同 \(d_{j,i}\)。
