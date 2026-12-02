@@ -1,0 +1,1179 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>P3 · L5–L6 NLP、Text Similarity、Word Embedding</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><style>
+:root{color-scheme:light;--bg:#F2F4F7;--card:#FFFFFF;--ink:#15202B;--mut:#566273;--line:#D2D9E1;--acc:#BF4A14;--acc2:#0B7472;--soft:#D9EFEE;--ok:#17733A;--okbg:#DCF1E3;--bad:#B42318;--badbg:#FADFDB;--code:#E9EDF2;--warn:#8F6200;--warnbg:#F6EBCB}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{flex:none;text-decoration:none;color:var(--mut);font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+nav.top a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:26px;line-height:1.3;margin:12px 0 4px}h2{font-size:21px;margin:40px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:18px 0 6px;color:var(--acc2)}
+.sub{color:var(--mut);margin:0 0 16px}
+p,li{overflow-wrap:anywhere}
+a{color:var(--acc2)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:10px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.c,th.c{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.toc{columns:2;column-gap:20px;font-size:14.5px;padding-left:18px}@media(max-width:560px){.toc{columns:1}}
+.tag{display:inline-block;white-space:nowrap;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-right:4px;vertical-align:middle}
+.t-must{background:var(--badbg);color:var(--bad);border-color:transparent}
+.t-likely{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.t-know{background:var(--okbg);color:var(--ok);border-color:transparent}
+.t-skip{background:#E6E8EC;color:#566273;border-color:#C4CBD4}
+.tip,.warn,.memo{border-radius:0;padding:10px 14px;margin:12px 0;border-left:4px solid}
+.tip{background:var(--soft);border-color:var(--acc2)}.warn{background:var(--warnbg);border-color:var(--warn)}.memo{background:var(--okbg);border-color:var(--ok)}
+.tip b:first-child,.warn b:first-child,.memo b:first-child{display:block;margin-bottom:2px}
+details.ans{border:1px dashed var(--acc);border-radius:10px;margin:10px 0;background:var(--card)}
+details.ans>summary{cursor:pointer;padding:8px 14px;color:var(--acc);font-weight:600;list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸ "}details.ans[open]>summary::before{content:"▾ "}
+details.ans>div{padding:0 14px 12px}
+.q{font-weight:600;margin-top:18px}
+.faq dt{font-weight:600;margin-top:14px}.faq dd{margin:4px 0 0 0;padding-left:12px;border-left:2px solid var(--line)}
+svg{max-width:100%;height:auto;display:block;margin:10px auto}
+.katex svg{margin:0;max-width:none}
+svg text{fill:var(--ink);font-family:inherit}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.4}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+svg .hl{fill:var(--soft);stroke:var(--acc2);stroke-width:1.4}
+svg .ac{fill:var(--badbg);stroke:var(--acc);stroke-width:1.4}
+.done{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:6px 0 0}
+.done input{width:18px;height:18px}
+.mcq{margin:18px 0}
+.mcq .bar{position:sticky;top:46px;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mcq .bar button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}
+.mq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.mq .stem{margin-bottom:8px}.mq .stem p{margin:4px 0}
+.mq .num{font-size:12px;color:var(--mut)}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.opt>span:first-child{font-weight:700;color:var(--mut);flex:none}.opt>span:last-child{overflow-wrap:anywhere}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.exp{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--soft);font-size:14.5px;overflow-wrap:anywhere}
+.exp .v{font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.prog{display:flex;flex-direction:column;gap:6px}.prog .row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;border-bottom:1px solid var(--line);padding:4px 0}
+.mflow{display:flex;gap:10px;align-items:stretch;margin:10px 0}.mfcol{flex:1;min-width:0}.mfh{font-weight:700;font-size:14px;margin-bottom:6px}.fb{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:13px;line-height:1.5;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.fb b{font-family:inherit}.hl2{background:var(--soft);border-color:var(--acc2)}.ac2{background:var(--badbg);border-color:var(--acc)}.mfarr{align-self:center;color:var(--mut);font-size:20px}.mfarr::before{content:"→"}@media(max-width:640px){.mflow{flex-direction:column}.mfarr{text-align:center}.mfarr::before{content:"↓"}}
+
+:root{--surface:var(--card);--muted:var(--mut);--accent:var(--acc);--accent-soft:var(--badbg);--map:var(--acc2);--map-soft:var(--soft);--shuf:var(--warn);--shuf-soft:var(--warnbg);--red:#3D4BAA;--red-soft:#E2E6F8;--ok-soft:var(--okbg);--bad-soft:var(--badbg);--code-bg:var(--code);--code-ink:var(--ink);--code-dim:var(--mut);--f-mono:ui-monospace,Menlo,monospace}
+
+.fmap{fill:var(--map-soft);stroke:var(--map);stroke-width:1.2}.fshuf{fill:var(--shuf-soft);stroke:var(--shuf);stroke-width:1.2}.fred{fill:var(--red-soft);stroke:var(--red);stroke-width:1.2}.facc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}.tacc{fill:var(--accent);font-weight:600}
+svg .arr{stroke:var(--ink);stroke-width:1.6;fill:none}.ah{fill:var(--ink)}.dash{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+svg .small{font-size:11.5px;fill:var(--muted)}svg.dia{width:100%;height:auto}.mono{font-family:var(--f-mono);font-size:12.5px}
+.diawrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.w700{min-width:640px}
+span.hl{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px;font-weight:600}
+.dp table{width:auto}.num{font-variant-numeric:tabular-nums}td.brk code{white-space:normal}
+.practice{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;margin:16px 0}
+.practice .src{font-family:var(--f-mono);font-size:12px;color:var(--mut);display:block}
+.practice h4{margin-top:6px}
+input.blank{font-family:var(--f-mono);font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:5px;padding:1px 4px;margin:0 1px;max-width:100%}
+input.blank.ok{border-color:var(--ok);background:var(--okbg)}input.blank.bad{border-color:var(--bad);background:var(--badbg)}input.blank.shown{border-style:dashed}
+.bn{display:inline-block;min-width:1.35em;text-align:center;font-size:10.5px;font-weight:600;color:var(--card);background:var(--acc);border-radius:999px;margin-right:2px}
+.fillbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.fillmsg{font-size:13.5px;color:var(--mut)}
+
+
+.key{background:#FAE6DA;border-left:4px solid var(--acc);padding:12px 16px;margin:14px 0}
+.key>b:first-child{display:block;color:var(--acc);margin-bottom:4px}
+.key ul{margin:4px 0;padding-left:20px}
+.fx{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:12px 0;overflow-x:auto;text-align:center}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px;margin:18px 0}
+.concept>h3{margin-top:14px}
+.lab{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--acc2);border-radius:6px;padding:1px 8px;margin:14px 0 4px}
+.lab.why{background:#3D4BAA}.lab.pic{background:#8F6200}.lab.eg{background:var(--acc)}.lab.trap{background:var(--bad)}
+figure.fig{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figure.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:8px 10px 8px 42px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--acc2);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:22px}
+.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr:first-child:has(th){display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+table.stack tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:var(--card);padding:4px 0}
+table.stack td{border:0;border-bottom:1px dashed var(--line);padding:6px 12px}table.stack td:last-child{border-bottom:0}
+table.stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--acc2)}}
+
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:50px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px}
+.fact b{color:var(--accent);font-weight:600}
+.tag.map{background:var(--map-soft);color:var(--map)}
+.tag.shuf{background:var(--shuf-soft);color:var(--shuf)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.acc{background:var(--accent-soft);color:var(--accent)}
+pre.code .given{color:var(--code-dim)}
+pre.code.sm{font-size:12.8px}
+.cap{font-size:13px;color:var(--muted);margin-top:-4px}
+svg.dia{display:block;width:100%;height:auto}
+svg.dia.w700{min-width:640px}
+svg.dia text{font-family:var(--f-body);fill:var(--ink);font-size:13px}
+svg.dia .mono{font-family:var(--f-mono);font-size:12.5px}
+svg.dia .small{font-size:11.5px;fill:var(--muted)}
+svg.dia .h{font-family:var(--f-display);font-weight:750;font-size:14.5px}
+svg.dia .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg.dia .box2{fill:var(--sunk);stroke:var(--line);stroke-width:1}
+svg.dia .acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg.dia .fmap{fill:var(--map-soft);stroke:var(--map);stroke-width:1.2}
+svg.dia .fshuf{fill:var(--shuf-soft);stroke:var(--shuf);stroke-width:1.2}
+svg.dia .fred{fill:var(--red-soft);stroke:var(--red);stroke-width:1.2}
+svg.dia .fok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.2}
+svg.dia .facc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+svg.dia .arr{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg.dia .arr.a{stroke:var(--accent)}
+svg.dia .dash{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+svg.dia .ah{fill:var(--ink)}
+svg.dia .ah.a{fill:var(--accent)}
+svg.dia .tacc{fill:var(--accent);font-weight:600}
+svg.dia .tmap{fill:var(--map);font-weight:600}
+svg.dia .tred{fill:var(--red);font-weight:600}
+svg.dia .tshuf{fill:var(--shuf);font-weight:600}
+.mrflow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.25fr) 22px minmax(0,1.1fr) 22px minmax(0,1fr);gap:6px;align-items:stretch}
+.mrcol{border-radius:10px;padding:10px;min-width:0;border:1px solid var(--line);background:var(--surface)}
+.mrcol h5{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mrcol.map{background:var(--map-soft);border-color:transparent}
+.mrcol.map h5{color:var(--map)}
+.mrcol.shuf{background:var(--shuf-soft);border-color:transparent}
+.mrcol.shuf h5{color:var(--shuf)}
+.mrcol.red{background:var(--red-soft);border-color:transparent}
+.mrcol.red h5{color:var(--red)}
+.mrcol .who{font-family:var(--f-body);font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.mrcol .row{font-family:var(--f-mono);font-size:12.3px;line-height:1.5;padding:4px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+.mrcol .row:first-of-type{border-top:0}
+.mrflow .arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px}
+.strike{text-decoration:line-through;color:var(--bad)}
+.mrflow{grid-template-columns:minmax(0,1fr)}
+.mrflow .arrow{transform:rotate(90deg);height:18px}
+.mf{display:grid;gap:10px}
+.mfrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+.mfrow{grid-template-columns:minmax(0,1fr)}
+.mfrow .lab{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-family:var(--f-mono);font-size:12.5px;padding:3px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+.chip.outer{display:inline-flex;gap:4px;padding:4px;background:var(--shuf-soft);border-color:var(--shuf)}
+.chip.w{background:var(--map-soft);border-color:var(--map)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span.st{font-size:13.5px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.flow span.ar{color:var(--muted)}
+.qno{font-family:var(--f-display);font-weight:800;font-size:15px}
+.muted{color:var(--muted)}
+.lbl{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin-bottom:4px}
+:root{--sunk:var(--code);--f-body:inherit}
+</style></head><body data-page="P3-L5-L6.html"><nav class="top"><a href="index.html">總覽</a><a href="P1-L1-L2.html">P1 L1–2</a><a href="P2-L3-L4.html">P2 L3–4</a><a href="P3-L5-L6.html" class=on>P3 L5–6</a><a href="P4-L7.html">P4 PageRank</a><a href="P5-L8.html">P5 Graph</a><a href="mock2.html">模擬卷 2</a></nav><main><h1>P3 · L5–L6 NLP、Text Similarity、Word Embedding</h1>
+<p class="sub">長題常客：Levenshtein、BPE、TF-IDF、Skip-gram／CBOW · 對應 L5、L6、T05、T06、Practice Quiz 2、2025s1 Q2+Q4、2026s2 Q4</p>
+<ul class="toc">
+<li><a href="#exam">一、點考</a></li><li><a href="#nlp">二、L5 NLP 前處理同文字表示</a></li>
+<li><a href="#tfidf">三、TF-IDF + user profile + cosine（log₂ 版）</a></li><li><a href="#tfidfrdd">四、RDD 手計 TF-IDF（T5）</a></li>
+<li><a href="#sim">五、L6 Text similarity（Levenshtein 兩個擺法）</a></li>
+<li><a href="#emb">六、L6 Word embedding（＋ skip-gram／CBOW 用邊個 embedding）</a></li><li><a href="#past">七、Past paper 全答</a></li>
+<li><a href="#drill">八、計數 drill</a></li><li><a href="#mcq">九、MCQ</a></li>
+<li><a href="#short">十、短答題</a></li><li><a href="#faq">十一、常見疑問</a></li></ul>
+
+<h2 id="exam">一、點考</h2>
+<div class="tw"><table><tr><th>題型</th><th>出現過喺</th><th>分數</th></tr>
+<tr><td>Levenshtein：填 DP 表、traceback／subproblem、句子距離</td><td>2026s2 Q4e、Quiz 2 Q2、Revision Qs</td><td>8–10</td></tr>
+<tr><td>BPE：將字串減到指定 token 數；用 merge rules 切新句子（segmenter）<span class="tag t-skip">今次唔考長題</span></td><td>2026s2 Q4d、Practice Quiz 2、L5 p.20</td><td>6</td></tr>
+<tr><td>Skip-gram windows + CBOW 架構圖</td><td>2025s1 Q2a,b、Practice Quiz 2</td><td>9</td></tr>
+<tr><td>TF-IDF + user profile + cosine（<b>log₂ + 1</b>）</td><td>2025s1 Q4</td><td>20</td></tr>
+<tr><td>RDD 手計 TF-IDF（TF／DF 模板 fill-in）</td><td>T5 TODO 0、1.1；T4 汽車例子</td><td>—</td></tr>
+<tr><td>Embedding 定義、NLL、SGNS、Word2Vec 問題</td><td>2026s2 Q4a–c、Revision Qs</td><td>4 每題</td></tr></table></div>
+<div class="warn"><b>兩個 TF-IDF 公式唔同</b>Practice Quiz 2 用 PySpark 版 <code>ln((N+1)/(df+1))</code>；2025s1 期考 formula sheet 用 <code>log₂((N+1)/(df+1)) + 1</code>。考試<b>一定跟當張卷嘅 formula sheet</b>。</div>
+
+<h2 id="nlp">二、L5 NLP 前處理同文字表示</h2>
+<div class="key"><b>一分鐘重點</b><ul>
+<li>NLP 前處理：cleaning → tokenization → stop words → stemming／lemmatization → POS／NER。</li>
+<li>BPE：由單字母開始，每輪合併<b>最常出現嘅相鄰 pair</b>，解決 OOV。切新句子（segmenter）就<b>按學到嘅次序</b>逐條 merge rule apply。</li>
+<li>文字變數字：one-hot → bag of words → n-gram → <b>TF-IDF</b>（常見字權重低、罕見字權重高）。</li></ul></div>
+<div class="concept">
+<h3>BPE：每輪合併最常見嘅相鄰 pair <span class="tag t-skip">今次唔考長題</span></h3>
+<div class="warn"><b>今次唔考 BPE</b>老師喺 Exam Review 講 BPE Quiz 2 考咗，final 唔考。下面兩張卡保留做參考。</div>
+<span class="lab pic">流程圖</span>
+<figure class="fig"><svg viewBox="0 0 320 300" role="img" aria-label="BPE flow" style="max-width:320px">
+<defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<rect class="hl" x="40" y="8" width="240" height="40" rx="8"/><text x="160" y="25">① 每個字拆成單字母 + &lt;_&gt;</text><text x="160" y="41">apple → a p p l e &lt;_&gt;</text>
+<line class="ln" x1="160" y1="48" x2="160" y2="66" marker-end="url(#b1)"/>
+<rect class="bx" x="40" y="69" width="240" height="40" rx="8"/><text x="160" y="86">② 數所有相鄰 pair 出現幾多次</text><text x="160" y="102">（要乘埋個字出現嘅次數）</text>
+<line class="ln" x1="160" y1="109" x2="160" y2="127" marker-end="url(#b1)"/>
+<rect class="bx" x="40" y="130" width="240" height="40" rx="8"/><text x="160" y="147">③ 合併次數最多嗰個 pair</text><text x="160" y="163">token 總數減少 = 嗰個次數</text>
+<line class="ln" x1="160" y1="170" x2="160" y2="188" marker-end="url(#b1)"/>
+<polygon class="ac" points="160,191 260,221 160,251 60,221"/><text x="160" y="225">夠細 token 數未？</text>
+<path class="ln" d="M260 221 L 300 221 L 300 89 L 282 89" marker-end="url(#b1)"/><text x="290" y="212">未</text>
+<line class="ln" x1="160" y1="251" x2="160" y2="269" marker-end="url(#b1)"/><text x="172" y="264">夠</text>
+<rect class="hl" x="100" y="272" width="120" height="24" rx="8"/><text x="160" y="289">停：寫最後結果</text></g>
+</svg><figcaption>每合併一次，token 總數就減「嗰個 pair 出現嘅次數」</figcaption></figure>
+<span class="lab trap">易錯</span>
+<p>數 pair 次數要計埋字嘅重複：“hug” 出現 3 次，“u g” 就有 3 次。打和揀邊個都得，但要寫明揀咗邊個。</p>
+</div>
+<div class="concept" id="bpe-seg">
+<h3>BPE segmenter：用學到嘅 merge rules 切新句子 <span class="tag t-skip">今次唔考長題</span></h3>
+<span class="lab">一句講完</span>
+<p>BPE 有兩部分：<b>learner</b>（由 corpus 學 merge rules，上面嗰個流程）同 <b>segmenter／encoder</b>（將新句子切成 token）。Segmenter 嘅做法係：先拆做單字母，再<b>按學到嘅次序</b>逐條 merge rule 喺成句度 apply 一次。</p>
+<span class="lab why">點解要跟次序</span>
+<p>後面嘅 rule 係由前面嘅 rule 砌出嚟（例如 <code>fred_</code> = <code>fr</code> + <code>ed_</code>，而 <code>ed_</code> = <code>e</code> + <code>d_</code>）。唔跟次序，<code>ed_</code> 都未出現，<code>fred_</code> 就砌唔到。<b>唔係揀最長嗰個 token</b>。</p>
+<span class="lab eg">例子：L5 p.20</span>
+<p>Training corpus “fred fed ted bread, and ted fed fred bread”（空格寫做 _）。學到嘅 vocabulary（slide 編號 1–13）：</p>
+<div class="tw"><table class="nostack"><tr><th>id</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th></tr>
+<tr><td>token</td><td>a</td><td>b</td><td>d</td><td>e</td><td>f</td><td>n</td><td>r</td><td>t</td><td>_</td><td>d_</td><td>ed_</td><td>fr</td><td>fred_</td></tr></table></div>
+<p>Merge rules 次序：① d + _ → d_ ② e + d_ → ed_ ③ f + r → fr ④ fr + ed_ → fred_。新句子：“ted and fred are friends”。</p>
+<ol class="steps">
+<li>拆字母：<code>t e d _ a n d _ f r e d _ a r e _ f r i e n d s</code></li>
+<li>Rule ① d_：<code>t e <b>d_</b> a n <b>d_</b> f r e <b>d_</b> a r e _ f r i e n d s</code>（friends 尾嗰個 d 後面係 s，唔合併）</li>
+<li>Rule ② ed_：<code>t <b>ed_</b> a n d_ f r <b>ed_</b> a r e _ f r i e n d s</code>（and 嘅 d_ 前面係 n，唔係 e）</li>
+<li>Rule ③ fr：<code>t ed_ a n d_ <b>fr</b> ed_ a r e _ <b>fr</b> i e n d s</code></li>
+<li>Rule ④ fred_：<code>t ed_ a n d_ <b>fred_</b> a r e _ fr i e n d s</code></li>
+<li>轉 token id：<code>8 11 1 6 10 13 1 7 4 9 12 ? 4 6 3 ?</code>（i 同 s 唔喺 vocabulary，出 ?）</li></ol>
+<p>以上每一步已用 Python 照 rule 次序跑過，同 slide 一樣。</p>
+<span class="lab trap">易錯</span>
+<ul><li>“are_” 嘅 e _ 唔會合併：rule 係 d + _，唔係 e + _。</li>
+<li>句尾 “friends” 後面冇空格，所以冇 _。</li>
+<li>Slide 嘅 vocabulary 寫 ‘fred’，但由 fr + ed_ 合併出嚟，其實係 <code>fred_</code>（帶空格）。</li></ul>
+</div>
+
+  
+  <div class="tw"><table>
+    <thead><tr><th>語言學層次</th><th>研究咩</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td><b>Phonetics</b></td><td>聲音嘅物理：點發聲、傳播（頻率、振幅）、點聽</td><td>分辨相似元音</td></tr>
+      <tr><td><b>Phonology</b></td><td>某個語言入面聲音嘅規則，phonemes 點樣有意義</td><td>“rules of the game”</td></tr>
+      <tr><td><b>Morphology</b></td><td>字點樣由 morpheme（最細有意義單位）組成：root + affixes</td><td>draw+s、draw+ing+s、un+draw+able。<b>Inflectional</b>（詞性唔變：give, gave, given）vs <b>Derivational</b>（詞性變：process → processor）</td></tr>
+      <tr><td><b>Syntax</b></td><td>字之間嘅結構關係</td><td>句子結構、Penn Treebank</td></tr>
+      <tr><td><b>Semantics</b></td><td>字面意思</td><td>ACTION = disconnect，ACTOR = you and Frank，OBJECT = me</td></tr>
+      <tr><td><b>Pragmatics</b></td><td>意思同講者目的、意圖嘅關係（禮貌、間接）</td><td>“I'm sorry Dave, I'm afraid I can't do that.”</td></tr>
+    </tbody>
+  </table></div>
+  <p>NLP 應用：spell checking、keyword search、information extraction、machine translation、sentiment analysis。NLTK 係 Python 處理人類語言嘅主要 library（classification、tokenization、stemming、tagging）。Chomsky 開創 generative linguistics。</p>
+
+  <h4>前處理步驟</h4>
+  <div class="tw"><table>
+    <thead><tr><th>步驟</th><th>做咩</th><th>例子／重點</th></tr></thead>
+    <tbody>
+      <tr><td>Data cleaning</td><td>刪 HTML tag、標點、數字等</td><td>Regular expression；T05 normalize()</td></tr>
+      <tr><td><b>Tokenization</b></td><td>將文字切成 token</td><td>三類：<b>word</b>（歐洲語言，NLTK word_tokenize）、<b>character</b>（中日韓泰，冇空格；中文用字通常好過用詞，詞會令 vocabulary 好大又多罕見字）、<b>subword</b>（BPE）</td></tr>
+      <tr><td><b>Stemming</b></td><td>粗暴切走詞綴得到 stem（唔一定係真字）</td><td>computational、computing → comput；Porter：sses→ss（classes→class）、ies→i（companies→compani）、s→（cats→cat）、ational→ate、tional→tion</td></tr>
+      <tr><td><b>Lemmatization</b></td><td>還原到字典形式（lemma），要考慮詞性</td><td>am, are, is → be；car, cars, car's → car；run, ran → run</td></tr>
+      <tr><td>Stop words removal</td><td>刪常見但冇資訊嘅字（通常 200–300 個）</td><td>a, an, the。但有時有用：“To be or not to be”、“Let it be”、“flights to London”</td></tr>
+      <tr><td><b>POS tagging</b></td><td>標詞性（noun、verb、adjective…）</td><td>“present” 可以係名詞（禮物）、動詞、形容詞；PySpark 用 UDF 包 nltk.pos_tag</td></tr>
+      <tr><td><b>NER</b></td><td>自動認出命名實體（人、地方、機構）</td><td>Peter Parker、New York</td></tr>
+      <tr><td>Chunking</td><td>將多個 token 組成片語</td><td>Noun phrase：<code>NP: {&lt;DT&gt;?&lt;JJ&gt;*&lt;NN&gt;}</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Subword tokenization（BPE）</h4>
+  <p><b>點解要</b>：解決 unknown word（OOV）。例如訓練數據有 “foot” 同 “ball” 但冇 “football”，或者有 low、new、newer 但冇 lower。Subword 可以減細 vocabulary，靈感來自 information theory 嘅數據壓縮。</p>
+  <div class="tw"><table>
+    <thead><tr><th>三個演算法</th><th>做咩</th></tr></thead>
+    <tbody>
+      <tr><td><b>Token learner</b></td><td>由 training corpus 學 vocabulary：① 全部拆成單字母 ② 搵最常出現嘅相鄰 pair ③ 合併並加入 vocabulary（大小 +1）④ 重複直至夠數或者冇 pair 再夠頻率</td></tr>
+      <tr><td><b>Token segmenter（encoder）</b></td><td>用學到嘅 vocabulary（同 merge 次序）切新句子</td></tr>
+      <tr><td><b>Token merger（decoder）</b></td><td>將 token 序列砌返原本句子</td></tr>
+    </tbody>
+  </table></div>
+  <p>Lecture 例子：(“hug”,10), (“pug”,5), (“pun”,12), (“bun”,4), (“hugs”,5) → 先合併 <code>u g → ug</code>（20 次），再 <code>u n → un</code>（16 次），再 <code>h ug → hug</code>（15 次）。GPT 類 tokenizer 將空格變成特別字元 <code>Ġ</code>，放喺字頭。</p>
+
+  <h4>文字變數字</h4>
+  <div class="tw"><table>
+    <thead><tr><th>方法</th><th>做法</th><th>缺點</th></tr></thead>
+    <tbody>
+      <tr><td>One-hot encoding</td><td>每個 distinct value 開一個 binary column（name_Goldy、kind_Dog…）</td><td>維度大；兩個唔同字嘅 cosine 永遠 = 0</td></tr>
+      <tr><td>Bag of Words（CountVectorizer）</td><td>數每個字喺文件出現幾多次</td><td><b>字序冇咗</b>、稀疏</td></tr>
+      <tr><td>N-gram</td><td>Sliding window 數連續 N 個字（bigram：“don't like”）</td><td>保留局部字序，但 vocabulary 更大</td></tr>
+      <tr><td><b>TF-IDF</b></td><td>TF × IDF，量度字喺文件嘅重要性</td><td>見練習卷 Q2(b) 嘅缺點表</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Sparse vector</b> <code>(3, [0, 2], [1.0, 3.0])</code> = 長度 3、index 0 同 2 非零 = dense <code>[1.0, 0.0, 3.0]</code>。PySpark feature 輸出格式 (N, [I], [F])。</li>
+    <li><b>Vector space model</b>：t = vocabulary 大小，每份文件同 query 都係 t 維向量；term-document matrix 每格係 weight，0 = 冇出現。</li>
+  </ul>
+  <div class="tw"><table>
+    <thead><tr><th>公式</th><th>Lecture 版</th><th>PySpark／Tutorial 5／練習卷版</th></tr></thead>
+    <tbody>
+      <tr><td>TF</td><td><code>tf = f / max f</code>（normalize by 最常見嘅字）</td><td>Raw count，唔 normalize</td></tr>
+      <tr><td>IDF</td><td><code>log₂(N / df)</code></td><td><code>ln((N + 1) / (df + 1))</code>，加 1 避免除 0</td></tr>
+      <tr><td>例子</td><td>A(3), B(2), C(1)；N = 10000；df A=50 → tf 1, idf 7.6, tf-idf 7.6</td><td>2 份文件，python 喺兩份都有 → idf = ln(3/3) = 0；spark df=1 → ln(3/2) = 0.4055，tf = 2 → 0.811</td></tr>
+    </tbody>
+  </table></div>
+  <p>PySpark pipeline：<code>Tokenizer</code>（按空格切）→ <code>CountVectorizer</code>（TF；參數 minTF、minDF、vocabSize）→ <code>IDF</code>（fit 再 transform，直接輸出 TF-IDF）。另有 <code>NGram(n=2)</code>、<code>StopWordsRemover</code>。</p>
+  <p><b>TF-IDF 直覺</b>：喺一份文件出現好多次、但喺成個 collection 好少文件出現嘅字，權重最高。每份文件都有嘅字 IDF = 0。</p>
+
+<div class="concept" id="stemlem">
+<h3>Stemmer vs Lemmatizer：give／giving／gave／given（L5 p.27、32）</h3>
+<span class="lab">一句講完</span>
+<p><b>Stemmer</b> 照規則剪字尾，唔識文法；<b>lemmatizer</b> 查字典（WordNet）攞返原形，但要俾佢知個字係咩詞性（POS）。</p>
+<div class="tw"><table class="nostack"><tr><th>字</th><th>Porter</th><th>Lancaster</th><th>WordNet（pos=VERB）</th></tr>
+<tr><td>give</td><td>give</td><td>giv</td><td>give</td></tr>
+<tr><td>giving</td><td>give</td><td>giv</td><td>give</td></tr>
+<tr><td>gave</td><td><b>gave</b></td><td>gav</td><td>give</td></tr>
+<tr><td>given</td><td><b>given</b></td><td>giv</td><td>give</td></tr></table></div>
+<ul><li>Porter：規則只識剪 -ing、-s 呢類，<b>不規則動詞</b>（gave、given）搞唔掂。</li>
+<li>Lancaster：剪得更狠，連 give 都變 giv；gave 變 gav，仍然同其他唔一樣。</li>
+<li>WordNet lemmatizer（俾咗 <code>wordnet.VERB</code>）：四個全部變 <b>give</b>。</li></ul>
+<span class="lab why">點解 lemmatize 要俾 POS</span>
+<p><code>lemmatize(word)</code> 唔俾 pos 就當 <b>noun</b>：“lives” → “life”。T5 notebook 嘅做法係先 <code>nltk.pos_tag</code>，tag 入面有 v（動詞）就 <code>lemmatize(word, pos='v')</code>（“lives” VBZ → “live”），否則 <code>pos='n'</code>。</p>
+<span class="lab eg">Porter 規則嘅 m 條件（Exam Review p.77）</span>
+<p>規則 <b>(m &gt; 1) EMENT → （刪走）</b>：m = 字幹入面 VC（元音 + 輔音）出現幾多次。</p>
+<ul><li>replacement → 字幹 “replac” = r·e·pl·a·c，有 2 個 VC，m = 2 &gt; 1 ⇒ 刪 ement ⇒ <b>replac</b>。</li>
+<li>cement → 字幹 “c”，m = 0 ⇒ 條件唔成立 ⇒ 保持 <b>cement</b>。</li></ul>
+<span class="lab trap">易錯</span>
+<p>Stem 唔一定係真字（replac、giv）；lemma 一定係字典入面嘅字。</p>
+</div>
+
+<div class="concept" id="posfilter">
+<h3>POS filter UDF（T5 TODO 2）</h3>
+<pre><code>def tag_and_remove(data_str):
+    cleaned_str = ''
+    nn_tags = ['NN', 'NNP', 'NNPS', 'NNS']                    # 名詞
+    jj_tags = ['JJ', 'JJR', 'JJS']                            # 形容詞
+    vb_tags = ['VB', 'VBD', 'VBG', 'VBN', 'VBP', 'VBZ']       # 動詞
+    nltk_tags = nn_tags + jj_tags + vb_tags
+    tagged_text = nltk.pos_tag(data_str.split())
+    for tagged_word in tagged_text:
+        if tagged_word[1] in nltk_tags:
+            cleaned_str += tagged_word[0] + ' '
+    return cleaned_str
+send_to_tag_words = udf(lambda x: str(tag_and_remove(x)), StringType())</code></pre>
+<div class="tw"><table class="stack"><tr><th>Input</th><th>Output（solution 原本輸出）</th></tr>
+<tr><td>Peter Parker is a nice guy and lives in New York.</td><td>Peter Parker <b>is</b> nice guy lives New York.</td></tr>
+<tr><td>Bruce Wayne is also a nice guy and lives in Gotham City.</td><td>Bruce Wayne is nice guy lives Gotham City.</td></tr></table></div>
+<span class="lab trap">易錯</span>
+<ul><li><b>“is” 會保留</b>：佢係 VBZ（動詞），喺 vb_tags 入面。</li>
+<li>被刪嘅係 a（DT）、and（CC）、in（IN）、also（RB）：限定詞、連接詞、介詞、副詞。</li>
+<li>只係 split by space，所以 “York.” 連住句號。</li></ul>
+</div>
+
+<div class="concept" id="onehot">
+<h3>PySpark one-hot：StringIndexer → OneHotEncoder（L5 p.46）</h3>
+<pre><code>kind_indexer = StringIndexer(inputCol="kind", outputCol="kind_index")
+kind_encoder = OneHotEncoder(inputCol="kind_index", outputCol="kind_onehot", dropLast=False)
+name_indexer = StringIndexer(inputCol="name", outputCol="name_index")
+name_encoder = OneHotEncoder(inputCol="name_index", outputCol="name_onehot", dropLast=False)
+pipeline = Pipeline(stages=[name_indexer, name_encoder, kind_indexer, kind_encoder])
+result = pipeline.fit(data).transform(data)</code></pre>
+<div class="tw"><table class="nostack" style="font-size:13px"><tr><th>name</th><th>kind</th><th class="c">kind_index</th><th>kind_onehot</th><th>kind_dense</th></tr>
+<tr><td>Goldy</td><td>Fish</td><td class="c">2</td><td>(3,[2],[1.0])</td><td>[0, 0, 1]</td></tr>
+<tr><td>Scooby</td><td>Dog</td><td class="c">0</td><td>(3,[0],[1.0])</td><td>[1, 0, 0]</td></tr>
+<tr><td>Brian</td><td>Dog</td><td class="c">0</td><td>(3,[0],[1.0])</td><td>[1, 0, 0]</td></tr>
+<tr><td>Francine</td><td>Cat</td><td class="c">1</td><td>(3,[1],[1.0])</td><td>[0, 1, 0]</td></tr>
+<tr><td>Goldy</td><td>Dog</td><td class="c">0</td><td>(3,[0],[1.0])</td><td>[1, 0, 0]</td></tr></table></div>
+<ol class="steps"><li><b>StringIndexer</b>：出現<b>最多</b>嘅 = 0（Dog 3 次），之後 Cat、Fish（一樣多就按字母）。name 一樣：Goldy 2 次 = 0，Brian 1、Francine 2、Scooby 3。</li>
+<li><b>OneHotEncoder</b>：輸出 <b>sparse vector</b> <code>(size, [位置], [值])</code>：(3,[2],[1.0]) = 長度 3、第 2 格係 1。</li>
+<li>Slide 再用 UDF <code>vec.toArray().tolist()</code> 轉成 dense list 方便睇。</li></ol>
+<span class="lab trap">易錯</span>
+<p><code>dropLast=False</code> 先會保留晒 3 格；default <code>dropLast=True</code> 會刪最後一格（變長度 2）。Index 唔係按字母排，係按<b>出現次數</b>。</p>
+</div>
+
+<div class="concept" id="vspace">
+<h3>Vector space 熱身：D1、D2 邊個似 Q？（L5 p.56）</h3>
+<p>\(D_1 = 2T_1 + 3T_2 + 5T_3\)、\(D_2 = 3T_1 + 7T_2 + T_3\)、\(Q = 0T_1 + 0T_2 + 2T_3\)。</p>
+<p>\(D_1 \cdot Q = 2\cdot0 + 3\cdot0 + 5\cdot2 = 10\)，\(\lVert D_1\rVert = \sqrt{38} = 6.164\)，\(\lVert Q\rVert = 2\)：</p>
+<div class="fx">$$\cos(D_1, Q) = \frac{10}{6.164 \times 2} = 0.81$$</div>
+<p>\(D_2 \cdot Q = 1\cdot2 = 2\)，\(\lVert D_2\rVert = \sqrt{59} = 7.681\)：</p>
+<div class="fx">$$\cos(D_2, Q) = \frac{2}{7.681 \times 2} = 0.13$$</div>
+<p>⇒ <b>D1 似 Q 好多</b>：Q 只有 T3，D1 嘅 T3 份量最重。（numpy 核對）</p>
+<span class="lab trap">易錯</span>
+<p>D2 個 vector 長過 D1，但長度唔重要；cosine 睇嘅係<b>方向</b>（角度）。</p>
+</div>
+
+
+<h2 id="tfidf">三、TF-IDF + user profile + cosine（log₂ 版）</h2>
+<p>2025s1 Q4（20 分）係成份卷最多分嘅單一題目之一，套路係：① stop words + lowercase ② 計 df、IDF ③ 每套戲嘅 TF-IDF vector ④ 用 rating 計 user profile ⑤ profile 同每套戲計 cosine，揀最高。</p>
+<div class="concept">
+<h3>公式（2025s1 formula sheet）</h3>
+<span class="lab">TF</span><p>字 i 喺文件 j 出現幾多次；題目冇講就用 raw count：</p>
+<div class="fx">$$tf_{ij} = f_{ij} \quad\text{or}\quad \frac{f_{ij}}{\max_i f_{ij}} \quad\text{or}\quad \frac{f_{ij}}{|d_j|}$$</div>
+<span class="lab">IDF</span><p>N = 文件數，\(df_i\) = 有幾多份文件有字 i：</p>
+<div class="fx">$$idf_i = \log_2\!\left(\frac{N+1}{df_i+1}\right) + 1$$</div>
+<span class="lab">TF-IDF</span>
+<div class="fx">$$w_{ij} = tf_{ij} \cdot idf_i$$</div>
+<span class="lab">User profile</span><p>\(w_m\) = user 俾戲 m 嘅 rating − 平均 rating（正數 = 鍾意）：</p>
+<div class="fx">$$\text{profile} = \frac{\sum_m w_m \cdot \text{TFIDF}_m}{\sum_m |w_m|}$$</div>
+<span class="lab">Cosine</span>
+<div class="fx">$$\cos(A,B) = \frac{A \cdot B}{\lVert A\rVert\,\lVert B\rVert}$$</div>
+<span class="lab pic">流程圖</span>
+<div class="mflow">
+<div class="mfcol"><div class="fb">① Stop words + lowercase</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb">② 數 df，計 IDF</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb">③ 每份文件 TF × IDF → vector</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb hl2">④ 用 rating 加權 → profile</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb ac2">⑤ profile 同每套戲 cosine，揀最高</div></div></div>
+</div>
+
+<h3>完整示範</h3>
+<p>Movie 1：“Tony's tech and genius are incredible”（user rating 4，平均 3.5）。Movie 2：“His genius and tech are amazing”（rating 5，平均 3）。原卷第三套戲冇印出嚟，所以加一套未睇嘅 Movie 3：“His tech is amazing and incredible”，問 user 會唔會鍾意。</p>
+<details class="ans"><summary>睇逐步答案</summary><div>
+<p><b>① Stop words + lowercase</b>：刪 and、are、his、is。</p>
+<ul><li>M1：tony's, tech, genius, incredible</li><li>M2：genius, tech, amazing</li><li>M3：tech, amazing, incredible</li></ul>
+<p><b>② df 同 IDF</b>（N = 3，所以 (N+1) = 4）</p>
+<div class="tw"><table><tr><th>字</th><th>df</th><th>IDF = log₂(4/(df+1)) + 1</th></tr>
+<tr><td>tony's</td><td>1</td><td>log₂2 + 1 = <b>2</b></td></tr>
+<tr><td>tech</td><td>3</td><td>log₂1 + 1 = <b>1</b></td></tr>
+<tr><td>genius</td><td>2</td><td>log₂(4/3) + 1 = <b>1.415</b></td></tr>
+<tr><td>incredible</td><td>2</td><td><b>1.415</b></td></tr>
+<tr><td>amazing</td><td>2</td><td><b>1.415</b></td></tr></table></div>
+<div class="tip"><b>計數機</b>log₂x = log x / log 2。log₂(4/3) = 0.1249 / 0.3010 = 0.415。</div>
+<p><b>③ TF-IDF vector</b>（次序：tony's, tech, genius, incredible, amazing；每個字出現一次，TF = 1）</p>
+<pre><code>M1 = [2, 1, 1.415, 1.415, 0    ]   ‖M1‖ = 3.001
+M2 = [0, 1, 1.415, 0,     1.415]   ‖M2‖ = 2.237
+M3 = [0, 1, 0,     1.415, 1.415]   ‖M3‖ = 2.237</code></pre>
+<p><b>④ User profile</b>：w₁ = 4 − 3.5 = 0.5，w₂ = 5 − 3 = 2。</p>
+<pre><code>profile = (0.5·M1 + 2·M2) / (0.5 + 2)
+        = [1+0, 0.5+2, 0.7075+2.83, 0.7075+0, 0+2.83] / 2.5
+        = [0.4, 1, 1.415, 0.283, 1.132]     ‖profile‖ = 2.127</code></pre>
+<p><b>⑤ Cosine</b></p>
+<pre><code>profile·M3 = 0 + 1 + 0 + 0.283×1.415 + 1.132×1.415 = 3.002
+cos(profile, M3) = 3.002 / (2.127 × 2.237) = 0.631
+cos(profile, M1) = 0.659
+cos(profile, M2) = 0.968</code></pre>
+<p>Profile 最似 M2（user 最鍾意嗰套）；未睇嘅 M3 cosine = <b>0.631</b>（已用 numpy 核對）。如果要推介，就揀未睇過嘅戲入面 cosine 最高嗰套。</p>
+</div></details>
+
+<h2 id="tfidfrdd">四、RDD 手計 TF-IDF（T5 TODO 0、1.1、1.2）</h2>
+<p>T5 老師揀咗呢題做 tutorial，同 TF-IDF 長題同類，而且 code 嘅 TF／DF 寫法同 T4 汽車例子逐行一樣，考 fill-in 好可能就係呢幾行。Operator 本身點用（mapValues、flatMapValues、countByKey、countByValue）喺 <a href="P2-L3-L4.html#ops2">P2 operator 表</a>。</p>
+<div class="key"><b>一分鐘重點</b><ul>
+<li>公式：raw TF × \(\ln\frac{n+1}{df+1}\)（PySpark 版，自然 log）；n = 文件數（code 叫 <code>num_of_documents</code>）。</li>
+<li>TF 模板：<code>flatMapValues(lambda x: x).countByValue()</code> → key 係 <b>(doc, word)</b>。</li>
+<li>DF 模板：<code>flatMapValues(lambda x: x).distinct().map(lambda x: (x[1], x[0])).countByKey()</code>，<b>distinct 去走同一份文件嘅重複字</b>。</li>
+<li>countByValue／countByKey 係 <b>action</b>，返回 Python dict，唔係 RDD；所以 TF-IDF 要 join 嗰陣，老師改用 <code>reduceByKey</code> 同 <code>mapValues</code> 整 RDD。</li></ul></div>
+
+<div class="concept">
+<h3>汽車例子 = TF／DF 模板</h3>
+<span class="lab">一句講完</span>
+<p>T4 嘅「每年出咗咩牌子」同 T5 嘅「每份文件有咩字」係同一條問題：<b>年份 = 文件、牌子 = 字</b>。</p>
+<div class="tw"><table class="stack"><tr><th>T4 汽車（4.4）</th><th>T5 TF-IDF</th><th>Code</th></tr>
+<tr><td>(2018, [Mazda, Ferrari])</td><td>(0, [i, am, billy, …])</td><td><code>rdd.map(lambda x: (key, text_processing(text)))</code></td></tr>
+<tr><td>每個 (year, brand) 出現幾次</td><td><b>TF</b>：每個 (doc, word) 出現幾次</td><td><code>flatMapValues(lambda x: x).countByValue()</code></td></tr>
+<tr><td>幾多年有呢個 brand（Mazda 3）</td><td><b>DF</b>：幾多份文件有呢個字</td><td><code>flatMapValues(lambda x: x).distinct().map(lambda x: (x[1], x[0])).countByKey()</code></td></tr>
+<tr><td>幾多年（3）</td><td><b>n</b>：文件數</td><td><code>count()</code>（T5 寫 <code>len(rdd.collect())</code>）</td></tr></table></div>
+<span class="lab pic">圖解：flatMapValues 之後點分 TF 同 DF</span>
+<figure class="fig"><div class="mflow">
+<div class="mfcol"><div class="mfh">tokenized</div><div class="fb">(0, [i, am, …, i, am, …])</div><div class="fb">(1, [ada, is, …])</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="mfh">flatMapValues</div><div class="fb">(0, i)<br>(0, am)<br>…<br>(0, i)<br>(0, am)</div><div class="fb">(1, ada) …</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="mfh">TF：countByValue</div><div class="fb hl2">{(0,i): 2, (0,am): 2, (1,ada): 1, …}</div><div class="mfh">DF：distinct → (word, doc) → countByKey</div><div class="fb ac2">{in: 3, computer: 3, billy: 2, …}</div></div></div>
+<figcaption>TF 數成個 (doc, word)；DF 要先 distinct，再將 word 搬去 key 位</figcaption></figure>
+<span class="lab trap">易錯</span>
+<ul><li>唔 distinct 就直接 countByKey，數到嘅係「總出現次數」而唔係 DF：D0 有兩個 in，就會數多咗。</li>
+<li>countByKey 數 <b>key</b>，所以要先 <code>map(lambda x: (x[1], x[0]))</code> 將 word 放去 key 位；唔調轉就變咗數每份文件有幾多個字。</li>
+<li>countByValue 數嘅係<b>成個 element</b>（成個 tuple），唔係 value。</li></ul>
+</div>
+
+<div class="concept">
+<h3>TF-IDF 全 RDD 版（TODO 1.1）</h3>
+<span class="lab">資料</span>
+<p>D0：“I am Billy studying in Computer and I am also studying in Business Course”；D1：“Ada is studying in Computer”；D2：“Billy and Ada know each other in a computer course course”。<code>text_processing</code> = split by space + lowercase。n = 3。</p>
+<div class="fx">$$\text{tfidf} = tf \times \ln\frac{n+1}{df+1}$$</div>
+<div class="fx">$$n = 3 \;\Rightarrow\; \text{tfidf} = tf \times \ln\frac{4}{df+1}$$</div>
+<span class="lab pic">資料流</span>
+<div class="mflow">
+<div class="mfcol"><div class="fb">① DF：flatMapValues → distinct → (word, 1) → reduceByKey(add)</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb">② IDF：map (word, ln((n+1)/(df+1)))</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb">③ TF：mapValues 數每份文件每個字 → flatMapValues → (word, (tf, doc))</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb hl2">④ tf.join(idf) → (word, ((tf, doc), idf))</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb ac2">⑤ map (word, tf × idf, doc) → sortBy</div></div></div>
+<span class="lab why">點解要 join by word</span>
+<p>TF 係每份文件一個數，IDF 係每個字一個數。要相乘，就要將兩邊都變成 key = word 嘅 pair RDD，join 之後同一個字嘅 TF 同 IDF 就會喺同一個 element 入面。</p>
+</div>
+
+<div class="practice fill"><span class="src">Drill · T5 TODO 1.1（只准用 mapValues、map、flatMapValues、join、sortBy；撳「對答案」核對）</span>
+<pre><code>from operator import add
+import math
+num_of_documents = len(tokenized_text.collect())   # 3
+df = tokenized_text.<span class="bn">1</span><input class="blank" data-ans="flatMapValues" aria-label="Blank 1" autocomplete="off" spellcheck="false">(lambda x: x).<span class="bn">2</span><input class="blank" data-ans="distinct" aria-label="Blank 2" autocomplete="off" spellcheck="false">()
+df = df.map(lambda x: (x[1], 1)).<span class="bn">3</span><input class="blank" data-ans="reduceByKey" aria-label="Blank 3" autocomplete="off" spellcheck="false">(add)                # (word, df)
+idf = df.map(lambda x: (x[0], math.log((num_of_documents + 1) / (<span class="bn">4</span><input class="blank" data-ans="x[1] + 1§x[1]+1" aria-label="Blank 4" autocomplete="off" spellcheck="false">))))
+tf = tokenized_text.<span class="bn">5</span><input class="blank" data-ans="mapValues" aria-label="Blank 5" autocomplete="off" spellcheck="false">(lambda words: {word: words.count(word) for word in set(words)})
+tf = tf.mapValues(lambda words: {(word, cnt) for word, cnt in words.items()})
+tf = tf.flatMapValues(lambda x: x).map(lambda x: (x[1][0], (x[1][1], x[0])))   # (word, (tf, doc))
+tfidf = tf.<span class="bn">6</span><input class="blank" data-ans="join" aria-label="Blank 6" autocomplete="off" spellcheck="false">(idf).map(lambda x: (x[0], x[1][0][0] * x[1][1], x[1][0][1]))
+tfidf.sortBy(lambda x: (x[2], x[0])).collect()   # 重建</code></pre>
+<div class="fillbar"><button class="btn pri" type="button" data-check>對答案</button><button class="btn" type="button" data-show>顯示答案</button><button class="btn" type="button" data-clear>清除</button><span class="fillmsg" aria-live="polite"></span></div>
+<div class="tip"><b>重建標記</b>T5 solution PDF 截斷咗幾行：<code>set(words)})</code>、<code>sortBy(lambda x: …)</code> 嘅 key 同 <code>.collect()</code> 係按 notebook 輸出次序（先 doc 再 word）<b>重建</b>，唔係原文。其餘行同 PDF 一樣。</div>
+<details class="ans"><summary>睇 25 個輸出（已用 Python 核對）</summary><div>
+<div class="tw"><table class="nostack" style="font-size:13px"><tr><th>doc</th><th>word</th><th class="c">tf</th><th class="c">df</th><th class="c">idf</th><th class="c">tf-idf</th></tr>
+<tr><td>D0</td><td>also</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr>
+<tr><td>D0</td><td>am</td><td class="c">2</td><td class="c">1</td><td class="c">0.693</td><td class="c"><b>1.386</b></td></tr>
+<tr><td>D0</td><td>and</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D0</td><td>billy</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D0</td><td>business</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr>
+<tr><td>D0</td><td>computer</td><td class="c">1</td><td class="c">3</td><td class="c">0.000</td><td class="c">0.000</td></tr>
+<tr><td>D0</td><td>course</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D0</td><td>i</td><td class="c">2</td><td class="c">1</td><td class="c">0.693</td><td class="c"><b>1.386</b></td></tr>
+<tr><td>D0</td><td>in</td><td class="c">2</td><td class="c">3</td><td class="c">0.000</td><td class="c">0.000</td></tr>
+<tr><td>D0</td><td>studying</td><td class="c">2</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.575</td></tr>
+<tr><td>D1</td><td>ada</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D1</td><td>computer</td><td class="c">1</td><td class="c">3</td><td class="c">0.000</td><td class="c">0.000</td></tr>
+<tr><td>D1</td><td>in</td><td class="c">1</td><td class="c">3</td><td class="c">0.000</td><td class="c">0.000</td></tr>
+<tr><td>D1</td><td>is</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr>
+<tr><td>D1</td><td>studying</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D2</td><td>a</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr>
+<tr><td>D2</td><td>ada</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D2</td><td>and</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D2</td><td>billy</td><td class="c">1</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.288</td></tr>
+<tr><td>D2</td><td>computer</td><td class="c">1</td><td class="c">3</td><td class="c">0.000</td><td class="c">0.000</td></tr>
+<tr><td>D2</td><td>course</td><td class="c">2</td><td class="c">2</td><td class="c">0.288</td><td class="c">0.575</td></tr>
+<tr><td>D2</td><td>each</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr>
+<tr><td>D2</td><td>in</td><td class="c">1</td><td class="c">3</td><td class="c">0.000</td><td class="c">0.000</td></tr>
+<tr><td>D2</td><td>know</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr>
+<tr><td>D2</td><td>other</td><td class="c">1</td><td class="c">1</td><td class="c">0.693</td><td class="c">0.693</td></tr></table></div>
+<ul><li><b>“Computer” 同 “computer”</b> lowercase 之後先係同一個字 ⇒ df = 3 ⇒ IDF = ln(4/4) = <b>0</b>。in 都係 3 份都有 ⇒ 0。</li>
+<li>只喺一份文件出現嘅字：IDF = ln(4/2) = <b>0.693</b>（唔係 ln 3）。D0 嘅 i、am 出現兩次 ⇒ 2 × 0.693 = <b>1.386</b>，係全表最高。</li>
+<li>df = 2：IDF = ln(4/3) = 0.288；D0 studying、D2 course 各出現兩次 ⇒ 0.575。</li></ul>
+</div></details>
+</div>
+
+<div class="concept">
+<h3>DataFrame 版（TODO 1.2）對照</h3>
+<p>DF、IDF、TF 嘅 RDD 部分一樣，最後兩步改用 DataFrame：</p>
+<pre><code>idf_df = ss.createDataFrame(idf_rdd, ["word", "idf"])
+tf_rdd = tf.flatMapValues(lambda x: x).map(lambda x: (x[0], x[1][0], x[1][1])).collect()  # .collect() 重建
+tf_df  = ss.createDataFrame(tf_rdd, ["doc_id", "word", "tf"])
+tfidf_df = tf_df.join(idf_df, "word", "inner") \
+    .withColumn("tfidf", col("tf") * col("idf")) \
+    .select("word", "tfidf", "doc_id") \
+    .sort("doc_id", "word")
+tfidf_df.show(100, truncate=False)</code></pre>
+<div class="tw"><table class="stack"><tr><th>步驟</th><th>RDD 版</th><th>DataFrame 版</th></tr>
+<tr><td>相乘前對齊</td><td>兩邊都整成 (word, …) 再 <code>join</code></td><td><code>join(idf_df, "word", "inner")</code></td></tr>
+<tr><td>相乘</td><td><code>map(lambda x: x[1][0][0] * x[1][1])</code>，要數 index</td><td><code>withColumn("tfidf", col("tf") * col("idf"))</code>，用欄名</td></tr>
+<tr><td>排序</td><td><code>sortBy(lambda x: …)</code></td><td><code>sort("doc_id", "word")</code></td></tr></table></div>
+<p>輸出 25 行同 RDD 版一樣。DataFrame 版易讀好多，因為唔使記 <code>x[1][0][0]</code> 係乜。</p>
+</div>
+
+<div class="warn"><b>易錯：T5 notebook 嘅筆誤</b>Notebook markdown 寫「DF(spark, D) = 2」，應該係 <b>1</b>（spark 只喺 doc 0 出現；下面 IDF 用返 1，0.4055 冇錯）。同一段話「IDF is the number of documents that contains term t」，嗰個其實係 <b>DF</b> 嘅定義。跟呢頁寫法就得。</div>
+<h2 id="sim">五、L6 Text similarity</h2>
+
+  
+  <div class="tw"><table>
+    <thead><tr><th>類別</th><th>方法</th><th>公式</th><th>例子 “The quick brown fox” vs “The quick brown dog”</th><th>優點／缺點</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2"><b>Edit-based</b></td><td>Hamming</td><td>相同長度，數位置唔同嘅字母（只計 substitution）</td><td>taking vs making = 1；dump vs puma = 2</td><td>快；<b>只可以用喺等長字串</b>，唔計 insert／delete</td></tr>
+      <tr><td>Levenshtein</td><td>最少 insert / delete / substitute 次數</td><td>kitten → sitting = 3</td><td>彈性；計算較貴（DP）</td></tr>
+      <tr><td rowspan="5"><b>Token-based</b></td><td>Jaccard</td><td>|A∩B| / |A∪B|</td><td>3 / 5 = 0.6</td><td>易明；受 set 大細影響</td></tr>
+      <tr><td>Sørensen-Dice</td><td>2|A∩B| / (|A| + |B|)</td><td>6 / 8 = 0.75</td><td>重視 overlap；仍受大細影響</td></tr>
+      <tr><td>Tversky</td><td>|A∩B| / (|A∩B| + α|A−B| + β|B−A|)</td><td>α = β = 0.5：3 / (3 + 0.5 + 0.5) = 0.75</td><td>Jaccard（α=β=1）同 Dice（α=β=0.5）嘅推廣；複雜</td></tr>
+      <tr><td>Overlap</td><td>|A∩B| / min(|A|, |B|)</td><td>3 / 4 = 0.75</td><td>較唔受大細影響；大細差好遠時唔好</td></tr>
+      <tr><td>Cosine</td><td>A·B / (‖A‖‖B‖)</td><td>3 / (2 × 2) = 0.75</td><td>高維都好用；<b>唔理向量長度</b></td></tr>
+      <tr><td><b>Hybrid</b></td><td>Monge-Elkan</td><td>對第一個 set 每個元素，用 secondary similarity 搵另一個 set 最高分，再取平均</td><td>—</td><td>處理到不同大小；計算量大，靠揀 secondary function</td></tr>
+    </tbody>
+  </table></div>
+  <p>其他：Tanimoto distance 都係 token-based。Lecture 嘅 embedding 例子：cosine(Jay, Steven) = 0.1897，cosine(Jay, Allie) = 0.3458 → Jay 同 Allie 較似。</p>
+
+  <h4>Levenshtein DP table 點填</h4>
+  <p><code>DP[i][j] = min( DP[i−1][j−1] + (相同 ? 0 : 1),  DP[i−1][j] + 1,  DP[i][j−1] + 1 )</code>：對角 = substitute（或 match 唔使錢）；上面同左邊 = insert 或 delete。第一行、第一列邊個叫 insertion、邊個叫 deletion，<b>視乎擺法</b>（見下面兩個擺法並排）。下面 BUT／ANT 表係老師擺法：ANT（source）喺頂，BUT（target）喺左。</p>
+  <div class="grid2">
+    <div class="card"><h4>Lecture：ANT → BUT（擺法 A，距離 2）</h4>
+      <div class="tw dp"><table>
+        <thead><tr><th></th><th>“”</th><th>A</th><th>N</th><th>T</th></tr></thead>
+        <tbody><tr><th>“”</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>B</th><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><th>U</th><td>2</td><td>2</td><td>2</td><td>3</td></tr><tr><th>T</th><td>3</td><td>3</td><td>3</td><td class="hl">2</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="card"><h4>練習卷：Teh vs The（距離 2）</h4><p class="sub" style="margin:0">Teh 喺左（row）、The 喺頂（column）</p>
+      <div class="tw dp"><table>
+        <thead><tr><th></th><th>“”</th><th>T</th><th>e</th><th>h</th></tr></thead>
+        <tbody><tr><th>“”</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>T</th><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>h</th><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><th>e</th><td>3</td><td>2</td><td>1</td><td class="hl">2</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+
+
+<div class="concept" id="lev">
+<h3>Levenshtein DP：每格睇三個鄰居（兩個擺法並排）</h3>
+<span class="lab">一句講完</span>
+<p>每格 = 「將 source 嘅某個前綴變成 target 嘅某個前綴，最少要幾多步」。每格都係由三個鄰居揀最細，再加今次嗰步：</p>
+<div class="fx">$$D[\text{格}] = \min\begin{cases} D[\nwarrow] + c & \text{對角}\\ D[\uparrow] + 1 & \text{上面}\\ D[\leftarrow] + 1 & \text{左邊}\end{cases}$$</div>
+<div class="fx">$$c = \begin{cases}0 & \text{match}\\ 1 & \text{substitute}\end{cases}$$</div>
+<p>數字點計<b>兩個擺法都一樣</b>，連最後個距離都一樣。唯一唔同嘅係：<b>↑ 同 ← 邊個叫 insert、邊個叫 delete</b>。題目要你寫 traceback 操作名嘅時候先會影響分數。</p>
+
+<span class="lab pic">圖解：兩個擺法並排</span>
+<div class="grid2">
+<figure class="fig"><svg viewBox="0 0 300 250" role="img" aria-label="擺法 A：target 放 row，上面等於 insert" style="max-width:300px">
+<defs><marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<text x="190" y="16" font-weight="700" fill="#0B7472">source（ANT）放 column →</text>
+<text x="22" y="140" font-weight="700" fill="#BF4A14" transform="rotate(-90 22 140)">target（BUT）放 row ↓</text>
+<rect class="bx" x="90" y="40" width="90" height="70"/><rect class="bx" x="180" y="40" width="90" height="70"/>
+<rect class="bx" x="90" y="110" width="90" height="70"/><rect class="ac" x="180" y="110" width="90" height="70"/>
+<text x="135" y="72">↖ 對角</text><text x="135" y="90">match／sub</text>
+<text x="225" y="72">↑ 上面</text><text x="225" y="90" font-weight="700" fill="#BF4A14">+1 insert</text>
+<text x="135" y="142">← 左邊</text><text x="135" y="160" font-weight="700" fill="#0B7472">+1 delete</text>
+<text x="225" y="150" font-weight="700">D[i][j]</text></g>
+<g class="ln"><line x1="160" y1="100" x2="195" y2="125" marker-end="url(#la)"/><line x1="225" y1="96" x2="225" y2="128" marker-end="url(#la)"/><line x1="166" y1="146" x2="196" y2="146" marker-end="url(#la)"/></g>
+<g font-size="11.5" text-anchor="middle"><text x="180" y="205">第一行（頂）= 刪 source 到空 = deletions</text><text x="180" y="222">第一列（左）= 由空砌 target = insertions</text><text x="180" y="242" fill="#566273">rows = len(target)+1，cols = len(source)+1</text></g>
+</svg><figcaption><b>擺法 A：老師 slides（Exam Review p.87–91）＋ L6 code</b><br>↑ = insert、← = delete</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 300 250" role="img" aria-label="擺法 B：source 放 row，上面等於 delete" style="max-width:300px">
+<defs><marker id="lb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<text x="190" y="16" font-weight="700" fill="#BF4A14">target（ARCS）放 column →</text>
+<text x="22" y="140" font-weight="700" fill="#0B7472" transform="rotate(-90 22 140)">source（CART）放 row ↓</text>
+<rect class="bx" x="90" y="40" width="90" height="70"/><rect class="bx" x="180" y="40" width="90" height="70"/>
+<rect class="bx" x="90" y="110" width="90" height="70"/><rect class="ac" x="180" y="110" width="90" height="70"/>
+<text x="135" y="72">↖ 對角</text><text x="135" y="90">match／sub</text>
+<text x="225" y="72">↑ 上面</text><text x="225" y="90" font-weight="700" fill="#0B7472">+1 delete</text>
+<text x="135" y="142">← 左邊</text><text x="135" y="160" font-weight="700" fill="#BF4A14">+1 insert</text>
+<text x="225" y="150" font-weight="700">D[i][j]</text></g>
+<g class="ln"><line x1="160" y1="100" x2="195" y2="125" marker-end="url(#lb)"/><line x1="225" y1="96" x2="225" y2="128" marker-end="url(#lb)"/><line x1="166" y1="146" x2="196" y2="146" marker-end="url(#lb)"/></g>
+<g font-size="11.5" text-anchor="middle"><text x="180" y="205">第一行（頂）= 由空砌 target = insertions</text><text x="180" y="222">第一列（左）= 刪 source 到空 = deletions</text><text x="180" y="242" fill="#566273">rows = len(source)+1，cols = len(target)+1</text></g>
+</svg><figcaption><b>擺法 B：Quiz 2 真卷（CART → ARCS）</b><br>↑ = delete、← = insert</figcaption></figure>
+</div>
+<div class="tw"><table class="nostack"><tr><th></th><th>擺法 A（老師 slides、L6 code）</th><th>擺法 B（Quiz 2 真卷）</th></tr>
+<tr><td>寫喺左邊（rows）</td><td><b>target</b></td><td><b>source</b></td></tr>
+<tr><td>寫喺頂（columns）</td><td><b>source</b></td><td><b>target</b></td></tr>
+<tr><td>↑ 由上面嚟 +1</td><td><b>insert</b>（加一個 target 字母）</td><td><b>delete</b>（刪一個 source 字母）</td></tr>
+<tr><td>← 由左邊嚟 +1</td><td><b>delete</b>（刪一個 source 字母）</td><td><b>insert</b>（加一個 target 字母）</td></tr>
+<tr><td>↖ 對角</td><td colspan="2" class="c">match（+0）／substitute（+1）：兩個擺法一樣</td></tr></table></div>
+
+<span class="lab why">點解會調轉？一條通用規則</span>
+<p>唔使死記兩套。記一句：<b>沿住 source 條軸行一格 = 用走一個 source 字母、冇砌到 target = delete；沿住 target 條軸行一格 = 砌多一個 target 字母 = insert</b>。</p>
+<ul><li>擺法 A：source 寫喺<b>頂</b>（橫排），由左邊格向右行一格（←）= 用走一個 source 字母 = delete；target 寫喺<b>左</b>（直排），由上面格向下行一格（↑）= insert。</li>
+<li>擺法 B：source 寫喺<b>左</b>，所以 ↑ = delete；target 寫喺<b>頂</b>，所以 ← = insert。</li></ul>
+
+<span class="lab eg">考試時點樣由題目字眼判斷（4 步）</span>
+<ol class="steps">
+<li><b>搵 source 同 target</b>：“transform X into Y”、“from X to Y”、“convert X to Y” ⇒ X = source，Y = target。題目直接寫 Source Word／Target Word 就跟佢。</li>
+<li><b>睇表頭</b>：題目俾咗空表就睇 X 寫喺頂（column）定左邊（row）。冇俾表、叫你自己畫，就揀擺法 A（老師擺法），並喺表旁邊寫明「rows = target, cols = source」。</li>
+<li><b>喺表旁邊寫三行</b>：例如擺法 A 寫「↑ = insert，← = delete，↖ = match／sub」。寫完先開始填。</li>
+<li><b>Traceback 由右下角行返去 [0][0]</b>：每步寫坐標 + 操作名 + 邊個字母（例如「D[3][3] → D[2][2]：substitute A→B」），用第 3 步嗰三行對號入座。</li></ol>
+
+<span class="lab eg">例子：Exam Review 嘅 BUT／ANT（擺法 A）</span>
+<p>Slide 寫明 <b>Source Word = ANT（放頂）</b>、<b>Target Word = BUT（放左）</b>，即係將 ANT 變成 BUT。</p>
+<div class="tw dp"><table class="nostack"><tr><th class="c"></th><th class="c">“”</th><th class="c">A</th><th class="c">N</th><th class="c">T</th></tr>
+<tr><th class="c">“”</th><td class="c"><b>0</b></td><td class="c">1</td><td class="c">2</td><td class="c">3</td></tr>
+<tr><th class="c">B</th><td class="c">1</td><td class="c"><b>1</b></td><td class="c">2</td><td class="c">3</td></tr>
+<tr><th class="c">U</th><td class="c">2</td><td class="c">2</td><td class="c"><b>2</b></td><td class="c">3</td></tr>
+<tr><th class="c">T</th><td class="c">3</td><td class="c">3</td><td class="c">3</td><td class="c"><b>2</b></td></tr></table></div>
+<ol class="steps">
+<li>頂行 0,1,2,3 = 將 “”、A、AN、ANT 刪到空要幾多步（slide 標 <b>Deletions</b>）；左列 0,1,2,3 = 由空砌 “”、B、BU、BUT（slide 標 <b>Insertions</b>）。</li>
+<li>計 (U, N) 格：↑ D[1][2] + 1 = 3（AN→B 要 2 步，再 <b>insert</b> U）；← D[2][1] + 1 = 3（A→BU 要 2 步，再 <b>delete</b> N）；↖ D[1][1] + 1 = 2（A→B 1 步，再 substitute N→U）。取最細 = <b>2</b>。</li>
+<li>Traceback：D[3][3] → D[2][2]：match T（+0）；D[2][2] → D[1][1]：substitute N→U；D[1][1] → D[0][0]：substitute A→B。距離 = <b>2</b>。</li></ol>
+
+<span class="lab trap">易錯</span>
+<ul><li>Slide p.90「By deletion」個框嘅說明文字係由「By insertion」框抄過嚟（寫咗 remove N from AN…），<b>唔好跟字，跟 DP index</b>：deletion 嗰條係 ← D[2][1] + 1。</li>
+<li>Slide 標題寫 “BUT to ANT”，但表頭標 Source = ANT。距離數字一樣（Levenshtein 對稱），但操作名會調轉，所以答題時要寫清楚你當邊個係 source。</li>
+<li>Quiz 2 真卷（擺法 B）同 slides（擺法 A）相反。期考如果俾空表，<b>一定先睇表頭</b>。</li></ul>
+
+<span class="lab eg">諗 subproblem 嘅方法</span>
+<p>淨係諗<b>最後一個字母</b>點處理：substitute／match 就兩邊都剪走最尾（對角格）；delete 就只剪 source；insert 就只剪 target。剩低嗰部分就係 table 已經計好嘅細題目，再加今次嗰步嘅 0 或 1。</p>
+</div>
+
+<div class="concept" id="jacbit">
+<h3>Jaccard 用 bit vector 計 + Jaccard distance（L6 p.18）</h3>
+<div class="tw"><table class="nostack"><tr><th></th><th>bit vector</th><th class="c">1 嘅數目</th></tr>
+<tr><td>A</td><td><code>1 0 0 1 0 1 0 0</code></td><td class="c">3</td></tr>
+<tr><td>B</td><td><code>1 1 0 1 1 0 1 0</code></td><td class="c">5</td></tr>
+<tr><td>A AND B</td><td><code>1 0 0 1 0 0 0 0</code></td><td class="c"><b>2</b></td></tr>
+<tr><td>A OR B</td><td><code>1 1 0 1 1 1 1 0</code></td><td class="c"><b>6</b></td></tr></table></div>
+<div class="fx">$$J(A,B) = \frac{\lVert A \cap B \rVert}{\lVert A \cup B \rVert} = \frac{2}{6} = 0.33$$</div>
+<div class="fx">$$\text{Jaccard distance} = 1 - J = 0.67$$</div>
+<p>每一格代表一個 token 喺唔喺個 set 入面；AND = intersection，OR = union。（Python 核對）</p>
+</div>
+
+<div class="concept" id="simcode">
+<h3>每個相似度指標嘅 PySpark 寫法（L6 p.6、19–25、31）</h3>
+<p>Token-based 嘅都係先 <code>set(text.split(" "))</code>，再 <code>sc.parallelize</code> 變 RDD：</p>
+<div class="tw"><table class="stack"><tr><th>指標</th><th>RDD 一行</th><th>“quick brown fox” vs “quick brown dog”</th></tr>
+<tr><td>Jaccard</td><td><code>rdd1.intersection(rdd2).count() / float(rdd1.union(rdd2).distinct().count())</code></td><td>3 / 5 = 0.6</td></tr>
+<tr><td>Sørensen-Dice</td><td><code>2.0 * rdd1.intersection(rdd2).count() / (rdd1.count() + rdd2.count())</code></td><td>6 / 8 = 0.75</td></tr>
+<tr><td>Tversky（α = β = 0.5）</td><td><code>i / (i + alpha * rdd1.subtract(rdd2).count() + beta * rdd2.subtract(rdd1).count())</code></td><td>3 / (3 + 0.5 + 0.5) = 0.75</td></tr>
+<tr><td>Overlap</td><td><code>rdd1.intersection(rdd2).count() / min(rdd1.count(), rdd2.count())</code></td><td>3 / 4 = 0.75</td></tr>
+<tr><td>Hamming</td><td>DataFrame + UDF：<code>sum(e1 != e2 for e1, e2 in zip(str1, str2))</code>，長度唔同就 raise ValueError</td><td>taking vs making = 1；dump vs puma = 2</td></tr>
+<tr><td>Cosine</td><td><code>Tokenizer → CountVectorizer → Normalizer</code>，再 <code>crossJoin</code> 自己 + UDF <code>a.dot(b) / (a.norm(2) * b.norm(2))</code></td><td>0.75</td></tr></table></div>
+<span class="lab trap">易錯</span>
+<ul><li>Jaccard 嘅 union 要加 <code>.distinct()</code>：RDD 嘅 <code>union</code> 唔會自動去重複。</li>
+<li>Tversky 嘅 \(X \setminus Y\) 用 <code>subtract</code>，兩個方向各計一次。</li>
+<li>Cosine 用 <code>crossJoin</code>（每對都比），所以輸出有 (0,0)=1.0、(0,1)=0.75、(1,0)=0.75、(1,1)=1.0。</li></ul>
+</div>
+<div class="warn"><b>Levenshtein 擺法提醒</b>老師 slides 同 L6 code：<b>target 放 row、source 放 column，↑ = insert、← = delete</b>。Quiz 2 真卷：<b>source 放 row，↑ = delete、← = insert</b>。通用規則：沿 source 軸行 = delete，沿 target 軸行 = insert。開始之前喺表旁邊寫低三行。</div>
+
+<h2 id="emb">六、L6 Word embedding</h2>
+<div class="key"><b>一分鐘重點</b><ul>
+<li><b>老師（Exam Review）：skip-gram 用 center word 做 input → 用 center word embedding；CBOW 用 context word 做 input → 用 context word embedding</b>。冇數學，唔考公式（見 <a href="#sgcbow">概念卡</a>）。</li>
+<li>Word embedding = 每個字一個 dense 低維向量，意思近嘅字向量近。</li>
+<li>T06 notebook 係 <b>CBOW</b>：(1000, 8) → Embedding (1000, 8, 25) → mean (1000, 25) → softmax (1000, V)。</li>
+<li>Skip-gram：center 估 context；CBOW：context 估 center。Hidden layer node 數 = d，output = V。</li>
+<li>SGNS 將 softmax 變二元分類（1 正例 + k 負例），快好多；兩個 model 都用 NLL 做 loss。</li></ul></div>
+
+  
+  <div class="grid2">
+    <div class="card"><h4>字嘅意思</h4>
+      <ul>
+        <li><b>Lemma</b>：break, breaks, broke, broken, breaking 共用 lemma “break”</li>
+        <li><b>Synonymy</b>：couch／sofa、car／automobile（完全同義好少）</li>
+        <li><b>Similarity</b> vs <b>relatedness</b>：couch／sofa 相似；couch／pillow 只係有關聯</li>
+        <li><b>Antonymy</b>：只喺一個特徵相反：long／short、rise／fall</li>
+      </ul>
+    </div>
+    <div class="card"><h4>Semantic feature space</h4>
+      <ul>
+        <li>用特徵（cuteness、size；gender、age、royalty）表示字，用 Euclidean distance 比較</li>
+        <li>Analogy：king − man + woman：[1,8,8] − [1,7,0] + [9,7,0] = <b>[9,8,8]</b> ≈ queen</li>
+        <li>手動設計特徵唔可行 → 由大量文字自動學，typical 300 維</li>
+      </ul>
+    </div>
+  </div>
+  <ul>
+    <li><b>Distributional hypothesis</b>：喺相似上下文出現嘅字意思相似。Harris（1954）：oculist 同 eye-doctor 出現喺差唔多嘅環境；Firth（1957）：“You shall know a word by the company it keeps.”</li>
+    <li><b>One-hot 嘅問題</b>：cat 同 feline 嘅 one-hot cosine = 0，捉唔到相似。Embedding 將每個字變成 continuous dense vector，意思近嘅字喺空間入面距離近。</li>
+  </ul>
+
+  <h4>Skip-gram vs CBOW（Word2Vec, Mikolov 2013）</h4>
+  <figure>
+    <div class="diawrap">
+      <svg class="dia w700" viewBox="0 0 720 200" role="img" aria-labelledby="sg-t">
+        <title id="sg-t">Skip-gram uses the centre word "loves" to predict the context words; CBOW uses the context words to predict "loves"</title>
+        <defs><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah a"/></marker></defs>
+        <text x="20" y="24" class="h">Skip-gram：center → context</text>
+        <g class="mono">
+          <rect x="20" y="70" width="64" height="30" rx="5" class="fmap"/><text x="52" y="90" text-anchor="middle">the</text>
+          <rect x="90" y="70" width="64" height="30" rx="5" class="fmap"/><text x="122" y="90" text-anchor="middle">man</text>
+          <rect x="160" y="70" width="64" height="30" rx="5" class="facc"/><text x="192" y="90" text-anchor="middle" class="tacc">loves</text>
+          <rect x="230" y="70" width="64" height="30" rx="5" class="fmap"/><text x="262" y="90" text-anchor="middle">his</text>
+          <rect x="300" y="70" width="64" height="30" rx="5" class="fmap"/><text x="332" y="90" text-anchor="middle">son</text>
+        </g>
+        <path d="M180 68 Q 120 30 60 66" class="arr a" marker-end="url(#ahs)"/>
+        <path d="M186 68 Q 154 46 126 66" class="arr a" marker-end="url(#ahs)"/>
+        <path d="M198 68 Q 230 46 258 66" class="arr a" marker-end="url(#ahs)"/>
+        <path d="M204 68 Q 264 30 324 66" class="arr a" marker-end="url(#ahs)"/>
+        <text x="20" y="130" class="small">P(the|loves)·P(man|loves)·P(his|loves)·P(son|loves)</text>
+        <text x="20" y="150" class="small">Final embedding 用 center 向量 V</text>
+        <path d="M374 20 L374 180" class="dash"/>
+        <text x="390" y="24" class="h">CBOW：context → center</text>
+        <g class="mono">
+          <rect x="390" y="70" width="64" height="30" rx="5" class="fmap"/><text x="422" y="90" text-anchor="middle">the</text>
+          <rect x="460" y="70" width="64" height="30" rx="5" class="fmap"/><text x="492" y="90" text-anchor="middle">man</text>
+          <rect x="530" y="70" width="64" height="30" rx="5" class="facc"/><text x="562" y="90" text-anchor="middle" class="tacc">loves</text>
+          <rect x="600" y="70" width="64" height="30" rx="5" class="fmap"/><text x="632" y="90" text-anchor="middle">his</text>
+          <rect x="670" y="70" width="44" height="30" rx="5" class="fmap"/><text x="692" y="90" text-anchor="middle">son</text>
+        </g>
+        <path d="M420 104 Q 480 150 546 104" class="arr a" marker-end="url(#ahs)"/>
+        <path d="M492 104 Q 522 130 552 104" class="arr a" marker-end="url(#ahs)"/>
+        <path d="M632 104 Q 602 130 572 104" class="arr a" marker-end="url(#ahs)"/>
+        <path d="M692 104 Q 636 150 578 104" class="arr a" marker-end="url(#ahs)"/>
+        <text x="390" y="170" class="small">P(loves | the, man, his, son)：context 向量取平均</text>
+        <text x="390" y="190" class="small">Final embedding 通常用 context 向量</text>
+      </svg>
+    </div>
+    <figcaption>圖 3：window m = 2 嘅例子 “since the man loves his son so much”。</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Skip-gram</th><th>CBOW</th></tr></thead>
+    <tbody>
+      <tr><td>Input → Output</td><td>Center word → 每個 context word</td><td>所有 context words → center word</td></tr>
+      <tr><td>假設</td><td>① 每個 window 係 i.i.d. 樣本 ② 俾定 center，context words 條件獨立 ③ 唔理 context 位置（前 1 位、後 2 位一樣處理）</td><td>① window i.i.d. ② 每個 context word 用同一方法處理，唔理位置</td></tr>
+      <tr><td>Loss</td><td><code>J(θ) = −Σₜ Σ₋ₘ≤ⱼ≤ₘ, ⱼ≠0 log P(wₜ₊ⱼ | wₜ)</code>（negative log likelihood）</td><td><code>J(θ) = −Σₜ log P(wₜ | wₜ₋ₘ, …, wₜ₊ₘ)</code></td></tr>
+      <tr><td>模型</td><td><code>P(o|c) = exp(u_o·v_c) / Σₖ exp(u_k·v_c)</code>（softmax）</td><td>用 <code>(1/2m)(v_o1 + … + v_o2m)</code> 平均再同 <code>u_c</code> 做 dot product + softmax</td></tr>
+      <tr><td>每個字兩個向量</td><td>用 center 向量 <b>V</b> 做 embedding；context 向量 U 只喺訓練用</td><td>通常用 context 向量做 embedding</td></tr>
+      <tr><td>T06 Keras 實作</td><td>—</td><td><code>Embedding(vocab, dim)</code> → <code>Lambda(mean)</code> → <code>Dense(vocab, softmax)</code>，loss = categorical cross-entropy，optimizer = Adam；PAD = index 0、UNK = 1</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Lecture 數字例子</b>：one-hot × W 等於揀出 W 嘅某一行（lookup table），例如 “passes” → v_c = [0.1, 0.2, 0.7]；乘 W′ 得 logits，softmax 後 loss = −log(0.155065) = 0.8095。CBOW example：W 兩行 (0.38, 0.42) 同 (−0.11, 0.1) 取平均 → h = (0.135, 0.26)，softmax 後 P(sit) = 0.2626，loss = −log(0.2626)。</p>
+
+  <h4>SGNS 同 GloVe</h4>
+  <div class="grid2">
+    <div class="card"><h4>Skip-gram with Negative Sampling</h4>
+      <ul>
+        <li><b>問題</b>：softmax 分母要加總成個 vocabulary V（可以好大），好慢</li>
+        <li><b>做法</b>：變成 <b>binary logistic regression</b>：(center, 真 context) → y = 1；(center, 隨機抽嘅字) → y = 0</li>
+        <li><code>P(y=1|c,o) = σ(u_o·v_c) = 1/(1+e^(−u_o·v_c))</code></li>
+        <li>點解要 negative：淨係有 positive，模型只要將 dot product 調到好大就「作弊」令 loss 變細</li>
+        <li>每個 positive 抽 k 個 negative：<code>J = −log σ(u_o·v_c) − Σ log(1 − σ(u_k·v_c))</code></li>
+      </ul>
+    </div>
+    <div class="card"><h4>GloVe（Stanford）</h4>
+      <ul>
+        <li>Global Vectors：先建 <b>co-occurrence count matrix</b>（V × V，好高維）</li>
+        <li>用 matrix factorization 分解成低維 embedding</li>
+        <li>好處：好快；捉到 word2vec（只睇 batch 入面嘅 window）睇唔到嘅 <b>global statistics</b></li>
+        <li>但一般 word2vec 效果較好</li>
+      </ul>
+    </div>
+  </div>
+
+<div class="concept" id="sgcbow">
+<h3>Skip-gram vs CBOW：input 係咩字、最後用邊個 embedding <span class="tag t-must">老師話好重要</span> <span class="tag t-skip">唔考公式</span></h3>
+<span class="lab">一句講完</span>
+<ul><li><b>Skip-gram</b>：用 <b>center word 做 input</b>，估佢周圍嘅 context word；最後用嘅係 <b>center word embedding</b>。</li>
+<li><b>CBOW</b>：用 <b>context word 做 input</b>（幾個字平均），估中間嗰個 center word；最後用嘅係 <b>context word embedding</b>。</li></ul>
+<span class="lab why">由零講起</span>
+<ol class="steps">
+<li><b>Embedding 係咩</b>：一個 \(V \times d\) 嘅表（V = 字典有幾多個字，d = 向量長度，例如 25）。每個字對應一行，嗰一行就係佢嘅 word vector。</li>
+<li><b>Window</b>：揀一個中間字（center），左右各 m 個字（window size = m）係佢嘅 context。</li>
+<li><b>Input 一定係揭表攞 vector</b>：input 字變 one-hot，乘個表就係「揭出嗰行」。所以<b>邊啲字做 input，個表就係學嗰種字嘅 embedding</b>。</li>
+<li>Word2Vec 其實每個字有兩套 vector：一套喺 input 嗰邊、一套喺 output 嗰邊。訓練完我哋<b>留低 input 嗰邊</b>個表。</li>
+<li>所以：skip-gram input = center → 留低嘅係 <b>center word embedding</b>；CBOW input = context → 留低嘅係 <b>context word embedding</b>。</li></ol>
+<span class="lab pic">圖解（句子：the quick <b>brown</b> fox jumps，window size m = 2）</span>
+<figure class="fig"><svg viewBox="0 0 340 400" role="img" aria-label="skip-gram vs CBOW" style="max-width:340px">
+<defs><marker id="sgm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15202B"/></marker></defs>
+<g font-size="12">
+<text x="170" y="16" text-anchor="middle" font-weight="700">Skip-gram：center → context</text>
+<rect class="ac" x="20" y="55" width="80" height="34" rx="8"/><text x="60" y="76" text-anchor="middle" font-weight="700">brown</text>
+<text x="60" y="104" text-anchor="middle" class="small">input = center</text>
+<line class="ln" x1="100" y1="72" x2="128" y2="72" marker-end="url(#sgm)"/>
+<rect class="hl" x="131" y="45" width="78" height="54" rx="8"/><text x="170" y="67" text-anchor="middle">center</text><text x="170" y="84" text-anchor="middle">embedding</text>
+<line class="ln" x1="209" y1="72" x2="230" y2="72" marker-end="url(#sgm)"/>
+<g text-anchor="middle"><rect class="bx" x="234" y="26" width="90" height="22" rx="6"/><text x="279" y="41">the</text>
+<rect class="bx" x="234" y="51" width="90" height="22" rx="6"/><text x="279" y="66">quick</text>
+<rect class="bx" x="234" y="76" width="90" height="22" rx="6"/><text x="279" y="91">fox</text>
+<rect class="bx" x="234" y="101" width="90" height="22" rx="6"/><text x="279" y="116">jumps</text></g>
+<text x="279" y="140" text-anchor="middle" class="small">softmax 估 context</text>
+<text x="170" y="163" text-anchor="middle" class="small">訓練 pair：(brown, the) (brown, quick)</text><text x="170" y="178" text-anchor="middle" class="small">(brown, fox) (brown, jumps)</text>
+<line class="dash" x1="10" y1="188" x2="330" y2="188"/>
+<text x="170" y="214" text-anchor="middle" font-weight="700">CBOW：context → center</text>
+<g text-anchor="middle"><rect class="ac" x="15" y="228" width="80" height="22" rx="6"/><text x="55" y="243">the</text>
+<rect class="ac" x="15" y="253" width="80" height="22" rx="6"/><text x="55" y="268">quick</text>
+<rect class="ac" x="15" y="278" width="80" height="22" rx="6"/><text x="55" y="293">fox</text>
+<rect class="ac" x="15" y="303" width="80" height="22" rx="6"/><text x="55" y="318">jumps</text></g>
+<text x="55" y="342" text-anchor="middle" class="small">input = context</text>
+<line class="ln" x1="95" y1="276" x2="120" y2="276" marker-end="url(#sgm)"/>
+<rect class="hl" x="123" y="240" width="88" height="72" rx="8"/><text x="167" y="262" text-anchor="middle">context</text><text x="167" y="279" text-anchor="middle">embedding</text><text x="167" y="300" text-anchor="middle" class="small">平均 × 1/(2m)</text>
+<line class="ln" x1="211" y1="276" x2="234" y2="276" marker-end="url(#sgm)"/>
+<rect class="bx" x="237" y="262" width="90" height="30" rx="6"/><text x="282" y="282" text-anchor="middle" font-weight="700">brown</text>
+<text x="282" y="310" text-anchor="middle" class="small">softmax 估 center</text>
+<text x="170" y="372" text-anchor="middle" class="small">訓練樣本：([the, quick, fox, jumps] → brown)</text>
+<text x="170" y="392" text-anchor="middle" class="small">紅 = input 字；綠 = 最後留低用嘅 embedding 表</text></g>
+</svg><figcaption>Input 喺邊，用嘅 embedding 就叫咩名：skip-gram 用 center、CBOW 用 context</figcaption></figure>
+<div class="tw"><table class="nostack"><tr><th></th><th>Skip-gram</th><th>CBOW</th></tr>
+<tr><td>Input</td><td>1 個 center word</td><td>2m 個 context word（平均）</td></tr>
+<tr><td>估咩</td><td>每個 context word</td><td>center word</td></tr>
+<tr><td>用邊個 embedding</td><td><b>center word embedding</b></td><td><b>context word embedding</b></td></tr>
+<tr><td>一個 window 出幾多個訓練樣本</td><td>2m 個 pair</td><td>1 個</td></tr>
+<tr><td>T06 notebook</td><td>—</td><td>✓（<a href="#cbow">見下面</a>）</td></tr></table></div>
+<span class="lab trap">易錯</span>
+<ul><li>唔好調轉：記住「<b>input 係咩字，就用咩字嘅 embedding</b>」。</li>
+<li>CBOW 平均嗰度係 \(1/(2m)\)，m 係<b>每邊</b>幾多個字；m = 2 就係 4 個 context 字平均。</li>
+<li>老師講 embedding 部分<b>唔考數學公式</b>，考概念：window、window size、input／output、用邊個 embedding、softmax 估機率、SGNS（sigmoid、多類變二元、positive vs negative sample）。</li></ul>
+</div>
+
+<div class="concept" id="cbow">
+<h3>T06 個 model 其實係 CBOW：window code 同每層 shape</h3>
+<span class="lab">一句講完</span>
+<p>Notebook 用 <b>context 字估 center 字</b>，存做 <code>cbow.csv</code>，所以係 <b>CBOW</b>（唔係 skip-gram）。</p>
+<pre><code>w = 4                                   # 每邊 4 個字 ⇒ window = 9 個字（出界補 PAD）
+def windows_to_batch(batch_windows):
+    w = batch_windows.shape[1] // 2     # 9 // 2 = 4
+    X, Y = [], []
+    for window in batch_windows:
+        X.append(np.concatenate((window[:w], window[w+1:])))   # 前 4 + 後 4 = 8 個 context id
+        Y.append(window[w])                                    # 中間嗰個 = center
+    Y = ku.to_categorical(Y, vocab_size)                       # center 變 one-hot
+    return np.array(X), Y
+
+model = Sequential()
+model.add(Embedding(input_dim=vocab_size, output_dim=25))
+model.add(Lambda(lambda x: tf.reduce_mean(x, axis=1), output_shape=(25,)))
+model.add(Dense(vocab_size, activation="softmax"))</code></pre>
+<span class="lab pic">每層 tensor shape（batch_size = 1000、dim = 25）</span>
+<div class="mflow">
+<div class="mfcol"><div class="fb">X：(1000, 8)<br>8 個 context word id</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb hl2">Embedding：(1000, 8, 25)<br>每個 id 變 25 維</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb">reduce_mean(axis=1)：(1000, 25)<br>8 個 vector 平均 = hidden</div></div><div class="mfarr"></div>
+<div class="mfcol"><div class="fb ac2">Dense softmax：(1000, V)<br>每個字做 center 嘅機率</div></div></div>
+<div class="tw"><table class="stack"><tr><th>層</th><th>參數數目</th></tr>
+<tr><td>Embedding</td><td>\(V \times 25\)（就係我哋要嘅 word vectors）</td></tr>
+<tr><td>Lambda（mean）</td><td>0（冇參數）</td></tr>
+<tr><td>Dense</td><td>\(25 \times V + V\)（weight + bias）</td></tr></table></div>
+<span class="lab trap">易錯</span>
+<ul><li><code>window[:w]</code> 同 <code>window[w+1:]</code> 跳過咗 <code>window[w]</code>（center），fill-in 最常挖呢三個位。</li>
+<li><code>axis=1</code> 收埋嘅係「8 個 context」嗰維，唔係 batch（axis 0）亦唔係 dim（axis 2）。</li>
+<li>Loss 用 <code>categorical_crossentropy</code>，因為 Y 係 one-hot。</li>
+<li><b>T6 notebook analogy 寫反咗</b>：<code>('man','king','woman','queen')</code> 計 \(v_1 - v_2 + v_3\) = man − king + woman；正確係 <b>king − man + woman ≈ queen</b>（跟 slide）。</li></ul>
+</div>
+<h3>NLL 同 SGNS（2026s2 Q4b、c）</h3>
+<div class="tw"><table><tr><th>概念</th><th>重點</th></tr>
+<tr><td><b>點解用 Negative Log-Likelihood</b></td><td>Skip-gram 同 CBOW 都係俾每個字一個<b>機率</b>（softmax）。訓練目標係令真實 context／center 字嘅機率最大。將所有機率相乘再取 log，相乘變相加（數值穩定、易微分）；加負號將「最大化 likelihood」變成「最小化 loss」，可以用 gradient descent。</td></tr>
+<tr><td><b>SGNS 目的</b></td><td>完整 softmax 每步要計成個 vocabulary（幾十萬字），好慢。SGNS 將問題變成<b>二元分類</b>：真 context 字（正例）vs k 個隨機抽嘅字（負例），每步只更新 k+1 個字嘅 vector，快好多，效果仍然好。</td></tr>
+<tr><td>Word2Vec 嘅限制</td><td>一個字一個固定 vector（一字多義撈埋一齊）；只睇 context，反義詞（increased／decreased）會好似；冇見過嘅字（OOV）冇 vector → 用 subword（BPE、FastText）。</td></tr></table></div>
+
+<h2 id="past">七、Past paper 全答</h2>
+<p>以下係 Practice Quiz 2 嘅題目，其中 BPE 同 Levenshtein 係 2026s2 原題，Skip-gram／CBOW 係 2025s1 原題。Revision Qs 嘅 shoe／sock 同 Word2Vec 問題喺 <a href="index.html#rq">總覽 RQ2、RQ3</a>。</p>
+<div class="practice">
+    <div class="src">Practice Quiz 2 · Q2(a) · 老師話係去年 Sem 2 期考原題</div>
+    <p>Demonstrate the iterative steps (such as in Byte Pair Encoding) required to reduce <code>"apple pen apple pen pineapple pen"</code> to exactly 10 tokens. You may use <code>&lt;_&gt;</code> to represent spaces or word boundaries.</p>
+  </div>
+<div class="practice">
+    <div class="src">Practice Quiz 2 · Q2(b)</div>
+    <p>Doc 1: Kelvin enjoys playing football · Doc 2: Kelvin enjoys food · Doc 3: Kelvin enjoys playing. Compute TF-IDF of each word in each document (IDF = log((No. of Doc + 1)/(No. of Doc containing the word + 1)), TF without normalization), and explain three shortcomings of TF-IDF with examples.</p>
+  </div>
+<div class="practice">
+    <div class="src">Practice Quiz 2 · Q3（老師講：fill in 5×5 嘅 DP table、Te → Th 嘅所有操作、成句嘅距離）</div>
+    <p>(i) Fill the 5×5 Levenshtein DP table for “Teh” and “The”. (ii) Show all possible operations to transform “Te” → “Th” using DP[2][3], DP[2][2], DP[3][2]. (iii) Compute the Levenshtein distance for “Teh hero save” vs “The hero saves”.</p>
+  </div>
+<div class="practice">
+    <div class="src">Practice Quiz 2 · Q4 · 同 DSAI4205 2025/26 Sem 1 期考 Q2 一模一樣</div>
+    <p>Subtitle text “The hero saves the day”, window size m = 1. (a) Using PAD for padding, generate ALL Skip-gram training windows. (b) A CBOW model predicts the centre word “hero”, m = 1, embedding dimension d = 2. Draw the high-level network: input embedding layer, hidden layer (number of nodes), projection layer, output layer and data-flow arrows.</p>
+  </div>
+
+<h2 id="drill">八、計數 drill</h2>
+<div class="practice">
+    <span class="src">BPE · 用 lecture 嘅 hug／pug 字</span>
+    <h4>題 1：將 “hug pug hug pun bun hug” 減到 9 個 token</h4>
+    <p>Use <code>&lt;_&gt;</code> as the end-of-word marker. Show each merge, its frequency and the total number of tokens.</p>
+    <details class="ans"><summary>睇答案</summary><div>
+      <p>字頻：hug ×3、pug ×1、pun ×1、bun ×1。起點：<code>h u g &lt;_&gt;</code> 等，總 token = 6 × 4 = <b>24</b>。</p>
+      <div class="tw"><table>
+        <thead><tr><th>步</th><th>合併</th><th>次數</th><th>結果</th><th>總數</th></tr></thead>
+        <tbody class="num">
+          <tr><td>1</td><td><code>u g → ug</code></td><td>4</td><td class="brk"><code>h ug &lt;_&gt;</code>、<code>p ug &lt;_&gt;</code>、<code>p u n &lt;_&gt;</code>、<code>b u n &lt;_&gt;</code></td><td>20</td></tr>
+          <tr><td>2</td><td><code>ug &lt;_&gt; → ug&lt;_&gt;</code></td><td>4</td><td class="brk"><code>h ug&lt;_&gt;</code>、<code>p ug&lt;_&gt;</code></td><td>16</td></tr>
+          <tr><td>3</td><td><code>h ug&lt;_&gt; → hug&lt;_&gt;</code></td><td>3</td><td class="brk"><code>hug&lt;_&gt;</code></td><td>13</td></tr>
+          <tr><td>4</td><td><code>u n → un</code></td><td>2</td><td class="brk"><code>p un &lt;_&gt;</code>、<code>b un &lt;_&gt;</code></td><td>11</td></tr>
+          <tr><td>5</td><td><code>un &lt;_&gt; → un&lt;_&gt;</code></td><td>2</td><td class="brk"><code>p un&lt;_&gt;</code>、<code>b un&lt;_&gt;</code></td><td><b>9</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>最後：<code>hug&lt;_&gt; | p ug&lt;_&gt; | hug&lt;_&gt; | p un&lt;_&gt; | b un&lt;_&gt; | hug&lt;_&gt;</code> = 1+2+1+2+2+1 = 9。第 1 步 <code>u g</code> 同 <code>g &lt;_&gt;</code> 都係 4 次，揀邊個都得。</p>
+    </div></details>
+  </div>
+<div class="practice">
+    <span class="src">TF-IDF · 有 TF = 2 嘅情況</span>
+    <h4>題 2：三份文件嘅 TF-IDF</h4>
+    <p>D1: big data needs big compute · D2: big data needs spark · D3: spark compute is fast. Use IDF = ln((N+1)/(df+1)), raw TF.</p>
+    <details class="ans"><summary>睇答案</summary><div>
+      <div class="tw"><table>
+        <thead><tr><th>Word</th><th>df</th><th>IDF</th><th>D1</th><th>D2</th><th>D3</th></tr></thead>
+        <tbody class="num">
+          <tr><td>big</td><td>2</td><td>ln(4/3) = 0.2877</td><td>TF 2 → <b>0.5754</b></td><td>0.2877</td><td>0</td></tr>
+          <tr><td>data</td><td>2</td><td>0.2877</td><td>0.2877</td><td>0.2877</td><td>0</td></tr>
+          <tr><td>needs</td><td>2</td><td>0.2877</td><td>0.2877</td><td>0.2877</td><td>0</td></tr>
+          <tr><td>compute</td><td>2</td><td>0.2877</td><td>0.2877</td><td>0</td><td>0.2877</td></tr>
+          <tr><td>spark</td><td>2</td><td>0.2877</td><td>0</td><td>0.2877</td><td>0.2877</td></tr>
+          <tr><td>is</td><td>1</td><td>ln(4/2) = 0.6931</td><td>0</td><td>0</td><td>0.6931</td></tr>
+          <tr><td>fast</td><td>1</td><td>0.6931</td><td>0</td><td>0</td><td>0.6931</td></tr>
+        </tbody>
+      </table></div>
+      <p>留意 “is” 係 stop word，但因為只喺一份文件出現，TF-IDF 反而最高：又一個 TF-IDF 缺點，所以實際應用會先做 stop words removal。</p>
+    </div></details>
+  </div>
+<div class="practice">
+    <span class="src">Levenshtein · 長度唔同</span>
+    <h4>題 3：“SPARK” → “SPAM”</h4>
+    <p>Fill the DP table (source SPARK across the top, target SPAM down the side) and give the distance and the operations.</p>
+    <details class="ans"><summary>睇答案</summary><div>
+      <div class="tw dp" style="max-width:420px"><table>
+        <thead><tr><th></th><th>“”</th><th>S</th><th>P</th><th>A</th><th>R</th><th>K</th></tr></thead>
+        <tbody>
+          <tr><th>“”</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><th>S</th><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+          <tr><th>P</th><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><th>A</th><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td></tr>
+          <tr><th>M</th><td>4</td><td>3</td><td>2</td><td>1</td><td>1</td><td class="hl">2</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>距離 = 2</b>：SPA 相同（0）→ R 換成 M（substitute）→ 刪 K（delete）。Hamming distance 用唔到，因為兩個字長度唔同。</p>
+    </div></details>
+  </div>
+<div class="practice">
+    <span class="src">Skip-gram · m = 2</span>
+    <h4>題 4：“big data needs spark”，m = 2，用 PAD</h4>
+    <p>Generate all skip-gram windows and count the (center, context) pairs. Then state the CBOW input and output when predicting “needs”.</p>
+    <details class="ans"><summary>睇答案</summary><div>
+      <div class="tw"><table>
+        <thead><tr><th>Center</th><th>Window</th><th>Pairs</th></tr></thead>
+        <tbody>
+          <tr><td>big</td><td>[PAD, PAD, <b>big</b>, data, needs]</td><td>(big, PAD) ×2、(big, data)、(big, needs)</td></tr>
+          <tr><td>data</td><td>[PAD, big, <b>data</b>, needs, spark]</td><td>(data, PAD)、(data, big)、(data, needs)、(data, spark)</td></tr>
+          <tr><td>needs</td><td>[big, data, <b>needs</b>, spark, PAD]</td><td>(needs, big)、(needs, data)、(needs, spark)、(needs, PAD)</td></tr>
+          <tr><td>spark</td><td>[data, needs, <b>spark</b>, PAD, PAD]</td><td>(spark, data)、(spark, needs)、(spark, PAD) ×2</td></tr>
+        </tbody>
+      </table></div>
+      <p>4 個 window × 2m = 4 → <b>16 個 pair</b>（唔計 PAD 嘅話得 10 個）。CBOW 預測 “needs”：input = big、data、spark、PAD 四個 one-hot，經同一個 W 查 embedding 再取平均（hidden 有 d 個 node），output = V 個 node 嘅 softmax，target = needs。</p>
+    </div></details>
+  </div>
+<div class="practice">
+    <span class="src">相似度公式</span>
+    <h4>題 5：“the quick brown fox jumps” vs “the lazy brown dog jumps”</h4>
+    <p>Compute Jaccard, Dice, Overlap, Tversky (α = β = 0.5) and cosine (binary word vectors). Also give the Hamming distance of “spark” and “shark”.</p>
+    <details class="ans"><summary>睇答案</summary><div>
+      <p>A = {the, quick, brown, fox, jumps}，B = {the, lazy, brown, dog, jumps}；A∩B = {the, brown, jumps} → 3；A∪B = 7；|A| = |B| = 5。</p>
+      <div class="tw"><table>
+        <thead><tr><th>方法</th><th>計法</th><th>答案</th></tr></thead>
+        <tbody class="num">
+          <tr><td>Jaccard</td><td>3 / 7</td><td>0.4286</td></tr>
+          <tr><td>Dice</td><td>2×3 / (5+5)</td><td>0.6</td></tr>
+          <tr><td>Overlap</td><td>3 / min(5,5)</td><td>0.6</td></tr>
+          <tr><td>Tversky</td><td>3 / (3 + 0.5×2 + 0.5×2)</td><td>0.6</td></tr>
+          <tr><td>Cosine</td><td>3 / (√5 × √5)</td><td>0.6</td></tr>
+          <tr><td>Hamming spark／shark</td><td>只有 p ≠ h</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p>規律：兩個 set 一樣大細時，Dice = Overlap = Tversky(0.5, 0.5) = binary cosine；Jaccard 一定最細。</p>
+    </div></details>
+  </div>
+<div class="practice">
+    <span class="src">Embedding · cosine 同 analogy</span>
+    <h4>題 6：計 cosine 同 analogy</h4>
+    <p>(a) cosine of u = [1, 2, 2] and v = [2, 0, 1]. (b) With king = [1, 8, 8], man = [1, 7, 0], woman = [9, 7, 0], compute king − man + woman.</p>
+    <details class="ans"><summary>睇答案</summary><div>
+      <p>(a) u·v = 2 + 0 + 2 = 4；‖u‖ = √9 = 3；‖v‖ = √5 ≈ 2.236 → cosine = 4 / 6.708 ≈ <b>0.596</b>。</p>
+      <p>(b) [1−1+9, 8−7+7, 8−0+0] = <b>[9, 8, 8]</b>，最近嘅字係 queen（lecture 例子）。</p>
+    </div></details>
+  </div>
+<div class="practice"><span class="src">Levenshtein · 期考格式（6×6、index 1 係空字串）· 擺法 B（Quiz 2 真卷）</span>
+<h4>題 7：X = “CART”（source，row）→ Y = “ARCS”（target，column）</h4>
+<p>Quiz 2 真題。填表，再由 D[5][5] 倒退返 D[1][1]，每步寫坐標同操作。</p>
+<details class="ans"><summary>睇答案</summary><div>
+<div class="tw dp"><table><tr><th class="c">idx</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr>
+<tr><th class="c">0</th><td></td><td class="c">‘’</td><td class="c">A</td><td class="c">R</td><td class="c">C</td><td class="c">S</td></tr>
+<tr><th class="c">1</th><td class="c">‘’</td><td class="c"><b>0</b></td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">4</td></tr>
+<tr><th class="c">2</th><td class="c">C</td><td class="c"><b>1</b></td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">3</td></tr>
+<tr><th class="c">3</th><td class="c">A</td><td class="c">2</td><td class="c"><b>1</b></td><td class="c">2</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><th class="c">4</th><td class="c">R</td><td class="c">3</td><td class="c">2</td><td class="c"><b>1</b></td><td class="c">2</td><td class="c">3</td></tr>
+<tr><th class="c">5</th><td class="c">T</td><td class="c">4</td><td class="c">3</td><td class="c">2</td><td class="c"><b>2</b></td><td class="c"><b>3</b></td></tr></table></div>
+<p>距離 = 3：D[5][5]→D[5][4] insert S；D[5][4]→D[4][3] substitute T→C；D[4][3]→D[3][2] match R；D[3][2]→D[2][1] match A；D[2][1]→D[1][1] delete C。即 CART → ART → ARC → ARCS。D[5][5] 對角都係 3（substitute T→S，再 insert C），屬打和。</p>
+</div></details></div>
+
+<div class="practice"><span class="src">Levenshtein · 同一題轉用擺法 A（老師擺法）</span>
+<h4>題 8：source = “CART” 放 column，target = “ARCS” 放 row</h4>
+<p>同題 7 一樣嘅兩個字，但表轉咗方向。填表，traceback，寫每步操作。比較同題 7 有咩唔同。</p>
+<details class="ans"><summary>睇答案</summary><div>
+<div class="tw dp"><table class="nostack"><tr><th class="c"></th><th class="c">“”</th><th class="c">C</th><th class="c">A</th><th class="c">R</th><th class="c">T</th></tr>
+<tr><th class="c">“”</th><td class="c"><b>0</b></td><td class="c"><b>1</b></td><td class="c">2</td><td class="c">3</td><td class="c">4</td></tr>
+<tr><th class="c">A</th><td class="c">1</td><td class="c">1</td><td class="c"><b>1</b></td><td class="c">2</td><td class="c">3</td></tr>
+<tr><th class="c">R</th><td class="c">2</td><td class="c">2</td><td class="c">2</td><td class="c"><b>1</b></td><td class="c">2</td></tr>
+<tr><th class="c">C</th><td class="c">3</td><td class="c">2</td><td class="c">3</td><td class="c">2</td><td class="c"><b>2</b></td></tr>
+<tr><th class="c">S</th><td class="c">4</td><td class="c">3</td><td class="c">3</td><td class="c">3</td><td class="c"><b>3</b></td></tr></table></div>
+<p>擺法 A：↑ = insert，← = delete。Traceback（坐標 = [row][col]）：</p>
+<ol class="steps">
+<li>D[4][4] = 3 → ↑ D[3][4] = 2：<b>insert S</b></li>
+<li>D[3][4] = 2 → ↖ D[2][3] = 1：<b>substitute T→C</b></li>
+<li>D[2][3] = 1 → ↖ D[1][2] = 1：match R</li>
+<li>D[1][2] = 1 → ↖ D[0][1] = 1：match A</li>
+<li>D[0][1] = 1 → ← D[0][0] = 0：<b>delete C</b></li></ol>
+<p><b>比較</b>：表係題 7 嘅轉置，距離同樣係 3，操作都係「delete C、substitute T→C、insert S」三樣。分別只係箭咀方向：題 7 delete 係 ↑、insert 係 ←；呢題 delete 係 ←、insert 係 ↑。（已用 Python 兩個擺法都跑過。）</p>
+</div></details></div>
+
+<h2 id="mcq">九、MCQ</h2>
+<p>Set A 係 Quiz 2 溫習包嘅 L5／L6 題目；Set B 係新加嘅期考題。</p>
+<div class="mcq" data-set="A"><script type="application/json">[{"t": "L5", "s": "<p>Studying how “draw”, “draws”, “drawing” and “undrawable” are built from a root plus affixes belongs to which area of linguistics?<\/p>", "o": ["Syntax", "Pragmatics", "Phonetics", "Morphology"], "a": 3, "e": "Morphology 研究 morpheme（最細有意義單位）點樣組成字：root + prefix／suffix。"}, {"t": "L5", "s": "<p>Mapping “am, are, is” → “be” is an example of:<\/p>", "o": ["Stemming", "Lemmatization", "Stop-word removal", "Named entity recognition"], "a": 1, "e": "Lemmatization 還原到字典形式（lemma）。Stemming 只係切詞綴，例如 computing → comput。"}, {"t": "L5", "s": "<p>Why does character tokenization usually work better than word tokenization for Chinese?<\/p>", "o": ["Chinese has no characters", "Chinese is written without spaces between words, and word tokenization gives a huge vocabulary with many rare words", "Chinese words are always one character long", "NLTK only supports characters"], "a": 1, "e": "中日韓泰冇空格分詞；每個中文字大致係一個意思單位；用詞做 token 會令 vocabulary 好大兼好多罕見字。"}, {"t": "L5", "s": "<p>Using PySpark's IDF = log((N + 1) / (df + 1)), what is the IDF of a term that appears in all 3 documents of a 3-document corpus?<\/p>", "o": ["1", "0.2877", "0", "Undefined (division by zero)"], "a": 2, "e": "log((3+1)/(3+1)) = log(1) = <b>0<\/b>。所有文件都有嘅字冇區分能力。"}, {"t": "L6", "s": "<p>What is the Levenshtein distance between “kitten” and “sitting”?<\/p>", "o": ["2", "3", "4", "6"], "a": 1, "e": "k→s（substitute）、e→i（substitute）、加 g（insert）= <b>3<\/b>。"}, {"t": "L6", "s": "<p>Which statement correctly contrasts Skip-gram and CBOW?<\/p>", "o": ["Skip-gram predicts the context words from the centre word; CBOW predicts the centre word from the context words", "Skip-gram predicts the centre word from the context; CBOW predicts the context from the centre word", "Both predict the next word only", "Skip-gram uses co-occurrence matrix factorization; CBOW uses negative sampling"], "a": 0, "e": "Skip-gram：center → context；CBOW：context → center。Co-occurrence matrix 係 GloVe。"}, {"t": "L5", "s": "<p>In the BPE token learner, what happens in each iteration?<\/p>", "o": ["The least frequent symbol is deleted", "The most frequent adjacent pair of symbols is merged and added to the vocabulary", "Each word is split into characters again", "Stop words are removed"], "a": 1, "e": "① 拆成字母 ② 搵最常見嘅相鄰 pair ③ 合併、vocabulary +1 ④ 重複至夠數。"}, {"t": "L5", "s": "<p>What is the main purpose of subword tokenization?<\/p>", "o": ["To translate text", "To remove punctuation", "To handle unknown (out-of-vocabulary) words while keeping the vocabulary small", "To tag parts of speech"], "a": 2, "e": "例如訓練有 foot、ball 但冇 football；subword 可以用已知片段砌出新字，亦減細 vocabulary。"}, {"t": "L5", "s": "<p>Using the Porter stemmer rule <code>ies → i<\/code>, what does “companies” become?<\/p>", "o": ["company", "compani", "compan", "companies"], "a": 1, "e": "Stemming 結果唔一定係真字：companies → <b>compani<\/b>。其他規則：sses → ss（classes → class）、s → （cats → cat）。"}, {"t": "L5", "s": "<p>The sparse vector <code>(5, [1, 3], [2.0, 4.0])<\/code> represents which dense vector?<\/p>", "o": ["[0.0, 2.0, 0.0, 4.0, 0.0]", "[1.0, 3.0, 2.0, 4.0, 5.0]", "[2.0, 4.0, 0.0, 0.0, 0.0]", "[0.0, 1.0, 0.0, 3.0, 0.0]"], "a": 0, "e": "格式 (size, [indices], [values])：長度 5，index 1 = 2.0、index 3 = 4.0，其他 0。"}, {"t": "L5", "s": "<p>Which is a limitation of the Bag-of-Words model?<\/p>", "o": ["It cannot count words", "It requires a GPU", "It only works for Chinese", "Word order is lost"], "a": 3, "e": "BoW 只數次數：字序冇咗、encoding 稀疏。N-gram 可以保留局部字序。"}, {"t": "L5", "s": "<p>A term gets a high TF-IDF weight in a document when it:<\/p>", "o": ["Appears in every document", "Appears often in this document but in few documents of the collection", "Is a stop word", "Appears once in a very long document"], "a": 1, "e": "TF 高（喺呢份文件多）× IDF 高（喺 collection 少）= 權重高。"}, {"t": "L5", "s": "<p>What does Named Entity Recognition (NER) do?<\/p>", "o": ["Identifies named entities such as people, locations and organisations", "Reduces words to their stems", "Splits text into sentences", "Counts word frequencies"], "a": 0, "e": "NER 自動認出 “Peter Parker”（人）、“New York”（地方）等，令文字多啲意義。"}, {"t": "L6", "s": "<p>For the word sets {The, quick, brown, fox} and {The, quick, brown, dog}, what is the Sørensen-Dice coefficient?<\/p>", "o": ["0.6", "0.5", "0.75", "1.0"], "a": 2, "e": "2 × 3 / (4 + 4) = <b>0.75<\/b>。Jaccard 係 3 / 5 = 0.6。"}, {"t": "L6", "s": "<p>What is the main weakness of Hamming distance?<\/p>", "o": ["It is slow to compute", "It only applies to strings of the same length and ignores insertions and deletions", "It always returns 0", "It needs word embeddings"], "a": 1, "e": "Hamming 只計 substitution；長度唔同就用唔到，要用 Levenshtein。"}, {"t": "L6", "s": "<p>What is the cosine similarity between the one-hot vectors of two different words such as “cat” and “feline”?<\/p>", "o": ["1", "0.5", "−1", "0"], "a": 3, "e": "唔同位置得一個 1，dot product = 0 → cosine = 0。One-hot 捉唔到相似，所以要 embedding。"}, {"t": "L6", "s": "<p>“You shall know a word by the company it keeps” expresses:<\/p>", "o": ["The distributional hypothesis: words in similar contexts have similar meanings", "The bag-of-words assumption", "The Markov assumption", "Zipf's law"], "a": 0, "e": "Firth（1957）；Harris（1954）講 oculist 同 eye-doctor 出現喺差唔多嘅環境。Word2Vec 就係建基於呢個諗法。"}, {"t": "L6", "s": "<p>Why does Skip-gram with Negative Sampling (SGNS) replace the softmax?<\/p>", "o": ["Softmax cannot output probabilities", "The softmax normalizes over the whole vocabulary V, which is very expensive; SGNS uses binary logistic regression with a sigmoid on positive and k sampled negative pairs", "To remove the need for context words", "To make embeddings one-hot"], "a": 1, "e": "Positive pair y = 1，隨機抽嘅字 y = 0。要有 negative，否則模型只要將 dot product 變大就令 loss 變細。"}, {"t": "L6", "s": "<p>What does GloVe build before learning embeddings?<\/p>", "o": ["A decision tree", "A V × V global word co-occurrence count matrix, which is then factorized", "A list of stop words", "A Levenshtein DP table"], "a": 1, "e": "GloVe = Global Vectors：用成個 corpus 嘅 co-occurrence 統計，快、捉到 global statistics。"}, {"t": "L6", "s": "<p>With king = [1, 8, 8], man = [1, 7, 0] and woman = [9, 7, 0], what is king − man + woman?<\/p>", "o": ["[9, 8, 8]", "[11, 22, 8]", "[−7, 8, 8]", "[9, 7, 0]"], "a": 0, "e": "[1−1+9, 8−7+7, 8−0+0] = <b>[9, 8, 8]<\/b> ≈ queen。"}, {"t": "L6", "s": "<p>In standard Skip-gram, every word has a centre vector <i>v<\/i> and a context vector <i>u<\/i>. Which is used as the final word embedding?<\/p>", "o": ["The context vectors U", "The one-hot vectors", "The centre-word vectors V; U is only used during training", "The average of all words"], "a": 2, "e": "Skip-gram 用 V；CBOW 一般用 context 向量。"}, {"t": "L6", "s": "<p>For “The hero saves the day” with window m = 1 and PAD at the edges, how many skip-gram (centre, context) training pairs are there?<\/p>", "o": ["5", "8", "10", "12"], "a": 2, "e": "5 個 centre word × 2 個 context = <b>10<\/b>（包括 (The, PAD) 同 (day, PAD)）。唔用 PAD 就係 8。"}, {"t": "L6", "s": "<p>Which describes the Monge-Elkan similarity?<\/p>", "o": ["A hybrid method: for each element of the first set, take the maximum secondary similarity to the second set, then average", "The number of substitutions between equal-length strings", "Intersection over union", "Twice the intersection over the total size"], "a": 0, "e": "Monge-Elkan 係唯一嘅 hybrid 方法（edit-based + token-based），計算量大，結果視乎 secondary function。B 係 Hamming，C 係 Jaccard，D 係 Dice。"}, {"t": "L5", "s": "<p>A chatbot was trained on text containing “foot” and “ball” but never “football”, and it fails when users type “football”. Which technique most directly addresses this?<\/p>", "o": ["Stop-word removal", "Subword tokenization such as Byte Pair Encoding", "POS tagging", "One-hot encoding of every word"], "a": 1, "e": "OOV（unknown word）問題 → subword：football 可以由 foot + ball 等已知片段組成。"}, {"t": "L5", "s": "<p>A search engine should match a query containing “run” with documents containing “running” and “ran”. Which pre-processing step is most suitable?<\/p>", "o": ["Stop-word removal", "Character tokenization", "Lemmatization", "Bigram encoding"], "a": 2, "e": "Lemmatization 會將 running、ran 都還原做 run。Stemming 處理到 running，但唔識將不規則嘅 ran 變 run。"}, {"t": "L5", "s": "<p>A sentiment model built on single-word features classifies “I don't like this product” as positive because of “like”. Which representation would best fix this?<\/p>", "o": ["N-gram (e.g. bigram) features so “don't like” becomes one feature", "Removing “don't” as a stop word", "Hamming distance between reviews", "Using the review ID as a feature"], "a": 0, "e": "L5／T05：phrase “don't like” 意思相反，用 n-gram 保留局部字序。刪走 “don't” 反而令情況更差。"}, {"t": "L5", "s": "<p>A corpus has 4 documents. “spark” appears in only one of them, document D2, where it occurs twice. Using raw TF and IDF = ln((N+1)/(df+1)), what is the TF-IDF of “spark” in D2?<\/p>", "o": ["0.9163", "2.7726", "0", "1.8326"], "a": 3, "e": "IDF = ln(5/2) = 0.9163；TF = 2 → 2 × 0.9163 = <b>1.8326<\/b>。"}, {"t": "L5", "s": "<p>A BPE learner starts from the corpus (“hug”,10), (“pug”,5), (“pun”,12), (“bun”,4), (“hugs”,5). Which pair is merged first?<\/p>", "o": ["p + u (17 times)", "u + g (20 times)", "u + n (16 times)", "h + u (15 times)"], "a": 1, "e": "u g 出現喺 hug(10) + pug(5) + hugs(5) = 20 次，最多。p u = pug 5 + pun 12 = 17。"}, {"t": "L6", "s": "<p>A spell-checker compares the typo “recieve” with dictionary words of different lengths and must allow insertions and deletions. Which measure fits best?<\/p>", "o": ["Hamming distance", "Jaccard index on word sets", "Levenshtein distance", "Cosine similarity of one-hot vectors"], "a": 2, "e": "Hamming 只可以比較等長字串；Levenshtein 計 insert、delete、substitute。"}, {"t": "L6", "s": "<p>A tool compares a 20-word abstract with a 2,000-word paper. Which measure gives 1.0 when every word of the abstract appears in the paper, regardless of the paper's length?<\/p>", "o": ["Jaccard index", "Sørensen-Dice coefficient", "Hamming distance", "Overlap coefficient"], "a": 3, "e": "Overlap = |A∩B| / min(|A|, |B|) = 20/20 = 1。Jaccard 同 Dice 會因為 paper 好長而好細。"}, {"t": "L6", "s": "<p>Which TWO statements about word embeddings are correct?<br>(i) Words that appear in similar contexts tend to get nearby vectors.<br>(ii) The cosine between one-hot vectors of two different words captures their similarity.<br>(iii) SGNS replaces the full softmax over V with binary classification on sampled negative words.<br>(iv) GloVe only looks inside one local context window.<\/p>", "o": ["(i) and (ii)", "(ii) and (iv)", "(i) and (iii)", "(iii) and (iv)"], "a": 2, "e": "(ii) 錯：one-hot cosine 永遠 0。(iv) 錯：GloVe 用成個 corpus 嘅 global co-occurrence。Quiz 1 Q14 都係 “Which TWO” 題型。"}, {"t": "L6", "s": "<p>A CBOW model is trained with window m = 2, embedding dimension d = 100 and vocabulary size V = 10,000. How many nodes are in the hidden (projection) layer and in the output layer?<\/p>", "o": ["4 hidden, 100 output", "100 hidden, 10,000 output", "10,000 hidden, 100 output", "200 hidden, 10,000 output"], "a": 1, "e": "Hidden = d = 100（context 向量取平均，唔係 2m × d）；output = V = 10,000 個 softmax node。"}]</script></div>
+<div class="mcq" data-set="B"><script type="application/json">[
+{"t":"L5","s":"<p>PorterStemmer on ['give', 'giving', 'gave', 'given'] gives:</p>","o":["give, give, give, give","give, give, gave, given","giv, giv, gav, giv","give, giving, gave, given"],"a":1,"e":"Porter 只識規則剪字尾，<b>不規則動詞</b> gave、given 搞唔掂。WordNet lemmatizer（pos=VERB）先會全部變 give。"},
+{"t":"L5","s":"<p><code>WordNetLemmatizer().lemmatize('lives')</code> without a pos argument returns:</p>","o":["live","life","lives","liv"],"a":1,"e":"唔俾 pos 就當 <b>noun</b> ⇒ life；俾 <code>pos='v'</code> 先係 live。"},
+{"t":"L5","s":"<p>Porter rule (m&gt;1) EMENT → ''. Which is correct?</p>","o":["cement → c","replacement → replac","replacement → replacement","cement → cem"],"a":1,"e":"replac 嘅 m = 2 &gt; 1 ⇒ 刪；cement 字幹 c 嘅 m = 0 ⇒ 保持 cement。"},
+{"t":"L5","s":"<p>In the T5 POS filter (keep NN*, JJ*, VB*), is the word 'is' kept?</p>","o":["No, it is a stop word","Yes, it is tagged VBZ","No, it is tagged DT","Only in the first sentence"],"a":1,"e":"'is' = VBZ（動詞）⇒ 保留。被刪嘅係 a、and、in、also。"},
+{"t":"L5","s":"<p>StringIndexer on kind = [Fish, Dog, Dog, Cat, Dog]. What index does Dog get?</p>","o":["0","1","2","3"],"a":0,"e":"StringIndexer 按<b>出現次數</b>排，最多嘅 = 0。Dog 出現 3 次 ⇒ 0。"},
+{"t":"L5","s":"<p>D1 = 2T1+3T2+5T3, D2 = 3T1+7T2+T3, Q = 2T3. Using cosine similarity:</p>","o":["D2 is closer (0.81)","D1 is closer (0.81 vs 0.13)","Both equal","Cannot compare"],"a":1,"e":"cos(D1,Q) = 10/(6.164×2) = 0.81；cos(D2,Q) = 2/(7.681×2) = 0.13。"},
+{"t":"L6","s":"<p>A = 10010100, B = 11011010 (bit vectors). Jaccard distance?</p>","o":["0.33","0.67","0.25","0.75"],"a":1,"e":"AND 有 2 個 1，OR 有 6 個 1 ⇒ J = 2/6 = 0.33 ⇒ distance = 1 − 0.33 = <b>0.67</b>。"},
+{"t":"L6","s":"<p>In the PySpark Jaccard code, why is <code>.distinct()</code> applied after <code>rdd1.union(rdd2)</code>?</p>","o":["To sort the tokens","RDD union keeps duplicates, so shared tokens would be counted twice","To remove stop words","It is not needed"],"a":1,"e":"RDD <code>union</code> 只係駁埋，唔去重複；冇 distinct 嘅話 union 會係 8 唔係 5。"},
+{"t":"L6","s":"<p>T06: batch_size = 1000, 8 context words, dim = 25. Shape after the Embedding layer?</p>","o":["(1000, 25)","(1000, 8, 25)","(8, 25)","(1000, V)"],"a":1,"e":"每個 id 變 25 維 ⇒ (1000, 8, 25)；reduce_mean(axis=1) 之後先係 (1000, 25)。"},
+{"t":"L6","s":"<p>The T06 notebook predicts the centre word from <code>window[:w]</code> and <code>window[w+1:]</code>. This model is:</p>","o":["Skip-gram","CBOW","SGNS","BPE"],"a":1,"e":"Context 估 center = <b>CBOW</b>（notebook 存做 cbow.csv）。"},
+{"t":"L5","s":"<p>Using idf = log₂((N+1)/(df+1)) + 1 with N = 7, what is the IDF of a word with df = 3?</p>","o":["1","2","3","0"],"a":1,"e":"log₂(8/4) + 1 = 1 + 1 = <b>2</b>。"},
+{"t":"L5","s":"<p>A user rated Movie X 2 while the average rating is 3. In the user profile formula Σ w·TFIDF / Σ|w|, the weight w for X is:</p>","o":["2","−1","3","1"],"a":1,"e":"w = rating − average = 2 − 3 = <b>−1</b>，即係 user 唔鍾意，會將 profile 推離 X 嘅字。分母用絕對值 |−1| = 1。"},
+{"t":"L5","s":"<p>Why are stop words usually removed before computing TF-IDF?</p>","o":["They have high IDF","They appear in almost every document and carry little meaning","They are always misspelled","They cannot be lowercased"],"a":1,"e":"Stop words（the、and、are）差唔多每份文件都有，冇分辨力，只會令 vector 變長。"},
+{"t":"L5","s":"<p>Which is a shortcoming of TF-IDF?</p>","o":["It cannot be computed in Spark","It ignores word order and meaning, so synonyms like car and automobile are unrelated","It gives common words the highest weight","It needs labelled data"],"a":1,"e":"TF-IDF 係 bag of words：唔理語序、唔識語義、vector 又長又 sparse。"},
+{"t":"L6","s":"<p>Both Skip-gram and CBOW train with negative log-likelihood mainly because:</p>","o":["It makes the vectors sparse","Maximising the probability of the true words is equivalent to minimising −log of it, which turns products into sums and works with gradient descent","It removes the need for softmax","It sorts the vocabulary"],"a":1,"e":"最大化 likelihood ＝ 最小化 NLL；log 將相乘變相加，數值穩定又易微分。"},
+{"t":"L6","s":"<p>In Revision Qs, 'increased' and 'decreased' appear in identical sentences. What will Word2Vec most likely learn?</p>","o":["Opposite vectors","Very similar vectors, because both words share the same contexts","No vectors","Random vectors"],"a":1,"e":"Word2Vec 只睇 context，相同 context ⇒ 相似 vector，<b>反義詞都會變相似</b>。"},
+{"t":"L6","s":"<p>How does subword tokenisation help with OOV words in embeddings?</p>","o":["It deletes unknown words","An unseen word can be split into known subword pieces whose vectors are combined","It replaces every word with UNK","It increases the vocabulary to every possible word"],"a":1,"e":"例如 “unearning” 拆成 un、earn、ing，都係見過嘅 subword，可以砌返個 vector。"},
+{"t":"L6","s":"<p>What is the Levenshtein distance between “shoe” and “sock”?</p>","o":["2","3","4","1"],"a":1,"e":"s 一樣，之後 h→o、o→c、e→k 三次 substitute，或者其他同樣係 3 步嘅路。答案 <b>3</b>。"},
+{"t":"L6","s":"<p>In the lecture's DP table, the target word is written down the rows and the source word across the columns. Moving from the cell above, D[i−1][j] + 1, means:</p>","o":["Deletion","Insertion","Substitution","Match"],"a":1,"e":"老師擺法（擺法 A）：↑ 沿住 target 條軸行 = 砌多一個 target 字母 = <b>insertion</b>；← = deletion。"},
+{"t":"L6","s":"<p>A Levenshtein table has the source word down the rows and the target word across the columns. Which move is a deletion?</p>","o":["From the left cell D[i][j−1]","From the cell above D[i−1][j]","From the diagonal D[i−1][j−1]","None"],"a":1,"e":"擺法 B（Quiz 2 真卷）：source 喺 row，↑ = 用走一個 source 字母 = <b>delete</b>。通用規則：沿 source 軸 = delete，沿 target 軸 = insert。"},
+{"t":"L6","s":"<p>Swapping which word goes on the rows and which on the columns changes:</p>","o":["The final distance","Only whether ↑ / ← are called insert or delete","Nothing at all","The diagonal cost"],"a":1,"e":"表變成轉置，距離一樣；只係 insert／delete 嘅箭咀方向調轉。"},
+{"t":"L5","s":"<p>With merge rules learned in the order d+_ → d_, e+d_ → ed_, f+r → fr, fr+ed_ → fred_, how is “fred_” segmented?</p>","o":["f r e d _","fr ed_","fred_","fre d_"],"a":2,"e":"按次序：f r e <b>d_</b> → f r <b>ed_</b> → <b>fr</b> ed_ → <b>fred_</b>。Segmenter 要按學到嘅次序逐條 rule apply。"},
+{"t":"L5","s":"<p><code>rdd = [(0, ['a','b','a']), (1, ['a'])]</code>. What does <code>rdd.flatMapValues(lambda x: x).distinct().map(lambda x: (x[1], x[0])).countByKey()</code> return for 'a'?</p>","o":["3","2","1","An RDD"],"a":1,"e":"distinct 之後 (0,a) 只剩一個，(1,a) 一個 ⇒ 'a' 喺 <b>2</b> 份文件出現，即係 DF。countByKey 係 action，返回 dict，唔係 RDD。"},
+{"t":"L5","s":"<p>In T5 (TF × ln((n+1)/(df+1)), n = 3), why is the TF-IDF of “computer” 0 in every document?</p>","o":["It is a stop word","After lowercasing it appears in all 3 documents, so ln(4/4) = 0","Its TF is 0","The join drops it"],"a":1,"e":"“Computer”／“computer” lowercase 之後係同一個字，df = 3，IDF = ln(4/4) = <b>0</b>。"},
+{"t":"L6","s":"<p>According to the lecturer, which embedding do we keep in skip-gram?</p>","o":["Context word embedding","Center word embedding","Both averaged","The softmax output"],"a":1,"e":"Skip-gram 用 <b>center word 做 input</b>，所以用 center word embedding；CBOW 先係用 context word embedding。"},
+{"t":"L6","s":"<p>In CBOW with window size m = 3 (each side), the hidden vector is the average of how many context word vectors?</p>","o":["3","6","7","1"],"a":1,"e":"每邊 3 個，共 2m = <b>6</b> 個，乘 1/(2m) 平均。"}
+]</script></div>
+
+<h2 id="short">十、短答題</h2>
+<details class="ans"><summary>4. 點解要 subword tokenization？</summary><div>
+    <p>Word-level models cannot handle unknown (out-of-vocabulary) words, e.g. “football” when only “foot” and “ball” were seen, and a word vocabulary becomes huge with many rare words. Subword methods such as BPE build a vocabulary of frequent character sequences by repeatedly merging the most frequent adjacent pair, so any new word can be represented as a sequence of known subwords while keeping the vocabulary small.</p>
+  </div></details>
+<details class="ans"><summary>5. Stemming 同 lemmatization 有咩分別？</summary><div>
+    <p>Stemming crudely chops affixes with rules (e.g. Porter's), and the result may not be a real word (computing → comput, companies → compani). Lemmatization uses vocabulary and part-of-speech information to return the dictionary form (am, are, is → be; ran → run), which is more accurate but slower.</p>
+  </div></details>
+<details class="ans"><summary>6. Skip-gram 同 CBOW 有咩分別？</summary><div>
+    <p>Skip-gram uses the centre word to predict each context word in the window; CBOW uses the (averaged) context words to predict the centre word. Both assume windows are independent samples and ignore the position of context words. Skip-gram uses the centre-word vectors as embeddings; CBOW commonly uses the context vectors.</p>
+  </div></details>
+<details class="ans"><summary>7. 點解要 negative sampling？</summary><div>
+    <p>The softmax in standard skip-gram normalizes over the whole vocabulary V, which is very expensive when V is large. SGNS turns the task into binary logistic regression with a sigmoid: real (centre, context) pairs are labelled 1 and k randomly sampled words are labelled 0. Negative samples are needed because with only positive pairs the model could trivially make every dot product large.</p>
+  </div></details>
+<details class="ans"><summary>8. GloVe 同 Word2Vec 有咩分別？</summary><div>
+    <p>Word2Vec learns from local context windows. GloVe first builds a global word–word co-occurrence count matrix (V × V) over the whole corpus and factorizes it into low-dimensional vectors, so it is fast and captures global statistics that window-based word2vec misses, although word2vec often works better in practice.</p>
+  </div></details>
+<details class="ans"><summary>11. (5 marks) Explain the out-of-vocabulary (OOV) problem and how Byte Pair Encoding addresses it, with an example.</summary><div>
+    <p>Word-level models only have vectors for words seen in training, so a new word such as “football” (when only “foot” and “ball” were seen) is unknown. BPE starts from single characters and repeatedly merges the most frequent adjacent pair into a new token, building a vocabulary of frequent subwords. A new word is then segmented into known subwords, e.g. “pineapple” → p, i, n, e, apple, so every word can be represented while the vocabulary stays small.</p>
+  </div></details>
+
+<h2 id="faq">十一、常見疑問</h2>
+<dl class="faq">
+<dt>Q：TF 同 df 有咩分別？</dt><dd>TF 數一個字喺<b>一份文件入面</b>出現幾多次；df 數有<b>幾多份文件</b>有呢個字，每份最多計 1。同一份文件有兩個 big，TF = 2，但 df 只加 1。</dd>
+<dt>Q：IDF 點解要 +1（分子分母）？</dt><dd>避免 df = 0 時除以 0（smoothing）。2025s1 版最尾再 +1，令所有文件都有嘅字 IDF = 1 而唔係 0。</dd>
+<dt>Q：Levenshtein 嘅 subproblem 點嚟？</dt><dd>淨係諗<b>最後一個字母</b>點處理：substitute／match 就兩邊都剪走最尾（對角格）；insert 就只剪 target（insert 方向嗰格）；delete 就只剪 source。剩低嗰部分就係細啲嘅題目，table 已經計咗。</dd>
+<dt>Q：Stemming 同 lemmatization 考試點分？</dt><dd>Stemming 照規則剪（Porter／Lancaster），出嚟可以唔係真字，唔識不規則動詞；lemmatization 查 WordNet，要俾 POS（唔俾當 noun）。見 <a href="#stemlem">give／gave 對比</a>。</dd>
+<dt>Q：T06 係 skip-gram 定 CBOW？</dt><dd><b>CBOW</b>：X = 8 個 context，Y = center（one-hot）。見 <a href="#cbow">CBOW 卡</a>。</dd>
+<dt>Q：↑ 係 insert 定 delete？我成日搞亂。</dt><dd>先搵 source 喺邊條軸。<b>沿 source 軸行一格 = delete，沿 target 軸行一格 = insert</b>。老師擺法（target 放 row）：↑ = insert、← = delete。Quiz 2 真卷（source 放 row）：↑ = delete、← = insert。距離數字兩個擺法都一樣。</dd>
+<dt>Q：BPE segmenter 係咪揀最長嘅 token？</dt><dd>唔係。由單字母開始，<b>按 learner 學到 merge rule 嘅次序</b>逐條 apply。見 <a href="#bpe-seg">BPE segmenter</a>。</dd>
+<dt>Q：countByValue 同 countByKey 邊個計 TF、邊個計 DF？</dt><dd>TF：<code>flatMapValues → countByValue</code>（數 (doc, word)）。DF：<code>flatMapValues → distinct → (word, doc) → countByKey</code>。見 <a href="#tfidfrdd">RDD 手計 TF-IDF</a>。</dd>
+<dt>Q：CBOW hidden layer 有幾多個 node？</dt><dd>等於 embedding dimension d，同 vocabulary 大細 V、window m 都無關。Output layer 先係 V 個 node。</dd>
+<dt>Q：Skip-gram 數 pair 要唔要計 PAD？</dt><dd>題目話用 PAD 就計；兩個答案（含 PAD／唔含 PAD）都寫出嚟最穩陣。</dd>
+<dt>Q：BPE 打和點揀？</dt><dd>次數一樣嘅 pair 揀邊個都得，但要寫明你揀咗邊個，同埋最後 token 數一定要啱。</dd>
+</dl>
+<footer>DSAI4205 Final 溫習包 · 考試 2026-12-05</footer></main><script>
+(function(){
+var PAGE=document.body.dataset.page;
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+// section done checkboxes
+document.querySelectorAll('h2[id]').forEach(function(h){
+  var key='done:'+PAGE+':'+h.id;var l=document.createElement('label');l.className='done';
+  var c=document.createElement('input');c.type='checkbox';c.checked=!!ld(key,false);
+  c.onchange=function(){sv(key,c.checked)};l.appendChild(c);l.appendChild(document.createTextNode('呢部分溫完'));
+  h.insertAdjacentElement('afterend',l);
+});
+// MCQ
+document.querySelectorAll('.mcq').forEach(function(box){
+  var id=box.dataset.set, data=JSON.parse(box.querySelector('script').textContent);
+  var key='mcq:'+PAGE+':'+id, st=ld(key,{});
+  var bar=document.createElement('div');bar.className='bar';
+  var sc=document.createElement('span');var rs=document.createElement('button');rs.textContent='重做呢套';
+  bar.appendChild(sc);bar.appendChild(rs);box.appendChild(bar);
+  function score(){var a=0,c=0;data.forEach(function(q,i){if(st[i]!==undefined){a++;if(st[i]===q.a)c++}});
+    sc.textContent='答咗 '+a+'/'+data.length+' · 啱 '+c;sv(key,st);sv('mcqsum:'+PAGE+':'+id,{a:a,c:c,n:data.length})}
+  var L='ABCDEFG';
+  data.forEach(function(q,i){
+    var d=document.createElement('div');d.className='mq';
+    d.innerHTML='<div class="num">'+id+(i+1)+(q.t?' · '+q.t:'')+'</div><div class="stem">'+q.s+'</div>';
+    var btns=[];
+    q.o.forEach(function(o,j){var b=document.createElement('button');b.className='opt';
+      b.innerHTML='<span>'+L[j]+'</span><span>'+o+'</span>';b.onclick=function(){st[i]=j;show();score()};btns.push(b);d.appendChild(b)});
+    var ex=document.createElement('div');ex.className='exp';ex.hidden=true;d.appendChild(ex);
+    function show(){if(st[i]===undefined){btns.forEach(function(b){b.disabled=false;b.className='opt'});ex.hidden=true;return}
+      btns.forEach(function(b,j){b.disabled=true;b.className='opt'+(j===q.a?' right':(j===st[i]?' wrong':''))});
+      ex.hidden=false;ex.innerHTML=(st[i]===q.a?'<span class="v" style="color:var(--ok)">答啱！</span> ':'<span class="v" style="color:var(--bad)">答錯，正確答案係 '+L[q.a]+'。</span> ')+q.e}
+    d._show=show;show();box.appendChild(d);
+  });
+  rs.onclick=function(){st={};box.querySelectorAll('.mq').forEach(function(d){d._show()});score()};
+  score();
+});
+
+function norm(s){return s.replace(/[“”"]/g,"'").replace(/[‘’]/g,"'").replace(/\s+/g,'')}
+document.querySelectorAll('input.blank').forEach(function(inp){var alts=inp.dataset.ans.split('§');var w=Math.max.apply(null,alts.map(function(a){return a.length}));inp.style.width=(Math.max(w,3)+2)+'ch';inp.addEventListener('input',function(){inp.classList.remove('ok','bad','shown')})});
+document.querySelectorAll('.fill').forEach(function(box){var inputs=box.querySelectorAll('input.blank');var msg=box.querySelector('.fillmsg');
+ box.querySelector('[data-check]').addEventListener('click',function(){var r=0;inputs.forEach(function(inp){var v=norm(inp.value);var ok=inp.dataset.ans.split('§').some(function(a){return norm(a)===v});inp.classList.remove('ok','bad','shown');inp.classList.add(ok?'ok':'bad');if(ok)r++});msg.textContent='答啱 '+r+' / '+inputs.length+(r===inputs.length?'，全對！':'：紅色格再諗下，或者撳「顯示答案」。')});
+ box.querySelector('[data-show]').addEventListener('click',function(){inputs.forEach(function(inp){inp.value=inp.dataset.ans.split('§')[0];inp.classList.remove('ok','bad');inp.classList.add('shown')});msg.textContent='已填入答案（虛線格）。'});
+ box.querySelector('[data-clear]').addEventListener('click',function(){inputs.forEach(function(inp){inp.value='';inp.classList.remove('ok','bad','shown')});msg.textContent=''})});
+
+
+
+document.querySelectorAll('.tw > table:not(.stack)').forEach(function(t){if(t.closest('.dp')||t.classList.contains('nostack'))return;
+ var hr=t.querySelector('tr');if(!hr)return;var nh=hr.querySelectorAll('th').length;if(nh<3)return;
+ var cells=t.querySelectorAll('td'),L=0;cells.forEach(function(c){L+=c.textContent.trim().length});
+ if(cells.length&&L/cells.length>14)t.classList.add('stack')});
+document.querySelectorAll('table.stack').forEach(function(t){var hs=[].map.call(t.querySelectorAll('tr:first-child th'),function(h){return h.textContent});
+ t.querySelectorAll('tr').forEach(function(r,i){if(i===0)return;[].forEach.call(r.children,function(c,j){if(hs[j])c.setAttribute('data-label',hs[j])})})});
+
+// progress panel on index
+var pp=document.getElementById('progress');
+if(pp){var pages=JSON.parse(pp.dataset.pages);var html='';
+  pages.forEach(function(p){var n=0,m=0,a=0,c=0;
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+      if(k.indexOf('done:'+p[0]+':')===0&&ld(k,false))n++;
+      if(k.indexOf('mcqsum:'+p[0]+':')===0){var s=ld(k,{});a+=s.a||0;c+=s.c||0;m+=s.n||0}}
+    html+='<div class="row"><a href="'+p[0]+'">'+p[1]+'</a><span>'+(m||n?'溫完 '+n+' 部分 · MCQ '+a+'/'+m+'（啱 '+c+'）':'未開始')+'</span></div>'});
+  pp.innerHTML=html}
+})();
+</script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],ignoredClasses:['mcq'],throwOnError:false})"></script></body></html>
