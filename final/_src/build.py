@@ -104,6 +104,16 @@ table.stack tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;b
 table.stack td{border:0;border-bottom:1px dashed var(--line);padding:6px 12px}table.stack td:last-child{border-bottom:0}
 table.stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--acc2)}}
 
+
+details.shot{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+details.shot>summary{cursor:pointer;padding:8px 12px;font-size:14px;color:var(--acc2);font-weight:600;list-style:none}
+details.shot>summary::-webkit-details-marker{display:none}
+details.shot>summary::before{content:"▸ ";}details.shot[open]>summary::before{content:"▾ ";}
+details.shot>figure{margin:0;padding:0 12px 10px}
+details.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+details.shot ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+details.shot li{margin:3px 0}
+
 footer{color:var(--mut);font-size:13px;text-align:center;margin-top:50px}
 """
 JS = r"""
@@ -277,6 +287,18 @@ def _q1css():
             keep.append(s+'{'+body.strip()+'}')
     return "\n".join(keep)+"\n.lbl{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin-bottom:4px}\n:root{--sunk:var(--code);--f-body:inherit}\n"
 
+
+SLIDES_SRC = pathlib.Path(__file__).resolve().parent.parent.parent.parent / "revision" / "_audit" / "slides_jpg"
+def _copy_shots(html):
+    import shutil
+    for src in set(re.findall(r'src="img/([A-Za-z0-9]+)/(p\d+)\.jpg"', html)):
+        s = SLIDES_SRC / src[0] / (src[1] + ".jpg")
+        if not s.exists():
+            print("  !! missing slide image", s); continue
+        for dst_root in (pathlib.Path("out") / "img", pathlib.Path("..") / "img"):
+            d = dst_root / src[0]; d.mkdir(parents=True, exist_ok=True)
+            if not (d / s.name).exists(): shutil.copy2(s, d / s.name)
+
 def build(fname):
     part = pathlib.Path("parts")/fname
     body = expand(part.read_text())
@@ -287,5 +309,6 @@ def build(fname):
     html = f"""<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{title}</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><style>{CSS}{_q1css()}</style></head><body data-page="{fname}"><nav class="top">{nav}</nav><main>{body}<footer>DSAI4205 Final 溫習包 · 考試 2026-12-05</footer></main><script>{JS}</script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{{delimiters:[{{left:'$$',right:'$$',display:true}},{{left:'\\\\(',right:'\\\\)',display:false}}],ignoredClasses:['mcq'],throwOnError:false}})"></script></body></html>"""
     pathlib.Path("out").mkdir(exist_ok=True)
     (pathlib.Path("out")/fname).write_text(html)
+    _copy_shots(html)
     print(fname, len(html))
 for f in sys.argv[1:]: build(f)

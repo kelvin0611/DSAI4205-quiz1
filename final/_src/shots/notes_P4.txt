@@ -1,0 +1,212 @@
+L7|3|Web as a Graph
+呢張 slide 講 web 可以睇成 graph：node = web page，edge = hyperlink。
+圖入面每個灰點係一個檔（html、gif、class），線係 link；中間嘅 Dept.html 連得最多。
+考試：定義題記住 Nodes = Web pages、Edges = Hyperlinks。
+L7|4|Web as a Graph（DSAI 網站）
+用 site_graph.py 爬 https://www.polyu.edu.hk/dsai/，將成個系網站畫成 graph。
+圖：藍色係一大舊互相連住嘅頁，橙色點係外圍頁；左下有另一團細嘅 cluster。
+考試：純示範真實網站 link 好密，唔使背數字。
+L7|5|Broad Questions
+點樣組織 web：第一次試 = human curated web directories（1994，Yahoo、DMOZ、LookSmart）；第二次試 = Web Search（late 1990s – early 2000s）。
+Information retrieval 原本係喺「細而可信」嘅文件集（newspaper、patents）搵 relevant docs。
+考試：web 唔同之處 = huge、full of untrusted documents、random things、web spam。
+L7|6|Challenges of Web Search
+兩個 challenge：(1) web 有好多 source，信邊個（who to trust）？(2) query「IBM」嘅 best answer 係乜？
+右下圖：nytimes、slashdot、stanford.edu 三頁都 link 去 www.ibm.com（虛線箭咀指向 ibm.com）。
+考試：No single right answer；IBM home page 可能大部分係圖，所以用文字 match 未必搵到 → 要睇 link。
+L7|7|Example: Good/Bad/Unknown
+三種 node：Good（綠）、Bad（紅）、Unknown（白色 ?）。
+規則：Good nodes won't point to Bad nodes；其他組合都有可能。
+圖：睇箭咀方向，綠色冇任何箭咀指去紅色。
+L7|8|Links are everywhere
+Link 係 authenticity 同 authority 嘅強力來源；可以用嚟判斷 host quality（邊啲 host 係 Bad）。
+圖同 p.7 一樣：Good／Bad／Unknown graph，? 嘅 node 未知。
+考試：引出「用 link 結構推斷頁嘅質素」呢個諗法。
+L7|9|Simple iterative logics
+Good nodes won't point to Bad nodes → If you point to a Bad node, you're Bad；If a Good node points to you, you're Good。
+圖：原本嘅 ? 已經全部填色：指去紅色嘅變紅，被綠色指住嘅變綠。
+考試：呢個「一路傳落去」嘅 iterative 諗法就係 PageRank 一路迭代嘅前身。
+L7|10|Links as Votes
+Idea：links as votes，page 有更多 link 就更重要；問題：睇 in-coming 定 out-going links？
+答案：Think of in-links as votes。
+圖：backlink profile 例子：stanford.edu 5.5M backlinks（Domain Rating 92）、polyu.edu.hk 750K（81）、ebixpro.com 17（22）。
+L7|11|Links as Votes：incoming links 係咪一樣？
+問題：Are all incoming links equal？答：Links from important pages count more。
+呢個係 recursive question：我嘅重要性靠 friends' importance，佢哋又靠佢哋 friends 嘅 importance。
+考試：解釋點解 PageRank 要 iterate（recursive 定義）。
+L7|12|Example: PageRank Score
+圖：B 38.4、C 34.3、E 8.1、D 3.9、F 3.9、A 3.3，底下細頁全部 1.6；圓圈大細 = 分數。
+睇箭咀：C 只有一條 in-link（由 B 嚟），但 B 好重要，所以 C 有 34.3；E 有好多 in-link 但全部嚟自 1.6 嘅細頁，所以得 8.1。
+考試：MCQ／短答「in-link 多唔等於分數高，要睇 in-link 來源有幾重要」。
+L7|14|Simple Recursive Formulation
+每條 link 嘅 vote 同 source page 嘅 importance 成正比：page j 有 importance r_j、n 條 out-link，每條 link 得 r_j/n 票。
+Page j 自己嘅 importance = in-links 上面嘅 votes 加埋。
+圖下面例子：r_i 有 3 條 out-link、r_k 有 4 條 → r_j = r_i/3 + r_k/4（注意 slide 箭咀旁寫 r_j × 1/N，意思係平均分）。
+L7|15|Toy example
+左邊 0.1 嘅頁有 2 條 out-link（各 1/2 → A、B）；0.9 嘅頁有 3 條 out-link（各 1/3 → A、B、C）。
+要計 A、B、C 嘅 ?：A = 0.1/2 + 0.9/3、B 一樣、C = 0.9/3。
+考試：熱身計數，記住每條 link 分到 score ÷ out-degree。
+L7|16|PageRank: The "Flow" Model
+重要頁嘅 vote 值錢啲；被重要頁指住嘅頁就重要。定義 \(r_j = \sum_{i\to j} r_i/d_i\)，\(d_i\) = node i 嘅 out degree。
+圖：y 有 self-loop（y/2）同 → a（y/2）；a → y、a → m（各 a/2）；m → a（m）。
+Flow equations：\(r_a = r_m + r_y/2\)、\(r_y = r_a/2 + r_y/2\)、\(r_m = r_a/2\)。
+L7|17|Solving the Flow Equations
+加條件 \(r_y + r_a + r_m = 1\)，將三條 flow equation 搬做 \(2r_a - 2r_m - r_y = 0\)、\(r_y - r_a = 0\)、\(2r_m - r_a = 0\)。
+右邊係 augmented matrix（最後一行 1 1 1 | 1 就係「加起嚟 = 1」）。
+考試：Gaussian elimination only works for small examples，大 web graph 要更好嘅方法（power iteration）。
+L7|18|Solving the Flow Equations（Gaussian elimination 步驟）
+跟箭咀睇：Row 1 + Row 2 → Row 1 + Row 3 → swap Row 1、Row 2 → Row 1 + Row 4 → Row 4 − 2 × Row 2，最後得 [0,0,5 | 1]。
+答案（左下）：\(r_m = 1/5\)、\(r_a = 2r_m = 2/5\)、\(r_y = r_a = 2/5\)。
+考試：細 graph 可以咁解；記住答案 2/5、2/5、1/5 用嚟對 power iteration。
+L7|19|PageRank: Matrix Formulation
+Stochastic adjacency matrix M：page i 有 \(d_i\) 條 out-link，如果 i → j，\(M_{ji} = 1/d_i\)，否則 0。
+睇表：column = Source、row = Destination；y 嗰 column = (½, ½, 0)、a column = (½, 0, ½)、m column = (0, 1, 0)。
+考試：M 係 column stochastic，每個 column 加埋 = 1；易錯位係擺反 row／column。
+L7|20|Rank Vector
+Rank vector r：每頁一格，\(r_i\) = page i 嘅 importance，\(\sum_i r_i = 1\)。
+圖：M 第 j 行乘 r → 得 \(r_j\)；column i 入面嘅格係 1/3（即 i 有 3 條 out-link）。
+考試：flow equation 寫成 matrix 就係 \(r = M \cdot r\)。
+L7|21|Power Iteration Method
+N 頁：Initialize \(r^{(0)} = [1/N, \dots, 1/N]^T\)；Iterate \(r^{(t+1)} = M \cdot r^{(t)}\)。
+Stop when \(|r^{(t+1)} - r^{(t)}| < \epsilon\)。
+考試：每格就係 \(r_j^{(t+1)} = \sum_{i\to j} r_i^{(t)}/d_i\)；初始值係 1/N。
+L7|22|Solving by Power Iteration
+步驟：Set \(r_j' = \sum_{i\to j} r_i/d_i\) → Step 2：r = r' → Goto Step 1。
+睇表（y, a, m）：1/3,1/3,1/3 → 1/3,3/6,1/6 → 5/12,1/3,3/12 → 9/24,11/24,1/6 → … → 6/15, 6/15, 3/15。
+考試：最終 6/15 = 2/5、3/15 = 1/5，同 Gaussian elimination 答案一樣。
+L7|23|Power Iteration Algorithm
+Pseudocode：r[0] = [1/N, …, 1/N]、r[-1] = [0, …, 0]。
+while error_norm(r[t], r[t-1]) > min_error：r[t+1] = M.r[t]；t += 1；solution = r[t]。
+考試：fill-in 位：初始化、M.r[t]、停止條件。
+L7|24|Another Example（A、B、C、D）
+圖：A → B、C、D；B → A、D；C → A；D → B、C。M 表：A column = (0, 1/3, 1/3, 1/3)、C column = (1, 0, 0, 0)。
+迭代：1/4 → (3/8, 5/24, 5/24, 5/24) → (15/48, 11/48, …) → (11/32, 7/32, …) → … → 171/512, 341/1536 ×3。
+考試：171/512 ≈ 1/3、341/1536 ≈ 2/9；B、C、D 一直相等。
+L7|25|Random Walk Interpretation
+Random web surfer：時間 t 喺 page i，t + 1 由 i 嘅 out-link uniformly at random 揀一條行，去到 page j，一直重複。
+p(t)：第 i 格 = surfer 喺時間 t 喺 page i 嘅機率 → p(t) 係 pages 上面嘅 probability distribution。
+圖：i1、i2、i3 都指去 j，\(r_j = \sum_{i\to j} r_i/d_{out}(i)\)。
+L7|26|The Stationary Distribution
+Surfer 喺 t + 1 嘅位置：\(p(t+1) = M \cdot p(t)\)。
+如果到咗 \(p(t+1) = M \cdot p(t) = p(t)\)，p(t) 就係 random walk 嘅 stationary distribution。
+考試：PageRank vector r = stationary distribution（r = M r）。
+L7|27|Simple Example（3-cycle a → b → c → a）
+圖：a → b → c → a 一個圈；M 表 A column = (0,1,0)、B column = (0,0,1)、C column = (1,0,0)。
+由 p(0) = (1,0,0) 開始：p(1) = (0,1,0)、p(2) = (0,0,1)、p(3) = (1,0,0)，又返轉頭。
+考試：呢個 graph 由 (1,0,0) 起步會永遠轉圈，唔會停喺一個值。
+L7|28|Existence and Uniqueness
+根據 random walks（a.k.a. Markov processes）理論：
+符合 certain conditions 嘅 graph，stationary distribution is unique，而且唔理 t = 0 嘅 initial distribution 係咩，最終都會到。
+考試：MCQ 字眼「unique」「no matter what the initial distribution」。
+L7|30|Questions of PageRank
+\(r_j^{(t+1)} = \sum_{i\to j} r_i^{(t)}/d_i\)，或者等價寫 \(r = M \cdot r\)。
+三條問題：(1) Does this converge？(2) Does it converge to what we want？(3) Are results reasonable？
+考試：下面兩張 slide 分別示範 (1)、(2) 出事嘅情況。
+L7|31|Does this converge?
+圖：a ⇄ b 互相指；M = [[0,1],[1,0]]。
+\((r_a, r_b)\)：(1,0) → (0,1) → (1,0) → (0,1) …… 一路來回跳。
+考試：例子答 (1) 唔收斂（oscillate）。
+L7|32|Does it converge to what you want?
+圖：a → b，b 冇 out-link；M = [[0,0],[1,0]]（B column 全 0）。
+\((r_a, r_b)\)：(1,0) → (0,1) → (0,0) → (0,0)：分數漏晒。
+考試：呢個就係 dead end 問題嘅最細例子。
+L7|33|Problems of PageRank
+Problem 1：dead ends（冇 outgoing links）→ random walk 「no where」to go，importance 會「leak out」。
+Problem 2：spider traps：所有 out-link 都喺 group 入面 → random walk 「stuck」，最後 spider trap absorb all importance。
+圖：藍色點 = Dead end（只有箭咀入）；綠色三角 = Spider trap（入得出唔到）。
+L7|34|Spider Traps Problem
+圖：y ⇄ a、a → m，m 只指返自己（m is a spider trap）；M 表 m column = (0, 0, 1)。
+迭代 (y, a, m)：1/3,1/3,1/3 → 2/6,1/6,3/6 → 3/12,2/12,7/12 → 5/24,3/24,16/24 → … → 0, 0, 1。
+考試：spider trap 會食晒所有分數（m → 1）；注意 slide 左上公式有重疊字，係排版問題。
+L7|35|Solution: Teleports
+每一步 random surfer 有兩個選擇：probability β 跟 link 行；probability (1 − β) jump to some random page。
+Common values for β：0.8 to 0.9。
+圖：左邊 m 自己困住自己；右邊加咗綠色虛線（teleport）→ surfer will teleport out of spider trap within a few time steps。
+L7|36|Dead Ends Problem
+圖：y 有 self-loop、y ⇄ a、a → m，m 冇 out-link（m is a dead-end）；M 表 m column 全 0。
+迭代 (y, a, m)：1/3,1/3,1/3 → 2/6,1/6,1/6 → 3/12,2/12,1/12 → 5/24,3/24,2/24 → … → 0, 0, 0。
+考試：dead end 令總分一路減到 0（leak out）；同 spider trap（→ 0,0,1）要分清楚。
+L7|37|Solution: Teleport again!
+Dead end 嘅處理：由 dead end 一定 follow random teleport links（probability 1.0），然後 adjust matrix。
+睇兩個表：左邊 m column = (0,0,0)；右邊改做 (⅓, ⅓, ⅓)（紅色），即 1/N。
+考試：dead end 嗰 column 換成 1/N，M 先會 column stochastic。
+L7|38|Why Teleports solve the problems?
+Spider-traps 唔係數學問題，但 PageRank 分數 NOT what we want → 解決：teleport out，finite steps 內唔會困死。
+Dead-ends 係問題：matrix not column stochastic，初始假設唔成立 → 解決：冇路行嗰陣 always teleport，令 matrix column stochastic。
+圖：右下 m column 全 0（紅色）= 未處理嘅 dead end。
+L7|39|Solution: Random Teleports
+每步兩個選擇：probability β follow a link at random；probability 1 − β jump to some random page。
+PageRank equation [Brin-Page, 98]：\(r_j = \sum_{i\to j} \beta\, r_i/d_i + (1-\beta)\,1/N\)。
+考試：手計每格 = β ×（in-link 分數）＋ (1 − β)/N。
+L7|40|The Google Matrix
+Google Matrix：\(A = \beta M + (1-\beta)[1/N]_{N\times N}\)，問題變成 \(r = A \cdot r\)，power method still works。
+What is β？In practice，β = 0.8, 0.9。
+考試：記 A 嘅公式；但題目俾咩 β 就用咩 β。
+L7|41|Random Teleport（β = 0.8）
+上面：0.8 × M（m column = (0,0,1) spider trap）+ 0.2 × [1/3]，得 A = [[7/15,7/15,1/15],[7/15,1/15,1/15],[1/15,7/15,13/15]]。
+圖：綠色箭咀 1/15 = 淨係 teleport；m 自己 13/15。
+迭代 (y,a,m)：1/3 → 0.33, 0.20, 0.46 → 0.28, 0.20, 0.52 → 0.26, 0.18, 0.56 → … → 7/33, 5/33, 21/33。
+L7|43|MapReduce Program for PageRank：A 太大
+Key step 係 matrix-vector multiplication：\(r^{new} = A \cdot r^{old}\)；夠 main memory 裝 A、\(r^{new}\)、\(r^{old}\) 就容易。
+N = 1 billion pages、每格 4 bytes：\(r^{new}\)、\(r^{old}\) 共 2 billion entries ≈ 8GB；Matrix A 有 \(N^2 = 10^{18}\) entries。
+右邊表：A = 0.8·M + 0.2·[1/N] 嘅 y/a/m 例子（7/15、1/15、13/15）。
+L7|44|Rearranging the Equation
+由 \(r = A\cdot r\)、\(A_{ji} = \beta M_{ji} + (1-\beta)/N\) 開始，拆開 \(r_j = \sum_i [\beta M_{ji} + (1-\beta)/N]\, r_i\)。
+關鍵一步：since \(\sum r_i = 1\)，\(\frac{1-\beta}{N}\sum_i r_i\) 變成 \(\frac{1-\beta}{N}\)。
+結果：\(r = \beta M \cdot r + [(1-\beta)/N]_N\)（唔使砌 dense 嘅 A）。
+L7|45|Sparse Matrix Formulation
+\(r = \beta M \cdot r + [(1-\beta)/N]_N\)，\([(1-\beta)/N]_N\) 係 N 格都係 (1 − β)/N 嘅 vector。
+M 係 sparse matrix（冇 dead-ends 時）：每個 node 約 10 條 link → 約 10N entries。
+每次 iteration：計 \(r^{new} = \beta M \cdot r^{old}\)，每格加 (1 − β)/N；如果 M 有 dead-ends，\(\sum_j r_j^{new} < 1\)，要 renormalize。
+L7|46|The complete algorithm
+Input：directed graph G（可以有 spider traps 同 dead ends）同 β；Output：\(r^{new}\)。Set \(r_j^{old} = 1/N\)。
+Loop：if in-degree of j > 0：\(r'^{new}_j = \sum_{i\to j} \beta\, r_i^{old}/d_i\)，else \(r'^{new}_j = 0\)；然後 re-insert leaked PageRank：\(r_j^{new} = r'^{new}_j + (1-S)/N\)，\(S = \sum_j r'^{new}_j\)。
+旁註：graph 冇 dead-ends 時，leaked PageRank = 1 − β。
+L7|47|Dead-end Example（β = 0.85）
+圖：a → b，b 冇 out-link；M = [[0,0],[1,0]]。
+第一步：\(\beta r_a = 0\)、\(\beta r_b = \tfrac12 \times 0.85 = 0.425\) → S = 0.425，(1 − S)/N = 0.575/2 = 0.2875。
+結果：r_a = 0.2875、r_b = 0.425 + 0.2875 = 0.7125；之後 0.3778125 / 0.6221875 → 0.33942969 / 0.66057031 …
+L7|48|Spider Trap Example（β = 0.85）
+圖：a → b，b ⇄ c；M：a column = (0,1,0)、b column = (0,0,1)、c column = (0,1,0)。
+第一步：β r_a = 0、β r_b = 2/3 × 0.85 = 0.5667、β r_c = 1/3 × 0.85 = 0.2833；冇 dead end 所以每格加 (1 − β)/N = 0.05。
+結果：0.05、0.6167、0.3333 → … → 0.05、0.4865、0.4635。
+L7|49|MapReduce Program for PageRank（Links.txt 例子）
+Links.txt：A B C D／B A D／C A B／D B C（第一個係 page，後面係佢指去嘅頁）；Initial PageRank 全部 = 1。
+Map 輸出：A 出 B、C、D 各 1/3；B 出 A、D 各 1/2；C 出 A、B 各 1/2；D 出 B、C 各 1/2。
+Reduce 前按 key 分組：A {1/2, 1/2}、B {1/3, 1/2, 1/2}、C {1/3, 1/2}、D {1/3, 1/2}；左下圖 q1–q4 示意 shuffle 後再合返。
+L7|50|MapReduce Program for PageRank（pseudocode）
+Map(key, value)：key = page、value = 佢嘅 PageRank；for each page in Adj[key]：emit(page, PR(key)/sizeof(Adj[key]))。
+Reduce(key, values)：values = 所有 incoming pages 嘅 page ranks；PR(key) = (1 − β)/N，再 for each：PR(key) += β*pagerank，emit。
+考試：fill-in 重點：Map 除 out-degree；Reduce 先放 (1 − β)/N 再加 β × 每個值。
+PP25s1|5|2025s1 期考 p.9：Q3 題目 + (a)
+原題：5 個網頁嘅有向圖，用有 random teleports 嘅 PageRank equation，初始 1/N，β = 0.8。
+睇圖箭咀：1 → 2、4、5；4 → 2、3；2 → 3、5；5 → 2（2、5 之間雙向）；3 → 5。
+(a) 5 分：砌 Stochastic Adjacency matrix（6×6 空格 = 表頭 + 5 行）；上半頁係 Q2c centrality，屬 P5。
+PP25s1|6|2025s1 期考 p.10：Q3 (b)
+原題：計 5 個網頁 iteration 1 同 iteration 2 嘅 PageRank，再按 PageRank 由大到細排序。
+要求「show all your steps」，10 分，下面一大格答題位。
+考試：每格寫清楚 β·Σ(in-link) + (1 − β)/N 嘅代數再計數，先攞到步驟分。
+PP25s1|7|2025s1 期考 p.11：Q3 (c) PySpark PageRank
+原題：adjacency matrix 用 \(O(n^2)\) memory 唔實際，改用 adjacency list：RDD of (node, list_of_outgoing_neighbors)。
+要求：用 power iteration、只可以用 RDD transformations（map、flatMap、join、reduceByKey），唔准用 DataFrames 或 adjacency matrices，10 分。
+答題格已經俾咗 SparkSession／sparkContext 開頭；右半頁 Q4 TF-IDF 屬 P3。
+PP25s1|10|2025s1 期考 p.14：Appendix Formula Sheet
+卷尾公式表有：PageRank equation \(r_j = \sum_{i\to j}\beta\, r_i/d_i + (1-\beta)/N\) 同 Google Matrix \(A = \beta M + (1-\beta)[1/N]_{N\times N}\)。
+同一張表仲有 cosine similarity、TF、IDF（log₂、+1）、TF-IDF、User Profile。
+考試：公式唔使死背，但要識用；M 點砌、dead end 點處理就唔喺表上。
+ASM2|1|Assignment 2 Q1（30 分）原題
+N = 4 個網頁：睇箭咀 1 → 2、1 → 3、2 → 4、2 → 1（上面弧線）、3 → 1（左邊弧線）、4 → 3。
+用有 random teleports 嘅 PageRank equation，iteration 0 = 1/N，β = 0.8。
+(a) 砌 Stochastic Adjacent matrix（10 分）；(b) 計 iteration 1、2 再由大到細排序（20 分）；題目寫「all five webpages」係筆誤，其實得 4 頁。
+ASM2|2|Assignment 2 Q2（20 分）T7 step 7 code 嘅 bug
+Code：ranks = adj_list.map(… 1/number_vertices)；loop 入面 adj_list.join(ranks) → flatMap(computeContributions) → reduceByKey(add) → mapValues(beta * rank + (1-beta)/number_vertices)。
+diff = ranks.join(new_ranks)…，diff < tolerance 就 break；最尾 ranks = new_ranks。
+題目：畫一個至少 3 個 node 嘅有向圖令呢段 code 計錯，指出係邊種 node，解釋 flatMap、reduceByKey 或 join 點樣令佢 drop／計錯資料。
+RQ|7|Exam Revision Questions p.7：Page Rank
+(a) 列出 basic PageRank 嘅兩個問題，每個最多一句，加例子，再講課堂教嘅 solution。
+(b) 4 頁網頁 A、B、C、D 嘅有向圖，random teleports、初始 1/N、β = 0.8：i. 填 4×4 stochastic adjacent matrix；ii. 計 iteration 1、2 再排序，要 show all steps。
+右半頁係 Graph Analytics 題（diameter、average degree、density、clustering、認 centrality 圖），屬 P5。
+PP26s2|5|2026s2 期考 p.9：Q3 Page Rank（18 分）
+(a) 8 分：列出 basic PageRank 兩個問題，每個最多一句，加例子，再講課堂教嘅 solution。
+(b) 10 分：4 頁 A、B、C、D 有向圖，random teleports、iteration 0 = 1/N、β = 0.8；i. 填 4×4 stochastic adjacent matrix（2 分）；ii. iteration 1、2 + 排序（8 分）。
+考試：同 Revision Questions p.7 嘅 Page Rank 題幾乎一字不改，(a) 嘅答案就係下面 S1。

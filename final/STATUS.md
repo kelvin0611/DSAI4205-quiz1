@@ -33,6 +33,23 @@
 - 圖表答案用 Python（numpy、networkx）核對；pyspark 裝唔到，用 Python 模擬 RDD 邏輯
 
 ## 下一步
+- **2026-12-01 進行中：全站加 slide 截圖（Kelvin 要求「全面都截圖」）**
+  - **進度（session 1，2026-12-01）**：✅ **P4 完成**（53 張：L7 p.3–50 除咗封面 p.1、agenda p.2、section 封面 p.13／29／42、Any questions p.51；+ RQ p.7、PP25s1 p.5／6／7／10、PP26s2 p.5、ASM2 p.1／2）。build ✅、check_shots ALL OK ✅、390px 冇 overflow／冇 KaTeX error ✅、已 copy 去 final/。
+    ER p.102–114 同 L7 slide 內容重複，P4 冇放（用 L7 版）。
+  - **下一個 session 由 P5 開始**（L8 66 頁 + PP25s1 p.5 Q2c 上半、PP26s2 p.7 Q5、RQ p.8、ASM2 p.3–6），之後 P2 → P1 → P3 → index → mock2。
+  - 工具（_src/shots/）：notes_<頁>.txt（每張：`KEY|頁|標題` + 2–4 行 point）、map_<頁>.json（[錨點文字, concept/after/before, [[KEY,頁],…]]，concept = 插喺嗰張概念卡 `</div>` 之前）、
+    `python3 shots/ins_shots.py parts/<頁> shots/notes_<頁>.txt shots/map_<頁>.json` 插入；`python3 shots/overflow390.py <頁>` 喺有 playwright + /opt/npm-tools katex 嘅 container 跑（out/ 要先 build）。
+  - 注意：device_stage_files 唔肯 stage device 新寫嘅檔（話 hardlinked）；睇圖要直接 stage slides_jpg 原檔，喺 container 用 PIL 砌 montage（2 張一幅）再睇。build 都喺 container 做（stage build.py、q1/q2.html、q*mcq.json）。
+  準備（之前已完成）：
+  - 所有 PDF 已轉 JPG（約 75 KB 一張）：../revision/_audit/slides_jpg/<KEY>/p<頁>.jpg
+    KEY：ER（Exam Review）、RQ（Revision Qs）、L0–L8、PP25s1、PP26s2（past paper）、ASM2、Q1、Q1S、Q2、Q2S、PQ2、PQ2S、T3S、T4S、T5S
+  - HTML 寫法（每張圖一個，一律收起，唔可以有 open）：
+    <details class="shot"><summary>L7 slide 24：<slide 標題></summary><figure><img src="img/L7/p24.jpg" loading="lazy" alt="L7 slide 24">
+    <ul><li>呢張 slide 講咩（一句）</li><li>圖入面要睇嘅位（箭咀、符號、公式、表格）</li><li>考試點用（定義／比較／易錯）</li></ul></figure></details>
+  - build.py 會自動將用到嘅圖由 slides_jpg copy 去 final/img/ 同 _src/out/img/（只 copy 用到嘅）
+  - 檢查：cd final/_src && python3 check_shots.py（冇 open、每張 2–4 點、路徑存在、同頁唔重複、全部 img 喺 details.shot 入面）
+  - 規則：每張圖要真係睇過先寫；只寫圖上有嘅內容；同一頁同一張 slide 唔重複；**其他內容一律唔郁**（只係插入 details.shot）
+  - 次序：P4 → P5 → P2 → P1 → P3 → index → mock2；每頁做完 build、check_shots、Playwright 390px，copy 去 final/，更新呢度
 - **2026-11-29 新資料**：老師 Exam Review 錄音分析喺 ../revision/_audit/TRANSCRIPT_ANALYSIS.md（原文 exam_review_transcript.txt）。
   考試 = 10 MCQ + 4 長題；DataFrame 佔 20%；PageRank 可能係 Assignment 2 變化題；MapReduce 考一階段 join 變化題；BPE、4V case study、PageRank code、Dask code 唔考長題。
   要按 TRANSCRIPT_ANALYSIS.md 最尾「溫習包要改」更新溫習包（**✅ 完成 2026-11-29**）。

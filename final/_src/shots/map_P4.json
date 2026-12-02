@@ -1,0 +1,21 @@
+[
+["<td>COMP4434 舊卷</td>","after",[["RQ",7]]],
+["<h3>1. Web 係一個 graph","concept",[["L7",3],["L7",4],["L7",5],["L7",6],["L7",7],["L7",8],["L7",9],["L7",10],["L7",11]]],
+["<h3>1b. 經典圖","concept",[["L7",12]]],
+["<h3>2. Flow formulation","concept",[["L7",14],["L7",16],["L7",17],["L7",18]]],
+["<h3>2b. 熱身","concept",[["L7",15]]],
+["<h3>3. Stochastic adjacency matrix M","concept",[["L7",19],["L7",20]]],
+["<h3>4. Power iteration","concept",[["L7",21],["L7",22],["L7",23],["L7",25],["L7",26]]],
+["<h3>4b. 永遠轉圈","concept",[["L7",27],["L7",28]]],
+["<h3>5. 三個問題","concept",[["L7",30],["L7",31],["L7",32],["L7",33],["L7",34],["L7",36]]],
+["<h3>6. 解決方法","concept",[["L7",35],["L7",37],["L7",38],["L7",39],["L7",40],["L7",41]]],
+["<h3>7. 大型 graph 點計","concept",[["L7",43],["L7",44],["L7",45]]],
+["<h3>7b. Complete algorithm","concept",[["L7",46],["L7",47],["L7",48]]],
+["<h3>8. MapReduce 版本","concept",[["L7",49],["L7",50]]],
+["<p>Graph：1 → 2, 4, 5；2 → 3, 5","after",[["PP25s1",5],["PP25s1",6],["PP25s1",10]]],
+["<h4>4 頁網頁，β = 0.8，初始值","after",[["ASM2",1]]],
+["<h4>T7 PageRank code 嘅 bug","after",[["ASM2",2]]],
+["<p>A → B, C, D；B → A, D；C → A；D → B, C。β = 1","after",[["L7",24]]],
+["<p>要求：用 adjacency list RDD","after",[["PP25s1",7]]],
+["<p class=\"q\">S1. 用一句講 dead end","after",[["PP26s2",5]]]
+]
